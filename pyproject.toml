@@ -1,9 +1,9 @@
 [project]
 name = "zml-image"
 description = "There are many very practical nodes, mainly related to images, masks, text, integers, and LoRa.  English users need to download the additional translation patch: https://github.com/zml-w/ZZZ_ZML_English_Patch"
-version = "1.10.82"
+version = "1.10.84"
 license = {file = "LICENSE"}
-dependencies = ["numpy", "torch", "torchvision", "Pillow", "ultralytics", "opencv-python"]
+dependencies = ["numpy", "torch", "torchvision", "Pillow", "ultralytics", "opencv-python", "scipy", "aiohttp", "requests", "urllib3", "psutil", "pyyaml", "openai"]
 
 [project.urls]
 Repository = "https://github.com/zml-w/ComfyUI-ZML-Image"
