@@ -757,7 +757,7 @@
 
 - **https://github.com/zml-w/ZML-Image-Script/tree/main**
 
-## ✨QQ交流群：[1093764831](https://qm.qq.com/q/exEUdvzrgW)
+## ✨QQ交流群：~~[1093764831](https://qm.qq.com/q/exEUdvzrgW)~~ （目前没有群）
 
 - **ZML-Image节点的初衷是方便保存图像提示词，也就是节点里经常会出现的关键词“文本块”。**
 
@@ -802,6 +802,8 @@
 - **three.min.js**
 
 ## 有问题可以提交，有想法也可以提交，有时间和能力的话会尽量实现的
+
+<sub>感觉这个节点有些臃肿，后面可能会尝试重构或者制作新的节点组。</sub>
 
 ### 🤗感谢以下贡献者！
 
