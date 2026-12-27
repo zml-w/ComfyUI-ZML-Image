@@ -2,7 +2,7 @@
 
 import { app } from "/scripts/app.js";
 import { api } from "/scripts/api.js";
-import { $el } from "/scripts/ui.js";
+const { $el } = window.comfyAPI.ui;
 
 // 定义节点的最小尺寸常量
 const ZML_IMAGE_NODE_MIN_WIDTH = 400;

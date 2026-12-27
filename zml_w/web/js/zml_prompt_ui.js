@@ -2,7 +2,7 @@
 
 import { app } from "/scripts/app.js";
 import { api } from "/scripts/api.js";
-import { $el } from "/scripts/ui.js";
+const { $el } = window.comfyAPI.ui;
 
 // --- START: 美化样式 (已更新布局) ---
 const ZML_PROMPT_UI_STYLES = `

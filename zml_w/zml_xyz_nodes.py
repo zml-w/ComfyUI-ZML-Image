@@ -716,7 +716,6 @@ class ZML_XY_LoRA_Loader_V2:
         return {
             "required": {
                 "模型": ("MODEL",),
-                "CLIP": ("CLIP",),
                 "LoRA文件夹路径": ("STRING", {"default": "E:\\Models\\Loras", "multiline": False}),
                 "LoRA数量": ("INT", {"default": 3, "min": 1, "step": 1}),
                 "LoRA权重数量": ("INT", {"default": 2, "min": 1, "step": 1}),
@@ -726,6 +725,9 @@ class ZML_XY_LoRA_Loader_V2:
                 "多行文本": ("STRING", {"default": "", "multiline": True, "placeholder": "节点会读取LoRA的子文件夹'zml'里的同名txt文件。若不存在，则读取LoRA相同目录下的同名txt文件。"}),
                 "txt联结方式": (["全部内容", "每行独立"], {"default": "全部内容", "tooltip": "每行独立是将txt里的每一行都独立输出，如果txt里有三行提示词，那就会输出三份条件"}),
                 "XY互换": ("BOOLEAN", {"default": False, "label_on": "(X=权重, Y=LoRA)", "label_off": "(X=LoRA, Y=权重)"}),
+            },
+            "optional": {
+                "CLIP": ("CLIP",),
             }
         }
 
@@ -735,7 +737,7 @@ class ZML_XY_LoRA_Loader_V2:
     FUNCTION = "load_batch_loras_v2"
     CATEGORY = "image/ZML_图像/XYZ"
 
-    def load_batch_loras_v2(self, 模型, CLIP, LoRA文件夹路径, LoRA数量, LoRA权重数量, 权重起始值, 权重结束值, 无LoRA对比, 多行文本, txt联结方式, XY互换):
+    def load_batch_loras_v2(self, 模型, LoRA文件夹路径, LoRA数量, LoRA权重数量, 权重起始值, 权重结束值, 无LoRA对比, 多行文本, txt联结方式, XY互换, CLIP=None):
         folder_path = LoRA文件夹路径.strip().strip('"')
         found_loras = []
         if os.path.exists(folder_path) and os.path.isdir(folder_path):
@@ -886,9 +888,15 @@ class ZML_XY_LoRA_Loader_V2:
                             loaded_cache[current_lora] = comfy.utils.load_torch_file(current_lora)
                         lora_data = loaded_cache[current_lora]
                         
-                        m, c_patched = comfy.sd.load_lora_for_models(模型, CLIP, lora_data, current_weight, current_weight)
-                        current_model = m
-                        current_patched_clip = c_patched
+                        if CLIP is not None:
+                            m, c_patched = comfy.sd.load_lora_for_models(模型, CLIP, lora_data, current_weight, current_weight)
+                            current_model = m
+                            current_patched_clip = c_patched
+                        else:
+                            new_model = 模型.clone()
+                            new_model.patch_model_lora(lora_data, current_weight)
+                            current_model = new_model
+                            current_patched_clip = None
                     except Exception as e:
                         print(f"Error loading LoRA {current_lora}: {e}")
                         current_model = 模型
@@ -900,9 +908,12 @@ class ZML_XY_LoRA_Loader_V2:
                 for prompt_text in prompts_to_process:
                     out_models.append(current_model)
 
-                    tokens = current_patched_clip.tokenize(prompt_text)
-                    cond, pooled = current_patched_clip.encode_from_tokens(tokens, return_pooled=True)
-                    out_conds.append([[cond, {"pooled_output": pooled}]])
+                    if current_patched_clip is not None:
+                        tokens = current_patched_clip.tokenize(prompt_text)
+                        cond, pooled = current_patched_clip.encode_from_tokens(tokens, return_pooled=True)
+                        out_conds.append([[cond, {"pooled_output": pooled}]])
+                    else:
+                        out_conds.append(None)
                     
         del loaded_cache
 
@@ -1162,7 +1173,6 @@ class ZML_XY_LoRA_Loader_V3:
         return {
             "required": {
                 "模型": ("MODEL",),
-                "CLIP": ("CLIP",),
                 "LoRA文件夹路径": ("STRING", {"default": "E:\\Models\\Loras", "multiline": False}),
                 "LoRA数量": ("INT", {"default": 3, "min": 1, "step": 1}),
                 "LoRA权重": ("FLOAT", {"default": 1.0, "min": -10.0, "max": 10.0, "step": 0.05}),
@@ -1170,6 +1180,9 @@ class ZML_XY_LoRA_Loader_V3:
                 "固定提示词": ("STRING", {"default": "", "multiline": False}),
                 "多行变量提示词": ("STRING", {"default": "", "multiline": True}),
                 "XY互换": ("BOOLEAN", {"default": False, "label_on": "(X=提示词, Y=LoRA)", "label_off": "(X=LoRA, Y=提示词)"}),
+            },
+            "optional": {
+                "CLIP": ("CLIP",),
             }
         }
 
@@ -1179,7 +1192,7 @@ class ZML_XY_LoRA_Loader_V3:
     FUNCTION = "load_batch_loras_v3"
     CATEGORY = "image/ZML_图像/XYZ"
 
-    def load_batch_loras_v3(self, 模型, CLIP, LoRA文件夹路径, LoRA数量, LoRA权重, 无LoRA对比, 固定提示词, 多行变量提示词, XY互换):
+    def load_batch_loras_v3(self, 模型, LoRA文件夹路径, LoRA数量, LoRA权重, 无LoRA对比, 固定提示词, 多行变量提示词, XY互换, CLIP=None):
         # 1. 扫描 LoRA 文件
         folder_path = LoRA文件夹路径.strip().strip('"')
         found_loras = []
@@ -1253,9 +1266,15 @@ class ZML_XY_LoRA_Loader_V3:
                             loaded_cache[current_lora] = comfy.utils.load_torch_file(current_lora)
                         lora_data = loaded_cache[current_lora]
                         
-                        m, c = comfy.sd.load_lora_for_models(模型, CLIP, lora_data, LoRA权重, LoRA权重)
-                        current_model = m
-                        current_clip = c
+                        if CLIP is not None:
+                            m, c = comfy.sd.load_lora_for_models(模型, CLIP, lora_data, LoRA权重, LoRA权重)
+                            current_model = m
+                            current_clip = c
+                        else:
+                            new_model = 模型.clone()
+                            new_model.patch_model_lora(lora_data, LoRA权重)
+                            current_model = new_model
+                            current_clip = None
                     except Exception as e:
                         print(f"加载LoRA失败: {current_lora}, 错误: {e}")
 
@@ -1266,11 +1285,14 @@ class ZML_XY_LoRA_Loader_V3:
                     final_text = 固定提示词
                 
                 # 编码提示词
-                tokens = current_clip.tokenize(final_text)
-                cond, pooled = current_clip.encode_from_tokens(tokens, return_pooled=True)
-                
-                out_models.append(current_model)
-                out_conds.append([[cond, {"pooled_output": pooled}]])
+                if current_clip is not None:
+                    tokens = current_clip.tokenize(final_text)
+                    cond, pooled = current_clip.encode_from_tokens(tokens, return_pooled=True)
+                    out_models.append(current_model)
+                    out_conds.append([[cond, {"pooled_output": pooled}]])
+                else:
+                    out_models.append(current_model)
+                    out_conds.append(None)
 
         del loaded_cache
 
@@ -1286,11 +1308,194 @@ class ZML_XY_LoRA_Loader_V3:
 
         return (out_models, out_conds, grid_info)
 
+# ==========================================
+# 节点 6: ZML_XY_LoRA加载器V4（动态LoRA + 权重/提示词对比切换）
+# ==========================================
+class ZML_XY_LoRA_Loader_V4:
+    MAX_LORA_SLOTS = 30
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        lora_list = ["None"] + folder_paths.get_filename_list("loras")
+        required = {
+            "模型": ("MODEL",),
+            "LoRA数量": ("INT", {"default": 3, "min": 1, "max": cls.MAX_LORA_SLOTS, "step": 1, "tooltip": "参与对比的LoRA数量（1~30），节点会动态显示对应数量的LoRA选择框"}),
+            "权重对比": ("BOOLEAN", {"default": False, "label_on": "开启", "label_off": "关闭", "tooltip": "开启：按 LoRA × 权重 对比（使用权重数量/起始值/结束值，提示词只用固定提示词）；关闭：按 LoRA × 提示词变量 对比（使用固定LoRA权重 + 固定提示词 + 多行变量提示词）"}),
+            "LoRA权重": ("FLOAT", {"default": 1.0, "min": -10.0, "max": 10.0, "step": 0.05, "tooltip": "提示词模式下所有LoRA统一使用的权重"}),
+            "LoRA权重数量": ("INT", {"default": 2, "min": 1, "step": 1, "tooltip": "权重模式下要对比的权重个数"}),
+            "权重起始值": ("FLOAT", {"default": 0.8, "min": -10.0, "max": 10.0, "step": 0.05}),
+            "权重结束值": ("FLOAT", {"default": 1.0, "min": -10.0, "max": 10.0, "step": 0.05}),
+            "无LoRA对比": ("BOOLEAN", {"default": False, "label_on": "开启", "label_off": "关闭"}),
+            "固定提示词": ("STRING", {"default": "", "multiline": False}),
+            "多行变量提示词": ("STRING", {"default": "", "multiline": True}),
+            "XY互换": ("BOOLEAN", {"default": False, "label_on": "(X=权重/提示词, Y=LoRA)", "label_off": "(X=LoRA, Y=权重/提示词)"}),
+        }
+        # LoRA选择列表放在最下面
+        for i in range(1, cls.MAX_LORA_SLOTS + 1):
+            required[f"LoRA_{i}"] = (lora_list, {"default": "None"})
+        return {
+            "required": required,
+            "optional": {
+                "CLIP": ("CLIP",),
+            }
+        }
+
+    RETURN_TYPES = ("MODEL", "CONDITIONING", "ZML_GRID_INFO")
+    RETURN_NAMES = ("模型", "条件", "图表信息")
+    OUTPUT_IS_LIST = (True, True, False)
+    FUNCTION = "load_batch_loras_v4"
+    CATEGORY = "image/ZML_图像/XYZ"
+
+    def load_batch_loras_v4(self, 模型, LoRA数量, 权重对比, LoRA权重, LoRA权重数量, 权重起始值, 权重结束值, 无LoRA对比, 固定提示词, 多行变量提示词, XY互换, CLIP=None, **kwargs):
+        # 1. 按LoRA数量收集手动选择的LoRA
+        lora_files = []
+        lora_labels = []
+        for i in range(1, min(int(LoRA数量), self.MAX_LORA_SLOTS) + 1):
+            lora_name = kwargs.get(f"LoRA_{i}", "None")
+            if not lora_name or lora_name == "None":
+                continue
+            lora_path = folder_paths.get_full_path("loras", lora_name)
+            if not lora_path or not os.path.exists(lora_path):
+                print(f"ZML_XY_LoRA加载器V4: 未找到LoRA文件，已跳过: {lora_name}")
+                continue
+            lora_files.append(lora_path)
+            lora_labels.append(os.path.splitext(os.path.basename(lora_name))[0])
+
+        # 开启无LoRA对比时，在最前面插入None
+        if 无LoRA对比:
+            if None not in lora_files:
+                lora_files.insert(0, None)
+                lora_labels.insert(0, "None")
+
+        if not lora_files:
+            lora_files = [None]
+            lora_labels = ["None"]
+
+        # 2. 根据「权重对比」开关准备第二维（权重 或 提示词变量）
+        if 权重对比:
+            # 权重模式：与V1/V2一致
+            weights = []
+            if LoRA权重数量 <= 1:
+                weights = [权重起始值]
+            else:
+                step = (权重结束值 - 权重起始值) / (LoRA权重数量 - 1)
+                for i in range(LoRA权重数量):
+                    weights.append(round(权重起始值 + i * step, 2))
+            second_labels = [f"{w}" for w in weights]
+            second_title = "权重"
+        else:
+            # 提示词模式：与V3一致
+            prompt_lines = [p.strip() for p in 多行变量提示词.strip().split('\n') if p.strip()]
+            if not prompt_lines:
+                prompt_lines = [""]
+            weights = prompt_lines
+            second_labels = [p if len(p) < 20 else p[:17]+"..." for p in weights]
+            second_title = "提示词变量"
+
+        # 3. 确定XY方向
+        if not XY互换:
+            x_labels = lora_labels
+            y_labels = second_labels
+            x_title = "LoRA"
+            y_title = second_title
+            outer_loop = weights
+            inner_loop = lora_files
+            def get_args(inner_item, outer_item): return inner_item, outer_item
+        else:
+            x_labels = second_labels
+            y_labels = lora_labels
+            x_title = second_title
+            y_title = "LoRA"
+            outer_loop = lora_files
+            inner_loop = weights
+            def get_args(inner_item, outer_item): return outer_item, inner_item
+
+        # 4. 循环生成模型和条件对
+        out_models = []
+        out_conds = []
+        cell_image_counts = [] # 仅权重模式下记录，用于无LoRA格子复用
+        base_model_added = False
+        loaded_cache = {}
+
+        for outer_item in outer_loop:
+            for inner_item in inner_loop:
+                current_lora, current_value = get_args(inner_item, outer_item)
+
+                # 权重模式下，无LoRA格子只跑一次，其余标记0复用（与V2一致）
+                if 权重对比 and current_lora is None:
+                    if base_model_added:
+                        cell_image_counts.append(0)
+                        continue
+                    base_model_added = True
+                    cell_image_counts.append(1)
+                elif 权重对比:
+                    cell_image_counts.append(1)
+
+                # 处理模型和CLIP
+                current_model = 模型
+                current_clip = CLIP
+                current_weight = current_value if 权重对比 else LoRA权重
+
+                if current_lora is not None:
+                    try:
+                        if current_lora not in loaded_cache:
+                            loaded_cache[current_lora] = comfy.utils.load_torch_file(current_lora)
+                        lora_data = loaded_cache[current_lora]
+
+                        if CLIP is not None:
+                            m, c = comfy.sd.load_lora_for_models(模型, CLIP, lora_data, current_weight, current_weight)
+                            current_model = m
+                            current_clip = c
+                        else:
+                            new_model = 模型.clone()
+                            new_model.patch_model_lora(lora_data, current_weight)
+                            current_model = new_model
+                            current_clip = None
+                    except Exception as e:
+                        print(f"ZML_XY_LoRA加载器V4: 加载LoRA失败 {current_lora}, 错误: {e}")
+
+                # 拼接提示词
+                if 权重对比:
+                    final_text = 固定提示词
+                else:
+                    current_line = current_value
+                    if current_line:
+                        final_text = f"{固定提示词}, {current_line}"
+                    else:
+                        final_text = 固定提示词
+
+                # 编码提示词
+                if current_clip is not None:
+                    tokens = current_clip.tokenize(final_text)
+                    cond, pooled = current_clip.encode_from_tokens(tokens, return_pooled=True)
+                    out_models.append(current_model)
+                    out_conds.append([[cond, {"pooled_output": pooled}]])
+                else:
+                    out_models.append(current_model)
+                    out_conds.append(None)
+
+        del loaded_cache
+
+        grid_info = {
+            "x_labels": x_labels,
+            "y_labels": y_labels,
+            "x_title": x_title,
+            "y_title": y_title,
+            "count_x": len(inner_loop),
+            "count_y": len(outer_loop),
+            "total_images": len(out_models)
+        }
+        if 权重对比:
+            grid_info["cell_image_counts"] = cell_image_counts
+
+        return (out_models, out_conds, grid_info)
+
 # ============================== 注册节点 ==============================
 NODE_CLASS_MAPPINGS = {
     "ZML_XY_LoRA_Loader": ZML_XY_LoRA_Loader,
     "ZML_XY_LoRA_Loader_V2": ZML_XY_LoRA_Loader_V2,
     "ZML_XY_LoRA_Loader_V3": ZML_XY_LoRA_Loader_V3,
+    "ZML_XY_LoRA_Loader_V4": ZML_XY_LoRA_Loader_V4,
     "ZML_XY_Prompt_Loader": ZML_XY_Prompt_Loader,
     "ZML_XY_Sampler_Params": ZML_XY_Sampler_Params, 
     "ZML_XY_Grid_Drawer": ZML_XY_Grid_Drawer,
@@ -1301,6 +1506,7 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "ZML_XY_LoRA_Loader": "ZML_XY_LoRA加载器",
     "ZML_XY_LoRA_Loader_V2": "ZML_XY_LoRA加载器V2",
     "ZML_XY_LoRA_Loader_V3": "ZML_XY_LoRA加载器V3",
+    "ZML_XY_LoRA_Loader_V4": "ZML_XY_LoRA加载器V4",
     "ZML_XY_Prompt_Loader": "ZML_XY_提示词",
     "ZML_XY_Sampler_Params": "ZML_XY_采样参数",
     "ZML_XY_Grid_Drawer": "ZML_XY_图表拼接",

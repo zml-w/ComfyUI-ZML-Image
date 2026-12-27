@@ -1,6 +1,6 @@
 import { app } from "/scripts/app.js";
 import { api } from "/scripts/api.js";
-import { $el } from "/scripts/ui.js";
+const { $el } = window.comfyAPI.ui;
 
 // === 辅助函数：获取当前扩展的 basePath ===
 function get_extension_base_path() {

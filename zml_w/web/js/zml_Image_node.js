@@ -2,7 +2,7 @@
 
 import { app } from "/scripts/app.js";
 import { api } from "/scripts/api.js";
-import { $el } from "/scripts/ui.js";
+const { $el } = window.comfyAPI.ui;
 
 const ZML_API_PREFIX = "/zml"; // 定义API前缀
 

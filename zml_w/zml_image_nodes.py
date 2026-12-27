@@ -2035,7 +2035,7 @@ class ZML_SaveImageV2:
             },
             "required": {
                 "操作模式": (["保存图像", "仅预览图像"], {"default": "保存图像"}),
-                "存储格式": (["png", "jpg", "jpeg", "webp", "bmp", "tiff"], {"default": "png", "tooltip": "仅有png格式会存储元数据"}),
+                "存储格式": (["png", "jpg", "jpeg", "webp", "bmp", "tiff"], {"default": "png", "tooltip": "png/jpg/jpeg/webp/tiff 会存储元数据，bmp不支持元数据"}),
                 "图像质量": ("INT", {"default": 80, "min": 1, "max": 100, "step": 1, "tooltip": "仅对jpg/webp等有损格式有效"}),
                 "保存路径": ("STRING", {"default": "output/ZML_v2/%Y-%m-%d", "placeholder": "相对/绝对路径 (留空使用output)"}),
                 "文件名前缀": ("STRING", {"default": "", "placeholder": "文件名前缀"}),
@@ -2045,7 +2045,7 @@ class ZML_SaveImageV2:
                 "生成预览": (["启用", "禁用"], {"default": "启用"}),
                 "限制图像大小": (["禁用", "启用"], {"default": "禁用"}), 
                 "最大分辨率": ("INT", {"default": 1024, "min": 8, "max": 8888, "step": 8}),
-                "清除元数据": (["禁用", "启用"], {"default": "禁用", "tooltip": "仅有png格式会存储元数据"}),
+                "清除元数据": (["禁用", "启用"], {"default": "禁用", "tooltip": "启用后不写入元数据（png/jpg/jpeg/webp/tiff 支持元数据，bmp不支持）"}),
             },
             "hidden": {
                 "prompt": "PROMPT", 
@@ -2115,6 +2115,38 @@ class ZML_SaveImageV2:
             new_path = f"{base} ({counter}){ext}"
             counter += 1
         return new_path
+
+    # 可用于存储文本元数据的ASCII类EXIF/TIFF标签（与ComfyUI的AVIF元数据写法一致：'键:值'）
+    EXIF_TEXT_TAGS = (0x0110, 0x010F, 0x010E, 0x010D, 0x0131, 0x013B, 0x8298)
+
+    def build_metadata_texts(self, prompt, extra_pnginfo):
+        """收集要写入图像的元数据文本（键 -> JSON字符串）"""
+        texts = {}
+        if prompt is not None:
+            try: texts["prompt"] = json.dumps(prompt)
+            except: pass
+        if extra_pnginfo is not None:
+            if "workflow" in extra_pnginfo:
+                try: texts["workflow"] = json.dumps(extra_pnginfo["workflow"])
+                except: pass
+            for key, value in extra_pnginfo.items():
+                if key != "workflow":
+                    try: texts[key] = json.dumps(value)
+                    except: pass
+        return texts
+
+    def build_exif_metadata(self, metadata_texts):
+        """将元数据文本构建为EXIF字节，供 JPG/WEBP/TIFF 写入"""
+        if not metadata_texts:
+            return None
+        try:
+            exif = Image.Exif()
+            for tag, (key, value) in zip(self.EXIF_TEXT_TAGS, metadata_texts.items()):
+                exif[tag] = f"{key}:{value}"
+            return exif.tobytes()
+        except Exception as e:
+            print(f"ZML Save V2: 构建EXIF元数据失败: {e}")
+            return None
 
     def save_images_v2(self, 图像=None, **kwargs):
         操作模式 = kwargs.get("操作模式", "保存图像")
@@ -2224,21 +2256,19 @@ class ZML_SaveImageV2:
             elif pil_image.mode == "RGBA" and 存储格式 not in ["png", "webp", "tiff"]:
                  pil_image = pil_image.convert("RGB")
 
-            # 准备元数据 (仅对PNG有效且未清除元数据时)
-            metadata = None
-            if 存储格式 == "png" and 清除元数据 == "禁用":
-                metadata = PngImagePlugin.PngInfo()
-                if prompt is not None:
-                    try: metadata.add_text("prompt", json.dumps(prompt))
-                    except: pass
-                if extra_pnginfo is not None:
-                    if "workflow" in extra_pnginfo:
-                        try: metadata.add_text("workflow", json.dumps(extra_pnginfo["workflow"]))
-                        except: pass
-                    for key, value in extra_pnginfo.items():
-                        if key != "workflow":
-                            try: metadata.add_text(key, json.dumps(value))
+            # 准备元数据 (PNG使用文本块，JPG/WEBP/TIFF使用EXIF；BMP不支持元数据)
+            pnginfo = None
+            exif_bytes = None
+            if 清除元数据 == "禁用" and 存储格式 != "bmp":
+                metadata_texts = self.build_metadata_texts(prompt, extra_pnginfo)
+                if 存储格式 == "png":
+                    if metadata_texts:
+                        pnginfo = PngImagePlugin.PngInfo()
+                        for key, value in metadata_texts.items():
+                            try: pnginfo.add_text(key, value)
                             except: pass
+                else:
+                    exif_bytes = self.build_exif_metadata(metadata_texts)
 
             try:
                 # 保存参数配置
@@ -2252,8 +2282,15 @@ class ZML_SaveImageV2:
                 if save_format == "JPG": save_format = "JPEG"
 
                 # 执行保存
-                if metadata and save_format == "PNG":
-                    pil_image.save(final_image_path, format=save_format, pnginfo=metadata, compress_level=4, **save_args)
+                if save_format == "PNG" and pnginfo:
+                    pil_image.save(final_image_path, format=save_format, pnginfo=pnginfo, compress_level=4, **save_args)
+                elif exif_bytes and save_format in ("JPEG", "WEBP", "TIFF"):
+                    try:
+                        pil_image.save(final_image_path, format=save_format, exif=exif_bytes, **save_args)
+                    except Exception as e:
+                        # 例如JPEG的EXIF超过64KB上限时，退化为不带元数据保存
+                        print(f"ZML Save V2: 写入元数据失败，将不包含元数据保存 ({e})")
+                        pil_image.save(final_image_path, format=save_format, **save_args)
                 else:
                     pil_image.save(final_image_path, format=save_format, **save_args)
                 

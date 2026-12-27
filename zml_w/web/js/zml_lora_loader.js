@@ -1,5 +1,5 @@
 import { app } from "/scripts/app.js";
-import { $el } from "/scripts/ui.js";
+const { $el } = window.comfyAPI.ui;
 import { api } from "/scripts/api.js";
 
 const TARGET_LORA_LOADERS = ["ZmlLoraLoader", "ZmlLoraLoaderModelOnly", "ZmlLoraLoaderFive", "ZmlLoraMetadataParser"];
