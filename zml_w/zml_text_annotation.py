@@ -433,7 +433,8 @@ class ZML_AddTextWatermark:
                 tw, th = self._get_text_block_size(lines, current_font_for_sizing, 字符间距, 行间距, 书写方向)
                 
                 if tw == 0 or th == 0:
-                    processed_images.append(self.pil_to_tensor(pil_image)); continue
+                    processed_images.append(self.pil_to_tensor(pil_image))
+                    continue
                 
                 # 为字形边缘和旋转抗锯齿预留额外空间，避免字符被截断（如 L 的底边丢失）
                 safe_padding = max(8, int(字体大小 * 0.35), stroke_width_for_draw * 4)
@@ -455,7 +456,8 @@ class ZML_AddTextWatermark:
                 rot_img = text_img.rotate(全屏水印旋转角度, expand=True, resample=Image.Resampling.BICUBIC)
                 r_width, r_height = rot_img.size
                 sx, sy = int((r_width + 水平边距) / 全屏水印密度), int((r_height + 垂直边距) / 全屏水印密度)
-                sx = max(1, sx); sy = max(1, sy) 
+                sx = max(1, sx)
+                sy = max(1, sy)
                 offset, row_idx = sx // 2, 0
                 for y in range(-r_height, img_height, sy):
                     start_x = -r_width + (offset if (row_idx % 2) != 0 else 0)
@@ -1344,7 +1346,8 @@ class ZML_AddImageWatermark:
                     r_width, r_height = rot_img.size
                     # 计算间距
                     sx, sy = int((r_width + 水平边距) / 全屏水印密度), int((r_height + 垂直边距) / 全屏水印密度)
-                    sx = max(1, sx); sy = max(1, sy) 
+                    sx = max(1, sx)
+                    sy = max(1, sy)
                     # 交错排列水印
                     offset, row_idx = sx // 2, 0
                     for y in range(-r_height, img_height, sy):

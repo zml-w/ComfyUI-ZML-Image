@@ -1,7 +1,7 @@
 [project]
 name = "zml-image"
 description = "There are many very practical nodes, mainly related to images, masks, text, integers, and LoRa.  English users need to download the additional translation patch: https://github.com/zml-w/ZZZ_ZML_English_Patch"
-version = "1.10.84"
+version = "1.10.86"
 license = {file = "LICENSE"}
 dependencies = ["numpy", "torch", "torchvision", "Pillow", "ultralytics", "opencv-python", "scipy", "aiohttp", "requests", "urllib3", "psutil", "pyyaml", "openai"]
 
@@ -13,4 +13,10 @@ Repository = "https://github.com/zml-w/ComfyUI-ZML-Image"
 PublisherId = "zml-w"
 DisplayName = "ComfyUI-ZML-Image"
 Icon = ""
-includes = ["__init__.py", "workflows", "LICENSE", "zml_w/txt", "zml_w/audio", "zml_w/Font", "zml_w/web/images", "zml_w/web/Prompt word"]
+# Before publishing, run in this repo (repo contains non-ASCII filenames; prevents git ls-files
+# from escaping them and skipping files):
+#   git config core.quotePath false
+# On Windows, also set UTF-8 mode before publishing (comfy-cli 1.4.0 decodes git output as GBK otherwise):
+#   cmd:        set PYTHONUTF8=1
+#   PowerShell: $env:PYTHONUTF8=1
+# All files are tracked by git, so includes is not used (avoids duplicate entries on Windows with comfy-cli 1.4.0)

@@ -198,7 +198,10 @@ class ZML_AutoCensorNode:
                 "安全审查图像": ("IMAGE", {"tooltip": "开启审查模式时，如果检测到目标，将直接输出安全审查图像"})
             }
         }
-    RETURN_TYPES = ("IMAGE", "MASK", "BOOLEAN"); RETURN_NAMES = ("处理后图像", "检测遮罩", "检测结果"); FUNCTION = "process"; CATEGORY = "image/ZML_图像/工具"
+    RETURN_TYPES = ("IMAGE", "MASK", "BOOLEAN")
+    RETURN_NAMES = ("处理后图像", "检测遮罩", "检测结果")
+    FUNCTION = "process"
+    CATEGORY = "image/ZML_图像/工具"
     def process(self, 原始图像, YOLO模型, 置信度阈值, 覆盖模式, 拉伸图像, 审查模式, 马赛克数量, 遮罩缩放系数, 遮罩膨胀, 安全审查图像=None):
         if not YOLO模型:
             _, h, w, _ = 原始图像.shape
@@ -247,18 +250,27 @@ class ZML_AutoCensorNode:
         processed_mask = mask_cv.copy()
         if scale != 1.0 and np.any(processed_mask):
             M = cv2.moments(processed_mask)
-            if M["m00"] != 0: cX = int(M["m10"] / M["m00"]); cY = int(M["m01"] / M["m00"]); T = cv2.getRotationMatrix2D((cX, cY), 0, scale); processed_mask = cv2.warpAffine(processed_mask, T, (processed_mask.shape[1], processed_mask.shape[0]))
-        if dilation > 0: kernel = np.ones((dilation, dilation), np.uint8); processed_mask = cv2.dilate(processed_mask, kernel, iterations=1)
+            if M["m00"] != 0:
+                cX = int(M["m10"] / M["m00"])
+                cY = int(M["m01"] / M["m00"])
+                T = cv2.getRotationMatrix2D((cX, cY), 0, scale)
+                processed_mask = cv2.warpAffine(processed_mask, T, (processed_mask.shape[1], processed_mask.shape[0]))
+        if dilation > 0:
+            kernel = np.ones((dilation, dilation), np.uint8)
+            processed_mask = cv2.dilate(processed_mask, kernel, iterations=1)
         return processed_mask
     def apply_overlay(self, source_cv2, mask_cv, mode, overlay_image_tensor, mosaic_count, stretch_image, mask_type='segm'):
         contours, _ = cv2.findContours(mask_cv, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE);
         if not contours: return source_cv2
-        all_points = np.concatenate(contours, axis=0); x, y, w, h = cv2.boundingRect(all_points)
+        all_points = np.concatenate(contours, axis=0)
+        x, y, w, h = cv2.boundingRect(all_points)
         if w == 0 or h == 0: return source_cv2
-        roi = source_cv2[y:y+h, x:x+w]; mask_roi = mask_cv[y:y+h, x:x+w]
+        roi = source_cv2[y:y+h, x:x+w]
+        mask_roi = mask_cv[y:y+h, x:x+w]
         if mode == "马赛克":
             small_roi = cv2.resize(roi, (mosaic_count, max(1, int(mosaic_count * (h/w if w > 0 else 1)))), interpolation=cv2.INTER_LINEAR)
-            mosaic_roi = cv2.resize(small_roi, (w, h), interpolation=cv2.INTER_NEAREST); source_cv2[y:y+h, x:x+w][mask_roi.astype(bool)] = mosaic_roi[mask_roi.astype(bool)]
+            mosaic_roi = cv2.resize(small_roi, (w, h), interpolation=cv2.INTER_NEAREST)
+            source_cv2[y:y+h, x:x+w][mask_roi.astype(bool)] = mosaic_roi[mask_roi.astype(bool)]
         elif mode == "图像":
             # 不要强制转换为RGB，保留原始图像模式（可能包含alpha通道）
             overlay_pil = self.tensor_to_pil(overlay_image_tensor)
@@ -323,7 +335,8 @@ class ZML_AutoCensorNode:
 class ZML_CustomCensorNode(ZML_AutoCensorNode):
     @classmethod
     def INPUT_TYPES(cls): return {"required": {"原始图像": ("IMAGE",), "遮罩": ("MASK",), "覆盖模式": (["图像", "马赛克"],), "拉伸图像": ("BOOLEAN", {"default": False}), "马赛克数量": ("INT", {"default": 5, "min": 1, "max": 256}), "遮罩缩放系数": ("FLOAT", {"default": 1.0, "min": 0.1, "max": 5.0, "step": 0.05}), "遮罩膨胀": ("INT", {"default": 0, "min": 0, "max": 128}), }, "optional": { "覆盖图": ("IMAGE",), }}
-    RETURN_TYPES = ("IMAGE", "MASK"); RETURN_NAMES = ("处理后图像", "处理后遮罩")
+    RETURN_TYPES = ("IMAGE", "MASK")
+    RETURN_NAMES = ("处理后图像", "处理后遮罩")
     def process(self, 原始图像, 遮罩, 覆盖模式, 拉伸图像, 马赛克数量, 遮罩缩放系数, 遮罩膨胀, 覆盖图=None):
         source_cv2 = cv2.cvtColor(np.array(self.tensor_to_pil(原始图像)), cv2.COLOR_RGB2BGR)
         mask_cv = (遮罩.squeeze(0).cpu().numpy() * 255).astype(np.uint8)
@@ -681,7 +694,10 @@ class ZML_MaskSplitNode:
                 "分割方向": (["竖", "横", "对角线"],) # 添加“对角线”选项
             }
         }
-    RETURN_TYPES = ("MASK", "MASK", "MASK", "MASK", "MASK"); RETURN_NAMES = ("遮罩A", "遮罩B", "单独遮罩A", "单独遮罩B", "完整遮罩"); FUNCTION = "process"; CATEGORY = "image/ZML_图像/遮罩"
+    RETURN_TYPES = ("MASK", "MASK", "MASK", "MASK", "MASK")
+    RETURN_NAMES = ("遮罩A", "遮罩B", "单独遮罩A", "单独遮罩B", "完整遮罩")
+    FUNCTION = "process"
+    CATEGORY = "image/ZML_图像/遮罩"
     def process(self, 宽度, 高度, 分割比例, 分割方向):
         a = np.zeros((高度, 宽度), dtype=np.float32)
         b = np.zeros((高度, 宽度), dtype=np.float32)

@@ -277,7 +277,10 @@ class ZML_ParallelVariableBase:
 class ZML_ParallelVariableText:
     @classmethod
     def INPUT_TYPES(s): return {"required": {"文本列表": ("STRING", {"multiline": True, "default": "提示词1\n提示词2"}), "占位符": ("STRING", {"default": "提示词"})}, "optional": {"输入变量包": ("VAR_BUNDLE",)}}
-    RETURN_TYPES = ("VAR_BUNDLE",); RETURN_NAMES = ("输出变量包",); FUNCTION = "define_var"; CATEGORY = "image/ZML_图像/子工作流"
+    RETURN_TYPES = ("VAR_BUNDLE",)
+    RETURN_NAMES = ("输出变量包",)
+    FUNCTION = "define_var"
+    CATEGORY = "image/ZML_图像/子工作流"
     def define_var(self, 文本列表, 占位符, 输入变量包=None):
         lines = [line.strip() for line in 文本列表.split('\n') if line.strip()]
         return ZML_ParallelVariableBase().merge_bundle(输入变量包, 占位符, {"type": "list", "values": lines})
@@ -285,28 +288,40 @@ class ZML_ParallelVariableText:
 class ZML_ParallelVariableInt:
     @classmethod
     def INPUT_TYPES(s): return {"required": {"起始值": ("INT", {"default": 0}), "步长": ("INT", {"default": 1}), "占位符": ("STRING", {"default": "整数"})}, "optional": {"输入变量包": ("VAR_BUNDLE",)}}
-    RETURN_TYPES = ("VAR_BUNDLE",); RETURN_NAMES = ("输出变量包",); FUNCTION = "define_var"; CATEGORY = "image/ZML_图像/子工作流"
+    RETURN_TYPES = ("VAR_BUNDLE",)
+    RETURN_NAMES = ("输出变量包",)
+    FUNCTION = "define_var"
+    CATEGORY = "image/ZML_图像/子工作流"
     def define_var(self, 起始值, 步长, 占位符, 输入变量包=None):
         return ZML_ParallelVariableBase().merge_bundle(输入变量包, 占位符, {"type": "math_int", "start": 起始值, "step": 步长})
 
 class ZML_ParallelVariableFloat:
     @classmethod
     def INPUT_TYPES(s): return {"required": {"起始值": ("FLOAT", {"default": 0.0}), "步长": ("FLOAT", {"default": 0.1}), "占位符": ("STRING", {"default": "浮点"})}, "optional": {"输入变量包": ("VAR_BUNDLE",)}}
-    RETURN_TYPES = ("VAR_BUNDLE",); RETURN_NAMES = ("输出变量包",); FUNCTION = "define_var"; CATEGORY = "image/ZML_图像/子工作流"
+    RETURN_TYPES = ("VAR_BUNDLE",)
+    RETURN_NAMES = ("输出变量包",)
+    FUNCTION = "define_var"
+    CATEGORY = "image/ZML_图像/子工作流"
     def define_var(self, 起始值, 步长, 占位符, 输入变量包=None):
         return ZML_ParallelVariableBase().merge_bundle(输入变量包, 占位符, {"type": "math_float", "start": 起始值, "step": 步长})
 
 class ZML_ParallelVariableSeed:
     @classmethod
     def INPUT_TYPES(s): return {"required": {"种子": ("INT", {"default": 0}), "模式": (["固定", "递增", "随机"],), "占位符": ("STRING", {"default": "随机种"})}, "optional": {"输入变量包": ("VAR_BUNDLE",)}}
-    RETURN_TYPES = ("VAR_BUNDLE",); RETURN_NAMES = ("输出变量包",); FUNCTION = "define_var"; CATEGORY = "image/ZML_图像/子工作流"
+    RETURN_TYPES = ("VAR_BUNDLE",)
+    RETURN_NAMES = ("输出变量包",)
+    FUNCTION = "define_var"
+    CATEGORY = "image/ZML_图像/子工作流"
     def define_var(self, 种子, 模式, 占位符, 输入变量包=None):
         return ZML_ParallelVariableBase().merge_bundle(输入变量包, 占位符, {"type": "seed", "start": 种子, "mode": 模式})
 
 class ZML_ParallelVariableImageFolder:
     @classmethod
     def INPUT_TYPES(s): return {"required": {"文件夹路径": ("STRING", {"default": "C:\\"}), "占位符": ("STRING", {"default": "图像文件夹"})}, "optional": {"输入变量包": ("VAR_BUNDLE",)}}
-    RETURN_TYPES = ("VAR_BUNDLE",); RETURN_NAMES = ("输出变量包",); FUNCTION = "define_var"; CATEGORY = "image/ZML_图像/子工作流"
+    RETURN_TYPES = ("VAR_BUNDLE",)
+    RETURN_NAMES = ("输出变量包",)
+    FUNCTION = "define_var"
+    CATEGORY = "image/ZML_图像/子工作流"
     def define_var(self, 文件夹路径, 占位符, 输入变量包=None):
         files = []
         if os.path.exists(文件夹路径):
@@ -318,27 +333,39 @@ class ZML_ParallelVariableImageFolder:
 class ZML_ParallelVariableImage:
     @classmethod
     def INPUT_TYPES(s): return {"required": {"图像": ("IMAGE",), "占位符": ("STRING", {"default": "图像"})}, "optional": {"输入变量包": ("VAR_BUNDLE",)}}
-    RETURN_TYPES = ("VAR_BUNDLE",); RETURN_NAMES = ("输出变量包",); FUNCTION = "define_var"; CATEGORY = "image/ZML_图像/子工作流"
+    RETURN_TYPES = ("VAR_BUNDLE",)
+    RETURN_NAMES = ("输出变量包",)
+    FUNCTION = "define_var"
+    CATEGORY = "image/ZML_图像/子工作流"
     def define_var(self, 图像, 占位符, 输入变量包=None):
         return ZML_ParallelVariableBase().merge_bundle(输入变量包, 占位符, {"type": "list", "values": [图像]})
 
 class ZML_ParallelVariableAny:
     @classmethod
     def INPUT_TYPES(s): return {"required": {"任意数据": (any_type, {"forceInput": True}), "占位符": ("STRING", {"default": "任意变量"})}, "optional": {"输入变量包": ("VAR_BUNDLE",)}}
-    RETURN_TYPES = ("VAR_BUNDLE",); RETURN_NAMES = ("输出变量包",); FUNCTION = "define_var"; CATEGORY = "image/ZML_图像/子工作流"
+    RETURN_TYPES = ("VAR_BUNDLE",)
+    RETURN_NAMES = ("输出变量包",)
+    FUNCTION = "define_var"
+    CATEGORY = "image/ZML_图像/子工作流"
     def define_var(self, 任意数据, 占位符, 输入变量包=None):
         return ZML_ParallelVariableBase().merge_bundle(输入变量包, 占位符, {"type": "list", "values": [任意数据]})
 
 class ZML_SubflowExportImage:
     @classmethod
     def INPUT_TYPES(s): return {"required": {"图像": ("IMAGE",)}}
-    RETURN_TYPES = (); OUTPUT_NODE = True; FUNCTION = "export"; CATEGORY = "image/ZML_图像/子工作流"
+    RETURN_TYPES = ()
+    OUTPUT_NODE = True
+    FUNCTION = "export"
+    CATEGORY = "image/ZML_图像/子工作流"
     def export(self, 图像): return {}
 
 class ZML_SubflowExportAny:
     @classmethod
     def INPUT_TYPES(s): return {"required": {"任意数据": (any_type, {"forceInput": True})}}
-    RETURN_TYPES = (); OUTPUT_NODE = True; FUNCTION = "export"; CATEGORY = "image/ZML_图像/子工作流"
+    RETURN_TYPES = ()
+    OUTPUT_NODE = True
+    FUNCTION = "export"
+    CATEGORY = "image/ZML_图像/子工作流"
     def export(self, 任意数据): return {}
 
 from PIL import Image, ImageOps

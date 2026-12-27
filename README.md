@@ -34,6 +34,14 @@
 > - #### 删除了双截棍（nunchaku）的LoRA加载节点。
 >
 > - #### 修复了前端导入旧版 `/scripts/ui.js` 引起的 ComfyUI 弃用警告，改为使用 `window.comfyAPI.ui`。
+>
+> - #### 更新了 XY 图表工作流，加入 XY LoRA加载器V4 与 预设分辨率V3 节点。
+>
+> - #### 清理代码格式：拆分 `zml_parallel_nodes.py`、`zml_resolution_nodes.py`、`zml_review_nodes.py`、`zml_text_annotation.py` 中 54 处分号写多条语句的写法（E702），消除 Comfy Registry 发布校验警告。
+>
+> - #### 移除部分预设文本文件（`Preset LoRA`、`Preset text/text_v3.json`）。
+>
+> - #### 优化发布配置：`pyproject.toml` 补全依赖列表、移除 `includes` 配置，并添加发布前需要执行的环境说明注释。
 
 <details>
 <summary>点击查看往期更多更新内容</summary>

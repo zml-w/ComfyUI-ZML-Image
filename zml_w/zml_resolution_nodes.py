@@ -72,7 +72,9 @@ class ZML_CropPureColorBackground:
     def crop_background(self, 图像, 处理模式, 背景颜色, 阈值, 矩形保留像素, 不规则形状保留像素, 透明图像添加背景, 自定义背景颜色="#000000"):
         cropped_images = []
         for img_tensor in 图像:
-            pil_image = self.tensor_to_pil(img_tensor).convert("RGBA"); np_image = np.array(pil_image); h, w = np_image.shape[:2]
+            pil_image = self.tensor_to_pil(img_tensor).convert("RGBA")
+            np_image = np.array(pil_image)
+            h, w = np_image.shape[:2]
             
             target_rgb = None
             if 背景颜色 != "透明":
@@ -111,7 +113,8 @@ class ZML_CropPureColorBackground:
                 
                 coords = np.argwhere(mask)
                 if coords.size > 0: 
-                    y1, x1 = coords.min(axis=0); y2, x2 = coords.max(axis=0)
+                    y1, x1 = coords.min(axis=0)
+                    y2, x2 = coords.max(axis=0)
                     
                     # 应用矩形保留像素
                     y1 = max(0, y1 - 矩形保留像素)
@@ -125,20 +128,30 @@ class ZML_CropPureColorBackground:
                     print("ZML_CropPureColorBackground: Scipy not installed. '不规则形状' mode is disabled.")
                     final_pil = pil_image
                 else:
-                    border_bg_mask = np.zeros((h, w), dtype=bool); q = deque()
+                    border_bg_mask = np.zeros((h, w), dtype=bool)
+                    q = deque()
                     for c in range(w):
-                        if is_background(0, c) and not border_bg_mask[0, c]: q.append((0, c)); border_bg_mask[0, c] = True
-                        if is_background(h-1, c) and not border_bg_mask[h-1, c]: q.append((h-1, c)); border_bg_mask[h-1, c] = True
+                        if is_background(0, c) and not border_bg_mask[0, c]:
+                            q.append((0, c))
+                            border_bg_mask[0, c] = True
+                        if is_background(h-1, c) and not border_bg_mask[h-1, c]:
+                            q.append((h-1, c))
+                            border_bg_mask[h-1, c] = True
                     for r in range(1, h-1):
-                        if is_background(r, 0) and not border_bg_mask[r, 0]: q.append((r, 0)); border_bg_mask[r, 0] = True
-                        if is_background(r, w-1) and not border_bg_mask[r, w-1]: q.append((r, w-1)); border_bg_mask[r, w-1] = True
+                        if is_background(r, 0) and not border_bg_mask[r, 0]:
+                            q.append((r, 0))
+                            border_bg_mask[r, 0] = True
+                        if is_background(r, w-1) and not border_bg_mask[r, w-1]:
+                            q.append((r, w-1))
+                            border_bg_mask[r, w-1] = True
                     
                     while q:
                         y, x = q.popleft()
                         for dy, dx in [(0, 1), (0, -1), (1, 0), (-1, 0)]:
                             ny, nx = y + dy, x + dx
                             if 0 <= ny < h and 0 <= nx < w and not border_bg_mask[ny, nx] and is_background(ny, nx): 
-                                border_bg_mask[ny, nx] = True; q.append((ny, nx))
+                                border_bg_mask[ny, nx] = True
+                                q.append((ny, nx))
                     
                     final_alpha_mask = None
                     if 不规则形状保留像素 > 0:
@@ -151,7 +164,8 @@ class ZML_CropPureColorBackground:
                     output_np[final_alpha_mask, 3] = 0
                     visible_coords = np.argwhere(~final_alpha_mask)
                     if visible_coords.size > 0: 
-                        y1, x1 = visible_coords.min(axis=0); y2, x2 = visible_coords.max(axis=0)
+                        y1, x1 = visible_coords.min(axis=0)
+                        y2, x2 = visible_coords.max(axis=0)
                         final_pil = Image.fromarray(output_np[y1:y2+1, x1:x2+1], 'RGBA')
 
             if final_pil is None:
