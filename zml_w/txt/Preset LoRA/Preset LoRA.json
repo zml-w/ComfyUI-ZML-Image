@@ -1,0 +1,25 @@
+{
+    "新建文件夹": [
+        {
+            "name": "人物\\白满穗-000147.safetensors",
+            "display_name": "满穗",
+            "weight": 1,
+            "custom_text": "",
+            "enabled": true
+        },
+        {
+            "name": "人物\\Fujita_Kotone-03.safetensors",
+            "display_name": "奶龙",
+            "weight": 0.8,
+            "custom_text": "",
+            "enabled": true
+        },
+        {
+            "name": "人物\\GuiltyCrown_YuzurihaInori_IlluXL.safetensors",
+            "display_name": "",
+            "weight": 1,
+            "custom_text": "long hair, pink hair, low twintails, hair between eyes, red eyes, hair ornament, hairclip, lips, InoriPlugsuit, plugsuit, bare shoulders, center opening, cleavage, medium breasts, navel, detached sleeves, fingerless gloves,  black thighhighs, InoriSchool, red jacket, red bowtie, pleated skirt, green skirt, InoriDress, bare shoulders, black dress, black choker, red ribbon, shoulder bag, InoriBikini, medium breasts, frilled bikini, bow bikini, pink bikini, bow skirt",
+            "enabled": true
+        }
+    ]
+}
