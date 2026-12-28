@@ -657,63 +657,6 @@ app.registerExtension({
 				};
 			}
 
-			const getExtraMenuOptions = nodeType.prototype.getExtraMenuOptions;
-			nodeType.prototype.getExtraMenuOptions = function (_, options) {
-				getExtraMenuOptions?.apply(this, arguments);
-				if (this.imgs && this.imgs.length > 0) {
-					const otherLoraNodes = TARGET_LORA_LOADERS.flatMap(name => app.graph.findNodesByType(name))
-						.filter(n => n.id !== this.id);
-
-					const uniqueNodes = [...new Map(otherLoraNodes.map(item => [item.id, item])).values()];
-
-					if (uniqueNodes.length) {
-						options.unshift({
-							content: "Update Lora Preview (ZML)",
-							submenu: {
-								options: uniqueNodes.flatMap(n => {
-									if(n.comfyClass === "ZmlLoraLoader" || n.comfyClass === "ZmlLoraLoaderModelOnly") {
-										const widget = n.widgets.find(w => w.name === "lora_name");
-										if (!widget || !widget.value || widget.value === "None") return [];
-										return {
-											content: widget.value,
-											callback: () => this.savePreviewForLora(widget.value),
-										};
-									}
-									if(n.comfyClass === "ZmlLoraLoaderFive") {
-										return n.widgets.filter(w => w.name.startsWith("lora_") && w.value && w.value !== "None").map(w => ({
-											content: w.value,
-											callback: () => this.savePreviewForLora(w.value),
-										}));
-									}
-									return [];
-								}).filter(Boolean),
-								className: "zml-lora-save-submenu",
-							},
-						});
-					}
-				}
-			};
-
-			nodeType.prototype.savePreviewForLora = async function(loraName) {
-				const img = this.imgs[0];
-				if (!img || !img.src) return;
-				const url = new URL(img.src);
-				const filename = url.searchParams.get("filename");
-				const subfolder = url.searchParams.get("subfolder");
-				const type = url.searchParams.get("type") || "output";
-
-				if (!filename) {
-					console.warn("ZML_LoraLoader: Cannot save preview, filename is missing from image URL.");
-					return;
-				}
-
-				await api.fetchApi(`${ZML_API_PREFIX}/save/loras/${encodeRFC3986URIComponent(loraName)}`, {
-					method: "POST",
-					headers: { "Content-Type": "application/json" },
-					body: JSON.stringify({ filename, subfolder, type }),
-				});
-				await loadImageList(); // 重新加载图片列表以更新缓存
-			}
 		}
 
         if (nodeData.name === "ZmlPowerLoraLoader") {

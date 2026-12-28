@@ -23,21 +23,6 @@ ZML_API_PREFIX = "/zml/lora"
 # 用一个元组来表示数据结构，尽管它内部还是字符串，但这向节点图表示了更复杂的数据。
 ZML_LORA_STACK_TYPE = ( "LORA_STACK", ) # 使用元组来定义一个自定义类型名
 
-# --- 辅助函数：查找LoRA根路径 ---
-def find_lora_root_path_for_file(lora_filename):
-    """辅助函数，根据lora的相对文件名找到其所在的绝对根目录"""
-    lora_full_path = folder_paths.get_full_path("loras", lora_filename)
-    if not lora_full_path:
-        return None
-    
-    for root_dir in folder_paths.get_folder_paths("loras"):
-        normalized_root = os.path.normpath(root_dir)
-        normalized_lora_path = os.path.normpath(lora_full_path)
-        if os.path.commonpath([normalized_lora_path, normalized_root]) == normalized_root:
-            return root_dir
-            
-    return None
-
 # --- 元数据解析辅助函数 ---
 def clean_html(raw_html):
     """使用正则表达式移除HTML标签，并进行基本的换行处理"""
@@ -194,46 +179,6 @@ async def view_lora_preview(request):
         return web.FileResponse(sibling_target_path, headers={"Content-Disposition": f"filename=\"{os.path.basename(sibling_target_path)}\""})
 
     return web.Response(status=404, text=f"预览图未找到: {zml_target_path} 或 {sibling_target_path}")
-
-
-@server.PromptServer.instance.routes.post(ZML_API_PREFIX + "/save/{name:.*}")
-async def save_preview(request):
-    """
-    保存用户生成的图像作为LoRA的预览图。
-    name参数示例: "loras/subdir/mylora.safetensors"
-    """
-    name = request.match_info["name"] # 例如 "loras/subdir/mylora.safetensors"
-    # file_type_str = name[0:name.find("/")] # "loras"
-    lora_relative_path = name[name.find("/")+1:] # "subdir/mylora.safetensors"
-    body = await request.json()
-
-    source_dir = folder_paths.get_directory_by_type(body.get("type", "output"))
-    source_subfolder = body.get("subfolder", "")
-    source_filepath = os.path.join(source_dir, os.path.normpath(source_subfolder), body.get("filename", ""))
-
-    if os.path.commonpath((source_dir, os.path.abspath(source_filepath))) != source_dir:
-        return web.Response(status=400, text="源文件路径不合法")
-
-    lora_root_dir = find_lora_root_path_for_file(lora_relative_path)
-    if not lora_root_dir:
-         lora_root_dir = folder_paths.get_folder_paths("loras")[0] if folder_paths.get_folder_paths("loras") else None
-         if not lora_root_dir:
-             return web.Response(status=500, text="无法确定LoRA根目录来保存预览图。")
-
-    zml_dir = os.path.join(lora_root_dir, "zml")
-    lora_path_no_ext = os.path.splitext(lora_relative_path)[0]
-    source_ext = os.path.splitext(source_filepath)[1]
-    destination_path = os.path.join(zml_dir, f"{lora_path_no_ext}{source_ext}")
-    os.makedirs(os.path.dirname(destination_path), exist_ok=True)
-    shutil.copyfile(source_filepath, destination_path)
-
-    # 返回给前端的图片路径应是其在LoRA根目录下的相对路径，不包含“zml/”，因为/view API会处理
-    # 例如：`subdir/mylora.png`
-    lora_dir_relative_path = os.path.dirname(lora_relative_path)
-    saved_image_basename = os.path.basename(destination_path) # e.g. "mylora.png"
-    final_relative_image_path_for_frontend = os.path.join(lora_dir_relative_path, saved_image_basename).replace("\\", "/")
-
-    return web.json_response({"image": final_relative_image_path_for_frontend})
 
 
 @server.PromptServer.instance.routes.get(ZML_API_PREFIX + "/images/{type}")

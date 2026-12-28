@@ -1767,6 +1767,20 @@ async def clear_resolution_presets_route(request):
 
 # ============================== V3 API 路由 ==============================
 
+def _resolve_v3_model_preset_path(model_name):
+    """校验 V3 模型预设名称并返回其目录的绝对路径，非法时抛出 ValueError。"""
+    if not model_name or model_name in (".", "..") or model_name.strip() != model_name:
+        raise ValueError("非法的模型预设名称")
+    if "/" in model_name or "\\" in model_name or os.path.basename(model_name) != model_name:
+        raise ValueError("非法的模型预设名称")
+    if os.name == "nt" and ":" in model_name:
+        raise ValueError("非法的模型预设名称")
+    base = os.path.realpath(PRESET_RESOLUTION_V3_BASE_PATH)
+    target = os.path.realpath(os.path.join(base, model_name))
+    if os.path.dirname(target) != base or target == base:
+        raise ValueError("非法的模型预设名称")
+    return target
+
 @server.PromptServer.instance.routes.post(ZML_API_PREFIX + "/v3_get_model_presets")
 async def v3_get_model_presets_route(request):
     """获取所有 V3 模型预设列表"""
@@ -1815,7 +1829,10 @@ async def v3_add_model_preset_route(request):
             if char in model_name:
                 return web.Response(status=400, text=f"模型预设名称包含非法字符: {char}")
         
-        model_path = os.path.join(PRESET_RESOLUTION_V3_BASE_PATH, model_name)
+        try:
+            model_path = _resolve_v3_model_preset_path(model_name)
+        except ValueError as e:
+            return web.Response(status=400, text=str(e))
         
         if os.path.exists(model_path):
             return web.Response(status=409, text=f"模型预设 '{model_name}' 已存在")
@@ -1844,7 +1861,10 @@ async def v3_delete_model_preset_route(request):
         if model_name == "默认":
             return web.Response(status=400, text="不能删除 '默认' 模型预设")
         
-        model_path = os.path.join(PRESET_RESOLUTION_V3_BASE_PATH, model_name)
+        try:
+            model_path = _resolve_v3_model_preset_path(model_name)
+        except ValueError as e:
+            return web.Response(status=400, text=str(e))
         
         if not os.path.exists(model_path):
             return web.Response(status=404, text=f"模型预设 '{model_name}' 不存在")
@@ -1886,7 +1906,10 @@ async def v3_add_resolution_route(request):
         if model_name == "默认":
             res_file = os.path.join(PRESET_RESOLUTION_V3_BASE_PATH, "Preset integer.txt")
         else:
-            model_path = os.path.join(PRESET_RESOLUTION_V3_BASE_PATH, model_name)
+            try:
+                model_path = _resolve_v3_model_preset_path(model_name)
+            except ValueError as e:
+                return web.Response(status=400, text=str(e))
             if not os.path.exists(model_path):
                 return web.Response(status=404, text=f"模型预设 '{model_name}' 不存在")
             res_file = os.path.join(model_path, "resolutions.txt")
@@ -1914,7 +1937,10 @@ async def v3_delete_resolution_route(request):
         if model_name == "默认":
             res_file = os.path.join(PRESET_RESOLUTION_V3_BASE_PATH, "Preset integer.txt")
         else:
-            model_path = os.path.join(PRESET_RESOLUTION_V3_BASE_PATH, model_name)
+            try:
+                model_path = _resolve_v3_model_preset_path(model_name)
+            except ValueError as e:
+                return web.Response(status=400, text=str(e))
             res_file = os.path.join(model_path, "resolutions.txt")
         
         if not os.path.exists(res_file):
@@ -1962,7 +1988,10 @@ async def v3_update_resolutions_route(request):
         if model_name == "默认":
             res_file = os.path.join(PRESET_RESOLUTION_V3_BASE_PATH, "Preset integer.txt")
         else:
-            model_path = os.path.join(PRESET_RESOLUTION_V3_BASE_PATH, model_name)
+            try:
+                model_path = _resolve_v3_model_preset_path(model_name)
+            except ValueError as e:
+                return web.Response(status=400, text=str(e))
             if not os.path.exists(model_path):
                 return web.Response(status=404, text=f"模型预设 '{model_name}' 不存在")
             res_file = os.path.join(model_path, "resolutions.txt")
