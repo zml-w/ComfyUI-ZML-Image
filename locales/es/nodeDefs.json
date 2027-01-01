@@ -1,0 +1,4381 @@
+{
+  "ZML_ImageTransition": {
+    "display_name": "ZML_Animación de transición de imágenes",
+    "inputs": {
+      "图像A": {
+        "name": "Imagen A"
+      },
+      "图像B": {
+        "name": "Imagen B"
+      },
+      "帧数": {
+        "name": "Número de fotogramas"
+      },
+      "过渡方向": {
+        "name": "Dirección de transición"
+      },
+      "过渡曲线": {
+        "name": "Curva de transición",
+        "tooltip": "Controla la no linealidad de la velocidad de transición. Por debajo de 1 acelera; por encima de 1 ralentiza."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Lote de transición"
+      },
+      "1": {
+        "name": "Lote de máscaras"
+      }
+    }
+  },
+  "ZML_ImageEncryption": {
+    "display_name": "ZML_Cifrado de imágenes",
+    "inputs": {
+      "密码": {
+        "name": "Contraseña"
+      },
+      "切割数": {
+        "name": "Cantidad de divisiones",
+        "tooltip": "Valores recomendados: 4, 8, 16, 32, 64, 128."
+      },
+      "加密": {
+        "name": "Cifrar"
+      },
+      "解密": {
+        "name": "Descifrar"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Cifrado"
+      },
+      "1": {
+        "name": "Descifrado"
+      }
+    }
+  },
+  "ZML_BooleanSwitch": {
+    "display_name": "ZML_Interruptor booleano",
+    "inputs": {
+      "启用": {
+        "name": "Activar"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Estado del interruptor"
+      }
+    }
+  },
+  "ZML_MaskStroke": {
+    "display_name": "ZML_Contorno de máscara",
+    "inputs": {
+      "遮罩": {
+        "name": "Máscara"
+      },
+      "描边大小": {
+        "name": "Tamaño de contorno"
+      },
+      "图像": {
+        "name": "Imagen"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Contorno de máscara"
+      },
+      "1": {
+        "name": "Imagen con contorno"
+      }
+    }
+  },
+  "ZML_MaskFillHoles": {
+    "display_name": "ZML_Relleno de huecos de máscara",
+    "inputs": {
+      "遮罩": {
+        "name": "Máscara"
+      },
+      "闭合强度": {
+        "name": "Intensidad de cierre",
+        "tooltip": "Cuanto mayor sea el valor, más se conectan las líneas rotas para formar regiones cerradas. Auméntalo si la máscara tiene huecos."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Máscara rellenada"
+      }
+    }
+  },
+  "ZML_PreviewImage": {
+    "display_name": "ZML_Vista previa de imagen",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      },
+      "暂存次数": {
+        "name": "Número de caché",
+        "tooltip": "Número de imágenes que se acumulan antes de refrescar la vista previa."
+      }
+    }
+  },
+  "ZML_ImageMemory": {
+    "display_name": "ZML_Memoria de imágenes",
+    "inputs": {
+      "关闭输入": {
+        "name": "Bloquear entrada (omitir aguas arriba)",
+        "tooltip": "Cuando está activado, no se ejecutan los nodos anteriores y se bloquea el estado actual."
+      },
+      "关闭输出": {
+        "name": "Bloquear salida (omitir aguas abajo)",
+        "tooltip": "Cuando está activado, no se ejecutan los nodos posteriores."
+      },
+      "选择输出索引": {
+        "name": "Seleccionar índice de salida",
+        "tooltip": "0 = emite todas las imágenes de la caché (la misma resolución se combina en un Batch, las distintas resoluciones se emiten como lista); 1-50 = toma la N-ésima imagen de la caché según el índice de imagen individual. Nota: el índice cuenta las imágenes individuales ya expandidas, así que un lote de 5 entradas se expande en 5 imágenes indexadas por separado. Si el valor sale de rango, se devuelve automáticamente la última imagen."
+      },
+      "暂存次数": {
+        "name": "Número de caché",
+        "tooltip": "Tamaño de la cola de caché. Por ejemplo, con 3 se conservan las imágenes (o los 3 lotes) de las últimas 3 ejecuciones y se combinan en la salida. Máximo 10."
+      },
+      "输入图像": {
+        "name": "Imagen de entrada"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen"
+      }
+    }
+  },
+  "ZML_PromptTokenBalancer": {
+    "display_name": "ZML_Equilibrador de tokens del prompt",
+    "inputs": {
+      "填充正面": {
+        "name": "Rellenar positivo"
+      },
+      "填充负面": {
+        "name": "Rellenar negativo"
+      },
+      "正面条件": {
+        "name": "Condicionamiento positivo"
+      },
+      "负面条件": {
+        "name": "Condicionamiento negativo"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Condicionamiento positivo"
+      },
+      "1": {
+        "name": "Condicionamiento negativo"
+      }
+    }
+  },
+  "ZML_ImageBatchToInt": {
+    "display_name": "ZML_Lote a entero",
+    "inputs": {
+      "图像批次": {
+        "name": "Lote de imágenes"
+      },
+      "文本": {
+        "name": "Texto"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Cantidad de imágenes"
+      },
+      "1": {
+        "name": "Número de líneas de texto"
+      }
+    }
+  },
+  "ZML_ImageCrop": {
+    "display_name": "ZML_Recorte de imagen",
+    "inputs": {
+      "图像": {
+        "name": "Imagen",
+        "tooltip": "Imagen que se va a recortar."
+      },
+      "裁剪比例": {
+        "name": "Proporción de recorte",
+        "tooltip": "Elige la proporción de recorte; selecciona 'Desactivado' para usar ancho y alto personalizados."
+      },
+      "裁剪方向": {
+        "name": "Dirección de recorte",
+        "tooltip": "Dirección de recorte en el modo de proporción."
+      },
+      "宽度": {
+        "name": "Ancho",
+        "tooltip": "Ancho de recorte cuando el modo de proporción está desactivado."
+      },
+      "高度": {
+        "name": "Alto",
+        "tooltip": "Alto de recorte cuando el modo de proporción está desactivado."
+      },
+      "X偏移": {
+        "name": "Desplazamiento X",
+        "tooltip": "Desplazamiento horizontal en píxeles cuando el modo de proporción está desactivado (positivo hacia la derecha, negativo hacia la izquierda)."
+      },
+      "Y偏移": {
+        "name": "Desplazamiento Y",
+        "tooltip": "Desplazamiento vertical en píxeles cuando el modo de proporción está desactivado (positivo hacia abajo, negativo hacia arriba)."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen después del recorte"
+      },
+      "1": {
+        "name": "Parte eliminada"
+      },
+      "2": {
+        "name": "Coordenada X"
+      },
+      "3": {
+        "name": "Coordenada Y"
+      },
+      "4": {
+        "name": "Ancho del recorte"
+      },
+      "5": {
+        "name": "Alto del recorte"
+      }
+    }
+  },
+  "ZML_ImageGridSplit": {
+    "display_name": "ZML_División de imagen en cuadrícula",
+    "inputs": {
+      "图像": {
+        "name": "Imagen",
+        "tooltip": "Imagen que se va a dividir."
+      },
+      "行数": {
+        "name": "Filas",
+        "tooltip": "Número de filas al dividir en vertical."
+      },
+      "列数": {
+        "name": "Columnas",
+        "tooltip": "Número de columnas al dividir en horizontal."
+      },
+      "水平间距": {
+        "name": "Espaciado horizontal",
+        "tooltip": "Espaciado horizontal entre celdas (píxeles)."
+      },
+      "垂直间距": {
+        "name": "Espaciado vertical",
+        "tooltip": "Espaciado vertical entre celdas (píxeles)."
+      },
+      "保持原尺寸": {
+        "name": "Mantener tamaño original",
+        "tooltip": "Mantener cada celda con el tamaño de la imagen original en lugar del tamaño recortado."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Lote de imágenes en cuadrícula"
+      }
+    }
+  },
+  "ZML_List_To_Batch": {
+    "display_name": "ZML_Lista a lote",
+    "inputs": {
+      "分隔符": {
+        "name": "Separador"
+      },
+      "图像列表": {
+        "name": "Lista de imágenes"
+      },
+      "文本列表": {
+        "name": "Lista de texto"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Lote de imágenes"
+      },
+      "1": {
+        "name": "Texto combinado"
+      }
+    }
+  },
+  "ZML_Batch_To_List": {
+    "display_name": "ZML_Lote a lista",
+    "inputs": {
+      "分隔符": {
+        "name": "Separador"
+      },
+      "图像批次": {
+        "name": "Lote de imágenes"
+      },
+      "合并文本": {
+        "name": "Combinar texto"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Lista de imágenes"
+      },
+      "1": {
+        "name": "Lista de texto"
+      }
+    }
+  },
+  "ZML_Get_Item_From_List": {
+    "display_name": "ZML_Obtener elemento de lista",
+    "inputs": {
+      "输入列表": {
+        "name": "Lista de entrada"
+      },
+      "索引": {
+        "name": "Índice"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Elemento seleccionado"
+      },
+      "1": {
+        "name": "Total de la lista"
+      }
+    }
+  },
+  "ZML_ImageBase64Converter": {
+    "display_name": "ZML_Conversor de imagen y Base64",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      },
+      "Base64字符串": {
+        "name": "Cadena Base64"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Cadena Base64"
+      },
+      "1": {
+        "name": "Imagen"
+      }
+    }
+  },
+  "ZML_MemoryCleaner": {
+    "display_name": "ZML_Limpiador de memoria y VRAM",
+    "inputs": {
+      "清理显存": {
+        "name": "Liberar VRAM",
+        "tooltip": "Liberar la VRAM de la GPU."
+      },
+      "清理内存": {
+        "name": "Liberar RAM",
+        "tooltip": "Liberar la RAM del sistema."
+      },
+      "任意数据": {
+        "name": "Cualquier dato"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Salida"
+      }
+    }
+  },
+  "ZML_TomatoObfuscation": {
+    "display_name": "ZML_Ofuscación Tomato",
+    "inputs": {
+      "加密": {
+        "name": "Cifrar"
+      },
+      "解密": {
+        "name": "Descifrar"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Cifrado"
+      },
+      "1": {
+        "name": "Descifrado"
+      }
+    }
+  },
+  "ZML_TextFormatter": {
+    "display_name": "ZML_Formateador de texto",
+    "inputs": {
+      "文本": {
+        "name": "Texto"
+      },
+      "权重转换": {
+        "name": "Conversión de pesos"
+      },
+      "文本格式化": {
+        "name": "Formato de texto"
+      },
+      "格式化标点符号": {
+        "name": "Formatear puntuación"
+      },
+      "合并相同提示词": {
+        "name": "Combinar prompts duplicados"
+      },
+      "合并白名单": {
+        "name": "Lista blanca de combinación",
+        "tooltip": "Los prompts de aquí no se combinan; sepáralos con comas."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Texto"
+      }
+    }
+  },
+  "ZML_TextFilter": {
+    "display_name": "ZML_Filtro de texto",
+    "inputs": {
+      "文本": {
+        "name": "Texto"
+      },
+      "过滤标签": {
+        "name": "Filtrar etiquetas"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Texto"
+      },
+      "2": {
+        "name": "*Filtrado*"
+      }
+    }
+  },
+  "ZML_TextFilterV2": {
+    "display_name": "ZML_Filtro de texto V2",
+    "inputs": {
+      "输入文本": {
+        "name": "Texto de entrada"
+      },
+      "自定义过滤词": {
+        "name": "Palabras de filtro personalizadas"
+      },
+      "二次元角色": {
+        "name": "Personajes de anime"
+      },
+      "人物": {
+        "name": "Personas"
+      },
+      "场景": {
+        "name": "Escenarios"
+      },
+      "服饰": {
+        "name": "Ropa"
+      },
+      "物品": {
+        "name": "Objetos"
+      },
+      "环境": {
+        "name": "Entorno"
+      },
+      "画面": {
+        "name": "Composición"
+      },
+      "艺术家": {
+        "name": "Artistas"
+      },
+      "表情动作": {
+        "name": "Expresiones y acciones"
+      },
+      "镜头": {
+        "name": "Cámara"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Texto filtrado"
+      },
+      "1": {
+        "name": "Prompt filtrado"
+      },
+      "2": {
+        "name": "Traducción filtrada"
+      }
+    }
+  },
+  "ZML_DeleteText": {
+    "display_name": "ZML_Eliminar texto",
+    "inputs": {
+      "文本": {
+        "name": "Texto"
+      },
+      "删除标签或字符": {
+        "name": "Eliminar etiquetas o caracteres"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Texto"
+      }
+    }
+  },
+  "ZML_TextLine": {
+    "display_name": "ZML_Línea de texto",
+    "inputs": {
+      "文件选择": {
+        "name": "Selección de archivo"
+      },
+      "模式": {
+        "name": "Modo"
+      },
+      "索引": {
+        "name": "Índice"
+      },
+      "随机行数": {
+        "name": "Número de líneas aleatorias"
+      },
+      "文本": {
+        "name": "Texto"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Texto"
+      }
+    }
+  },
+  "ZML_RandomTextWeight": {
+    "display_name": "ZML_Peso de texto aleatorio",
+    "inputs": {
+      "文件": {
+        "name": "Archivo"
+      },
+      "随机模式": {
+        "name": "Modo aleatorio"
+      },
+      "小数位数": {
+        "name": "Decimales"
+      },
+      "随机个数": {
+        "name": "Cantidad aleatoria"
+      },
+      "最小权重": {
+        "name": "Peso mínimo"
+      },
+      "最大权重": {
+        "name": "Peso máximo"
+      },
+      "文本": {
+        "name": "Texto"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Texto"
+      }
+    }
+  },
+  "ZML_MultiTextInput5": {
+    "display_name": "ZML_Entrada de texto múltiple (5)",
+    "inputs": {
+      "格式化标点符号": {
+        "name": "Formatear puntuación"
+      },
+      "分隔符": {
+        "name": "Separador"
+      },
+      "文本1": {
+        "name": "Texto 1"
+      },
+      "文本2": {
+        "name": "Texto 2"
+      },
+      "文本3": {
+        "name": "Texto 3"
+      },
+      "文本4": {
+        "name": "Texto 4"
+      },
+      "文本5": {
+        "name": "Texto 5"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Texto"
+      }
+    }
+  },
+  "ZML_MultiTextInput5V2": {
+    "display_name": "ZML_Entrada de texto múltiple (5) V2",
+    "inputs": {
+      "分隔符": {
+        "name": "Separador"
+      },
+      "文本1_输入": {
+        "name": "Entrada de Texto 1"
+      },
+      "文本2_输入": {
+        "name": "Entrada de Texto 2"
+      },
+      "文本3_输入": {
+        "name": "Entrada de Texto 3"
+      },
+      "文本4_输入": {
+        "name": "Entrada de Texto 4"
+      },
+      "文本5_输入": {
+        "name": "Entrada de Texto 5"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Texto 1"
+      },
+      "1": {
+        "name": "Texto 2"
+      },
+      "2": {
+        "name": "Texto 3"
+      },
+      "3": {
+        "name": "Texto 4"
+      },
+      "4": {
+        "name": "Texto 5"
+      },
+      "5": {
+        "name": "Texto combinado"
+      },
+      "6": {
+        "name": "Lista de texto"
+      }
+    }
+  },
+  "ZML_MultiTextInput3": {
+    "display_name": "ZML_Entrada de texto múltiple (3)",
+    "inputs": {
+      "格式化标点符号": {
+        "name": "Formatear puntuación"
+      },
+      "分隔符": {
+        "name": "Separador"
+      },
+      "文本1": {
+        "name": "Texto 1"
+      },
+      "文本2": {
+        "name": "Texto 2"
+      },
+      "文本3": {
+        "name": "Texto 3"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Texto"
+      }
+    }
+  },
+  "ZML_SelectText": {
+    "display_name": "ZML_Seleccionar texto",
+    "inputs": {
+      "分隔符": {
+        "name": "Separador"
+      },
+      "启用1": {
+        "name": "Activar 1"
+      },
+      "启用2": {
+        "name": "Activar 2"
+      },
+      "启用3": {
+        "name": "Activar 3"
+      },
+      "启用4": {
+        "name": "Activar 4"
+      },
+      "启用5": {
+        "name": "Activar 5"
+      },
+      "文本1": {
+        "name": "Texto 1"
+      },
+      "文本2": {
+        "name": "Texto 2"
+      },
+      "文本3": {
+        "name": "Texto 3"
+      },
+      "文本4": {
+        "name": "Texto 4"
+      },
+      "文本5": {
+        "name": "Texto 5"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Texto"
+      }
+    }
+  },
+  "ZML_SelectTextV2": {
+    "display_name": "ZML_Seleccionar texto V2",
+    "inputs": {
+      "文本1": {
+        "name": "Texto 1"
+      },
+      "文本2": {
+        "name": "Texto 2"
+      },
+      "文本3": {
+        "name": "Texto 3"
+      },
+      "文本4": {
+        "name": "Texto 4"
+      },
+      "文本5": {
+        "name": "Texto 5"
+      },
+      "分隔符": {
+        "name": "Separador"
+      },
+      "启用1": {
+        "name": "Activar 1"
+      },
+      "启用2": {
+        "name": "Activar 2"
+      },
+      "启用3": {
+        "name": "Activar 3"
+      },
+      "启用4": {
+        "name": "Activar 4"
+      },
+      "启用5": {
+        "name": "Activar 5"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Texto"
+      }
+    }
+  },
+  "ZML_SelectTextV3": {
+    "display_name": "ZML_Seleccionar texto V3"
+  },
+  "ZML_SelectTextV4": {
+    "display_name": "ZML_Seleccionar texto V4",
+    "inputs": {
+      "文本": {
+        "name": "Texto"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Texto"
+      }
+    }
+  },
+  "ZML_SplitText": {
+    "display_name": "ZML_Separar texto",
+    "inputs": {
+      "分隔符_字符": {
+        "name": "Carácter separador"
+      },
+      "文本_输入": {
+        "name": "Texto de entrada"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Prefijo de texto"
+      },
+      "1": {
+        "name": "Sufijo de texto"
+      }
+    }
+  },
+  "ZML_AppendTextByKeyword": {
+    "display_name": "ZML_Añadir prompt por palabra clave",
+    "inputs": {
+      "输入文本": {
+        "name": "Texto de entrada"
+      },
+      "检测词": {
+        "name": "Palabras de detección"
+      },
+      "预设文本": {
+        "name": "Texto preestablecido"
+      },
+      "处理模式": {
+        "name": "Modo de procesamiento"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Texto"
+      }
+    }
+  },
+  "ZML_MergeText": {
+    "display_name": "ZML_Combinar texto (dinámico)",
+    "inputs": {
+      "分隔符": {
+        "name": "Separador"
+      },
+      "文本1": {
+        "name": "Texto 1"
+      },
+      "文本2": {
+        "name": "Texto 2"
+      },
+      "文本3": {
+        "name": "Texto 3"
+      },
+      "文本4": {
+        "name": "Texto 4"
+      },
+      "文本5": {
+        "name": "Texto 5"
+      },
+      "文本6": {
+        "name": "Texto 6"
+      },
+      "文本7": {
+        "name": "Texto 7"
+      },
+      "文本8": {
+        "name": "Texto 8"
+      },
+      "文本9": {
+        "name": "Texto 9"
+      },
+      "文本10": {
+        "name": "Texto 10"
+      },
+      "文本11": {
+        "name": "Texto 11"
+      },
+      "文本12": {
+        "name": "Texto 12"
+      },
+      "文本13": {
+        "name": "Texto 13"
+      },
+      "文本14": {
+        "name": "Texto 14"
+      },
+      "文本15": {
+        "name": "Texto 15"
+      },
+      "文本16": {
+        "name": "Texto 16"
+      },
+      "文本17": {
+        "name": "Texto 17"
+      },
+      "文本18": {
+        "name": "Texto 18"
+      },
+      "文本19": {
+        "name": "Texto 19"
+      },
+      "文本20": {
+        "name": "Texto 20"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Texto combinado"
+      },
+      "1": {
+        "name": "Lista de texto"
+      }
+    }
+  },
+  "ZML_MergeToList": {
+    "display_name": "ZML_Combinar en lista",
+    "inputs": {
+      "输入1": {
+        "name": "Entrada 1"
+      },
+      "输入2": {
+        "name": "Entrada 2"
+      },
+      "输入3": {
+        "name": "Entrada 3"
+      },
+      "输入4": {
+        "name": "Entrada 4"
+      },
+      "输入5": {
+        "name": "Entrada 5"
+      },
+      "输入6": {
+        "name": "Entrada 6"
+      },
+      "输入7": {
+        "name": "Entrada 7"
+      },
+      "输入8": {
+        "name": "Entrada 8"
+      },
+      "输入9": {
+        "name": "Entrada 9"
+      },
+      "输入10": {
+        "name": "Entrada 10"
+      },
+      "输入11": {
+        "name": "Entrada 11"
+      },
+      "输入12": {
+        "name": "Entrada 12"
+      },
+      "输入13": {
+        "name": "Entrada 13"
+      },
+      "输入14": {
+        "name": "Entrada 14"
+      },
+      "输入15": {
+        "name": "Entrada 15"
+      },
+      "输入16": {
+        "name": "Entrada 16"
+      },
+      "输入17": {
+        "name": "Entrada 17"
+      },
+      "输入18": {
+        "name": "Entrada 18"
+      },
+      "输入19": {
+        "name": "Entrada 19"
+      },
+      "输入20": {
+        "name": "Entrada 20"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Lista"
+      }
+    }
+  },
+  "ZML_CopyToList": {
+    "display_name": "ZML_Copiar a lista",
+    "inputs": {
+      "输入": {
+        "name": "Entrada"
+      },
+      "复制次数": {
+        "name": "Número de copias"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Lista"
+      }
+    }
+  },
+  "ZML_ReplaceText": {
+    "display_name": "ZML_Reemplazar prompt",
+    "inputs": {
+      "模板文本": {
+        "name": "Texto de plantilla",
+        "tooltip": "Texto de plantilla que contiene un marcador de reemplazo, p. ej.: Soy {{提示词}}."
+      },
+      "替换内容": {
+        "name": "Contenido de reemplazo",
+        "tooltip": "Contenido con el que se reemplaza el marcador."
+      },
+      "替换关键词": {
+        "name": "Palabra clave de reemplazo",
+        "tooltip": "Marcador de palabra clave que se reemplaza; por defecto es {{提示词}}."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Texto de resultado"
+      }
+    }
+  },
+  "ZML_HTTP_Vars_Workflow": {
+    "display_name": "Variables HTTP (almacenamiento del flujo de trabajo)",
+    "outputs": {
+      "0": {
+        "name": "Paquete de variables"
+      }
+    }
+  },
+  "ZML_HTTP_Vars_Browser": {
+    "display_name": "Variables HTTP (caché del navegador)",
+    "outputs": {
+      "0": {
+        "name": "Variables seguras"
+      }
+    }
+  },
+  "ZML_HTTP_Request": {
+    "display_name": "Solicitud HTTP genérica",
+    "inputs": {
+      "image_input": {
+        "tooltip": "Imagen de entrada; se convierte automáticamente a formato Base64 y puede referenciarse en la solicitud con la variable {{IMAGE_B64}}."
+      },
+      "vars_workflow": {
+        "tooltip": "Conecta un nodo [Variables de flujo de trabajo] (A-G)."
+      },
+      "vars_browser": {
+        "tooltip": "Conecta un nodo [Variables del navegador] (claves personalizadas)."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Texto de respuesta"
+      },
+      "1": {
+        "name": "Imagen de respuesta"
+      },
+      "2": {
+        "name": "Código de estado"
+      }
+    }
+  },
+  "ZML_N8N_HTTP_Full": {
+    "display_name": "Solicitud HTTP (estilo N8N)",
+    "inputs": {
+      "image_input": {
+        "tooltip": "Imagen de entrada; se convierte automáticamente a formato Base64 y puede referenciarse en la solicitud con la variable {{IMAGE_B64}}."
+      },
+      "vars_workflow": {
+        "tooltip": "Paquete de variables de flujo de trabajo."
+      },
+      "vars_browser": {
+        "tooltip": "Paquete de variables del navegador."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Texto de respuesta"
+      },
+      "1": {
+        "name": "Imagen de respuesta"
+      },
+      "2": {
+        "name": "Código de estado"
+      },
+      "3": {
+        "name": "JSON de respuesta"
+      }
+    }
+  },
+  "ZML_SaveImage": {
+    "display_name": "ZML_Guardar imagen",
+    "inputs": {
+      "操作模式": {
+        "name": "Modo de operación"
+      },
+      "保存路径": {
+        "name": "Ruta de guardado"
+      },
+      "文本块存储": {
+        "name": "Almacenamiento de bloques de texto"
+      },
+      "文件名前缀": {
+        "name": "Prefijo del nombre de archivo"
+      },
+      "文件名后缀": {
+        "name": "Sufijo del nombre de archivo"
+      },
+      "使用时间戳": {
+        "name": "Usar marca de tiempo"
+      },
+      "使用计数器": {
+        "name": "Usar contador"
+      },
+      "生成预览": {
+        "name": "Generar vista previa"
+      },
+      "保存同名txt文件": {
+        "name": "Guardar archivo .txt con el mismo nombre"
+      },
+      "限制图像大小": {
+        "name": "Limitar tamaño de imagen"
+      },
+      "最大分辨率": {
+        "name": "Resolución máxima"
+      },
+      "清除元数据": {
+        "name": "Borrar metadatos"
+      },
+      "图像": {
+        "name": "Imagen"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen"
+      }
+    }
+  },
+  "ZML_SaveImageV2": {
+    "display_name": "ZML_Guardar imagen V2",
+    "inputs": {
+      "操作模式": {
+        "name": "Modo de operación"
+      },
+      "存储格式": {
+        "name": "Formato de almacenamiento",
+        "tooltip": "png/jpg/jpeg/webp/tiff almacenan metadatos; bmp no admite metadatos."
+      },
+      "图像质量": {
+        "name": "Calidad de imagen",
+        "tooltip": "Solo es efectivo en formatos con pérdida como jpg/webp."
+      },
+      "保存路径": {
+        "name": "Ruta de guardado"
+      },
+      "文件名前缀": {
+        "name": "Prefijo del nombre de archivo"
+      },
+      "文件名后缀": {
+        "name": "Sufijo del nombre de archivo"
+      },
+      "使用时间戳": {
+        "name": "Usar marca de tiempo"
+      },
+      "使用计数器": {
+        "name": "Usar contador"
+      },
+      "生成预览": {
+        "name": "Generar vista previa"
+      },
+      "限制图像大小": {
+        "name": "Limitar tamaño de imagen"
+      },
+      "最大分辨率": {
+        "name": "Resolución máxima"
+      },
+      "清除元数据": {
+        "name": "Borrar metadatos",
+        "tooltip": "Cuando está activado, no se escriben metadatos (png/jpg/jpeg/webp/tiff admiten metadatos; bmp no)."
+      },
+      "图像": {
+        "name": "Imagen"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen"
+      }
+    }
+  },
+  "ZML_SimpleSaveImage": {
+    "display_name": "ZML_Guardar imagen simple",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      },
+      "操作模式": {
+        "name": "Modo de operación"
+      },
+      "保存路径": {
+        "name": "Ruta de guardado"
+      },
+      "文本块存储": {
+        "name": "Almacenamiento de bloques de texto"
+      }
+    }
+  },
+  "ZML_LoadImage": {
+    "display_name": "ZML_Cargar imagen",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      },
+      "正规化": {
+        "name": "Normalizar"
+      },
+      "读取文本块": {
+        "name": "Leer bloque de texto"
+      },
+      "输出透明": {
+        "name": "Salida transparente"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen"
+      },
+      "1": {
+        "name": "Bloque de texto"
+      }
+    }
+  },
+  "ZML_LoadImageFromPath": {
+    "display_name": "ZML_Cargar imagen desde ruta",
+    "inputs": {
+      "文件夹路径": {
+        "name": "Ruta de carpeta"
+      },
+      "索引模式": {
+        "name": "Modo de índice"
+      },
+      "图像索引": {
+        "name": "Índice de imagen"
+      },
+      "正规化": {
+        "name": "Normalizar"
+      },
+      "读取文本块": {
+        "name": "Leer bloque de texto"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Lista de imágenes"
+      },
+      "1": {
+        "name": "Bloque de texto"
+      },
+      "3": {
+        "name": "Ruta de la imagen"
+      },
+      "4": {
+        "name": "Cantidad de imágenes"
+      }
+    }
+  },
+  "ZML_LoadImageFromPathV2": {
+    "display_name": "ZML_Cargador de imágenes etiquetadas V2",
+    "inputs": {
+      "模式": {
+        "name": "Modo"
+      },
+      "根目录路径": {
+        "name": "Ruta del directorio raíz"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen"
+      },
+      "1": {
+        "name": "Bloque de texto"
+      }
+    }
+  },
+  "ZML_LoadVideoFromPath": {
+    "display_name": "ZML_Cargar video desde ruta",
+    "inputs": {
+      "文件夹路径": {
+        "name": "Ruta de carpeta"
+      },
+      "索引模式": {
+        "name": "Modo de índice"
+      },
+      "索引值": {
+        "name": "Valor de índice"
+      },
+      "读取帧数上限": {
+        "name": "Límite de fotogramas a leer"
+      },
+      "帧率限制": {
+        "name": "Límite de velocidad de fotogramas"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen"
+      },
+      "1": {
+        "name": "Tasa de fotogramas"
+      },
+      "2": {
+        "name": "Cantidad de fotogramas"
+      }
+    }
+  },
+  "ZML_TagImageLoader": {
+    "display_name": "ZML_Cargador de imágenes etiquetadas",
+    "inputs": {
+      "文本块输出": {
+        "name": "Salida de bloque de texto"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Lista de imágenes"
+      },
+      "1": {
+        "name": "Bloque de texto"
+      },
+      "2": {
+        "name": "Validación del bloque de texto"
+      },
+      "3": {
+        "name": "Ruta de la carpeta"
+      }
+    }
+  },
+  "ZML_ClassifyImage": {
+    "display_name": "ZML_Clasificar imagen",
+    "inputs": {
+      "图像路径": {
+        "name": "Ruta de imagen",
+        "tooltip": "Conecta aquí la salida 'Ruta de imagen' del nodo 'Cargar imagen desde ruta'."
+      },
+      "图像": {
+        "name": "Imagen"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Sin datos"
+      },
+      "1": {
+        "name": "Metadatos"
+      },
+      "2": {
+        "name": "Bloque de texto"
+      }
+    }
+  },
+  "ZML_KSampler": {
+    "display_name": "ZML_KSampler",
+    "inputs": {
+      "模型": {
+        "name": "Modelo"
+      },
+      "种子": {
+        "name": "Semilla"
+      },
+      "步数": {
+        "name": "Pasos"
+      },
+      "采样器": {
+        "name": "Muestreador"
+      },
+      "调度器": {
+        "name": "Programador"
+      },
+      "正面条件": {
+        "name": "Condicionamiento positivo"
+      },
+      "负面条件": {
+        "name": "Condicionamiento negativo"
+      },
+      "降噪": {
+        "name": "Eliminación de ruido",
+        "tooltip": "Intensidad de reducción de ruido: 1.0 elimina todo el ruido, 0.0 no lo elimina."
+      },
+      "预览方式": {
+        "name": "Modo de vista previa"
+      },
+      "噪波模式": {
+        "name": "Modo de ruido"
+      },
+      "视频预览": {
+        "name": "Vista previa de video"
+      },
+      "视频预览帧率": {
+        "name": "FPS de vista previa de video"
+      },
+      "脚本": {
+        "name": "Script",
+        "tooltip": "Añadir parámetros extra."
+      }
+    },
+    "outputs": {
+      "1": {
+        "name": "Imagen"
+      },
+      "2": {
+        "name": "Información de generación"
+      }
+    }
+  },
+  "ZML_KSampler_Advanced": {
+    "display_name": "ZML_KSampler (avanzado)",
+    "inputs": {
+      "模型": {
+        "name": "Modelo"
+      },
+      "添加噪波": {
+        "name": "Añadir ruido"
+      },
+      "随机种子": {
+        "name": "Semilla aleatoria"
+      },
+      "步数": {
+        "name": "Pasos"
+      },
+      "采样器": {
+        "name": "Muestreador"
+      },
+      "调度器": {
+        "name": "Programador"
+      },
+      "正面条件": {
+        "name": "Condicionamiento positivo"
+      },
+      "负面条件": {
+        "name": "Condicionamiento negativo"
+      },
+      "开始步数": {
+        "name": "Paso inicial"
+      },
+      "结束步数": {
+        "name": "Paso final"
+      },
+      "返回剩余噪波": {
+        "name": "Devolver ruido restante"
+      },
+      "预览方式": {
+        "name": "Modo de vista previa"
+      },
+      "噪波模式": {
+        "name": "Modo de ruido"
+      },
+      "视频预览": {
+        "name": "Vista previa de video"
+      },
+      "视频预览帧率": {
+        "name": "FPS de vista previa de video"
+      },
+      "脚本": {
+        "name": "Script",
+        "tooltip": "Añadir ruido extra."
+      }
+    },
+    "outputs": {
+      "1": {
+        "name": "Imagen"
+      },
+      "2": {
+        "name": "Información de generación"
+      }
+    }
+  },
+  "ZML_SaveImageWithMetadata": {
+    "display_name": "ZML_Guardar imagen (A1111)",
+    "inputs": {
+      "图像": {
+        "name": "Imagen",
+        "tooltip": "Imagen que se va a guardar."
+      },
+      "元数据保存格式": {
+        "name": "Formato de guardado de metadatos",
+        "tooltip": "En modo Datos A1111 + Flujo de trabajo, el prompt positivo se inyecta automáticamente en el bloque de texto para adaptarse a otros nodos de imagen."
+      },
+      "lora保存格式": {
+        "name": "Formato de guardado de LoRA",
+        "tooltip": "Elige si la información de LoRA adjunta se guarda en formato JSON (cargable con el nodo 'Cargar LoRA por nombre') o en el formato estándar <lora:name:wt>.\nEsta entrada debe conectarse desde la salida 'Lista de nombres de LoRA' del nodo 'ZML_Power LoRA Loader'."
+      },
+      "保存路径": {
+        "name": "Ruta de guardado",
+        "tooltip": "Admite códigos de tiempo (p. ej. %Y-%m-%d); ./ representa el directorio de salida."
+      },
+      "文件名": {
+        "name": "Nombre de archivo",
+        "tooltip": "Patrón de nombre de archivo; admite códigos de tiempo."
+      },
+      "lora_信息": {
+        "name": "Información de LoRA",
+        "tooltip": "Introduce una cadena JSON de lista de LoRA."
+      },
+      "生成信息": {
+        "name": "Información de generación",
+        "tooltip": "Información de generación del muestreador ZML."
+      },
+      "正面提示词": {
+        "name": "Prompt positivo",
+        "tooltip": "Prioridad de guardado del prompt: 1. Este cuadro de entrada (se usa primero) -> 2. El prompt que el nodo 'ZML_KSampler' obtiene del nodo 'ZML_CLIP Text Encode' -> 3. 'ZML_KSampler' rastrea automáticamente hacia arriba para encontrar un nodo de entrada de texto."
+      },
+      "负面提示词": {
+        "name": "Prompt negativo",
+        "tooltip": "Prioridad de guardado del prompt: 1. Este cuadro de entrada (se usa primero) -> 2. El prompt que el nodo 'ZML_KSampler' obtiene del nodo 'ZML_CLIP Text Encode' -> 3. 'ZML_KSampler' rastrea automáticamente hacia arriba para encontrar un nodo de entrada de texto."
+      }
+    }
+  },
+  "ZML_ConditionNode": {
+    "display_name": "ZML_Codificación de texto CLIP",
+    "inputs": {
+      "text": {
+        "tooltip": "Introduce aquí el prompt; ZML_KSampler lo lee automáticamente y lo inyecta en los metadatos generados."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Condicionamiento"
+      }
+    }
+  },
+  "ZML_LoadA1111Data": {
+    "display_name": "ZML_Cargar datos A1111",
+    "outputs": {
+      "0": {
+        "name": "Prompt positivo"
+      },
+      "1": {
+        "name": "Prompt negativo"
+      },
+      "3": {
+        "name": "Pasos"
+      },
+      "5": {
+        "name": "Muestreador"
+      },
+      "6": {
+        "name": "Planificador"
+      },
+      "7": {
+        "name": "Semilla"
+      },
+      "8": {
+        "name": "Modelo"
+      },
+      "9": {
+        "name": "Ancho"
+      },
+      "10": {
+        "name": "Alto"
+      },
+      "11": {
+        "name": "Información completa de A1111"
+      }
+    }
+  },
+  "ZML_NoiseScriptNode": {
+    "display_name": "ZML_Script de ruido",
+    "inputs": {
+      "触发时机": {
+        "name": "Momento de activación",
+        "tooltip": "Posición de disparo como fracción del progreso (0.0 = inicio, 1.0 = fin)."
+      },
+      "噪波强度": {
+        "name": "Intensidad de ruido",
+        "tooltip": "Intensidad del ruido gaussiano extra inyectado (0-10)."
+      },
+      "上一个脚本": {
+        "name": "Script anterior",
+        "tooltip": "Conecta el nodo de script anterior para encadenar varias operaciones."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Script"
+      }
+    }
+  },
+  "ZML_BlurSharpenScriptNode": {
+    "display_name": "ZML_Script de desenfoque y enfoque",
+    "inputs": {
+      "触发时机": {
+        "name": "Momento de activación"
+      },
+      "模式": {
+        "name": "Modo"
+      },
+      "强度": {
+        "name": "Intensidad",
+        "tooltip": "En modo desenfoque es el radio de desenfoque (Sigma); en modo enfoque es el factor de intensidad de enfoque."
+      },
+      "上一个脚本": {
+        "name": "Script anterior"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Script"
+      }
+    }
+  },
+  "ZML_ContrastScriptNode": {
+    "display_name": "ZML_Script de contraste",
+    "inputs": {
+      "触发时机": {
+        "name": "Momento de activación"
+      },
+      "对比度": {
+        "name": "Contraste",
+        "tooltip": "1.0 lo deja igual; por encima de 1 aumenta el contraste."
+      },
+      "亮度": {
+        "name": "Brillo",
+        "tooltip": "0.0 lo deja igual; positivo aclara, negativo oscurece (ajusta el Canal 0 en gran medida)."
+      },
+      "暗角强度": {
+        "name": "Intensidad de viñeta",
+        "tooltip": "Cuanto mayor el valor, más oscuros quedan los bordes (recomendado 0.5-2.0)."
+      },
+      "上一个脚本": {
+        "name": "Script anterior"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Script"
+      }
+    }
+  },
+  "ZML_DynamicCFGScriptNode": {
+    "display_name": "ZML_Script de CFG dinámico",
+    "inputs": {
+      "触发时机": {
+        "name": "Momento de activación",
+        "tooltip": "Cambia el CFG en este progreso."
+      },
+      "目标CFG": {
+        "name": "CFG objetivo",
+        "tooltip": "Tras el disparo, el CFG de muestreo cambia a este valor y se mantiene."
+      },
+      "上一个脚本": {
+        "name": "Script anterior"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Script"
+      }
+    }
+  },
+  "ZML_LLM_ModelLoader": {
+    "display_name": "ZML_Cargador de modelos LLM",
+    "outputs": {
+      "0": {
+        "name": "Configuración del modelo"
+      }
+    }
+  },
+  "ZML_LLM_ModelLoaderV2": {
+    "display_name": "ZML_Cargador de modelos LLM V2",
+    "inputs": {
+      "model_override": {
+        "tooltip": "Si se rellena, sobrescribe el ID del modelo en el preajuste."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Configuración del modelo"
+      }
+    }
+  },
+  "ZML_LLM_SystemPrompt": {
+    "display_name": "ZML_Prompt del sistema LLM",
+    "outputs": {
+      "0": {
+        "name": "Prompt del sistema"
+      }
+    }
+  },
+  "ZML_LLM_Parameters": {
+    "display_name": "ZML_Parámetros de LLM",
+    "inputs": {
+      "温度": {
+        "name": "Temperatura"
+      },
+      "最大Token数": {
+        "name": "Máximo de Token"
+      },
+      "核采样": {
+        "name": "Top P (muestreo de núcleo)"
+      },
+      "频率惩罚": {
+        "name": "Penalización por frecuencia"
+      },
+      "存在惩罚": {
+        "name": "Penalización por presencia"
+      },
+      "超时时间": {
+        "name": "Tiempo de espera"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Paquete de parámetros"
+      }
+    }
+  },
+  "ZML_LLM_JsonSchema": {
+    "display_name": "ZML_Esquema JSON de LLM",
+    "outputs": {
+      "0": {
+        "name": "Esquema JSON"
+      }
+    }
+  },
+  "ZML_LLM_Chat": {
+    "display_name": "ZML_Chat con LLM",
+    "inputs": {
+      "input_image": {
+        "tooltip": "Admite entrada de imágenes por lotes (Batch)."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Contenido de la respuesta"
+      },
+      "1": {
+        "name": "Imagen"
+      },
+      "2": {
+        "name": "Ejemplo de solicitud"
+      }
+    }
+  },
+  "ZML_JsonExtractor": {
+    "display_name": "ZML_Extractor de JSON de LLM",
+    "outputs": {
+      "0": {
+        "name": "Valor 1"
+      },
+      "1": {
+        "name": "Valor 2"
+      },
+      "2": {
+        "name": "Valor 3"
+      },
+      "3": {
+        "name": "Valor 4"
+      },
+      "4": {
+        "name": "Valor 5"
+      },
+      "5": {
+        "name": "Valor 6"
+      },
+      "6": {
+        "name": "Valor 7"
+      }
+    }
+  },
+  "ZML_LLM_ThoughtFilter": {
+    "display_name": "ZML_Filtro de pensamiento LLM",
+    "outputs": {
+      "0": {
+        "name": "Texto filtrado"
+      }
+    }
+  },
+  "ZML_BooleanInverter": {
+    "display_name": "ZML_Inversor booleano",
+    "inputs": {
+      "布尔值": {
+        "name": "Booleano"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Valor booleano invertido"
+      }
+    }
+  },
+  "ZML_RelativeComparison": {
+    "display_name": "ZML_Comprobación de igualdad",
+    "inputs": {
+      "目标A": {
+        "name": "Objetivo A"
+      },
+      "比较对象B": {
+        "name": "Comparar con B"
+      },
+      "比较对象C": {
+        "name": "Comparar con C"
+      },
+      "比较对象D": {
+        "name": "Comparar con D"
+      },
+      "比较对象E": {
+        "name": "Comparar con E"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Cantidad de coincidencias"
+      },
+      "1": {
+        "name": "Cualquier salida"
+      }
+    }
+  },
+  "ZML_AnyTypeSwitch": {
+    "display_name": "ZML_Conmutador de cualquier tipo",
+    "inputs": {
+      "判断": {
+        "name": "Condición"
+      },
+      "输入值1": {
+        "name": "Valor de entrada 1"
+      },
+      "输入值2": {
+        "name": "Valor de entrada 2"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Salida seleccionada"
+      }
+    }
+  },
+  "ZML_AnyTypeSwitchFive": {
+    "display_name": "ZML_Conmutador de cualquier tipo (5)",
+    "inputs": {
+      "索引": {
+        "name": "Índice",
+        "tooltip": "Busca a partir del valor de índice; si esa entrada no está conectada, busca en orden otras entradas."
+      },
+      "输入值1": {
+        "name": "Valor de entrada 1"
+      },
+      "输入值2": {
+        "name": "Valor de entrada 2"
+      },
+      "输入值3": {
+        "name": "Valor de entrada 3"
+      },
+      "输入值4": {
+        "name": "Valor de entrada 4"
+      },
+      "输入值5": {
+        "name": "Valor de entrada 5"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Salida seleccionada"
+      }
+    }
+  },
+  "ZML_SwitchOutput": {
+    "display_name": "ZML_Conmutar salida",
+    "inputs": {
+      "输入": {
+        "name": "Entrada"
+      },
+      "选择输出": {
+        "name": "Seleccionar salida"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Salida 1"
+      },
+      "1": {
+        "name": "Salida 2"
+      }
+    }
+  },
+  "ZML_AnyTypeSwitchFiveBoolean": {
+    "display_name": "ZML_Conmutador de cualquier tipo (5) booleano",
+    "inputs": {
+      "开关1": {
+        "name": "Interruptor 1"
+      },
+      "开关2": {
+        "name": "Interruptor 2"
+      },
+      "开关3": {
+        "name": "Interruptor 3"
+      },
+      "开关4": {
+        "name": "Interruptor 4"
+      },
+      "开关5": {
+        "name": "Interruptor 5"
+      },
+      "输入1": {
+        "name": "Entrada 1"
+      },
+      "输入2": {
+        "name": "Entrada 2"
+      },
+      "输入3": {
+        "name": "Entrada 3"
+      },
+      "输入4": {
+        "name": "Entrada 4"
+      },
+      "输入5": {
+        "name": "Entrada 5"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Salida 1"
+      },
+      "1": {
+        "name": "Salida 2"
+      },
+      "2": {
+        "name": "Salida 3"
+      },
+      "3": {
+        "name": "Salida 4"
+      },
+      "4": {
+        "name": "Salida 5"
+      }
+    }
+  },
+  "ZML_SwitchOutputFive": {
+    "display_name": "ZML_Conmutar salida (5)",
+    "inputs": {
+      "输入": {
+        "name": "Entrada"
+      },
+      "索引": {
+        "name": "Índice"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Salida 1"
+      },
+      "1": {
+        "name": "Salida 2"
+      },
+      "2": {
+        "name": "Salida 3"
+      },
+      "3": {
+        "name": "Salida 4"
+      },
+      "4": {
+        "name": "Salida 5"
+      }
+    }
+  },
+  "ZML_DownstreamNodeSwitch": {
+    "display_name": "ZML_Interruptor de nodos posteriores",
+    "inputs": {
+      "任意输入": {
+        "name": "Cualquier entrada"
+      },
+      "计数": {
+        "name": "Recuento"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Cualquier salida"
+      },
+      "1": {
+        "name": "Recuento actual"
+      }
+    }
+  },
+  "ZML_ArithmeticComparison": {
+    "display_name": "ZML_Comparación aritmética",
+    "inputs": {
+      "任意输入": {
+        "name": "Cualquier entrada"
+      },
+      "判断条件": {
+        "name": "Condición"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Cualquier salida"
+      },
+      "1": {
+        "name": "Resultado"
+      }
+    }
+  },
+  "ZML_DualBoolean": {
+    "display_name": "ZML_Interruptor booleano doble"
+  },
+  "ZML_TextCondition": {
+    "display_name": "ZML_Condición de texto",
+    "inputs": {
+      "输入文本": {
+        "name": "Texto de entrada"
+      },
+      "判断方式": {
+        "name": "Modo de comparación"
+      },
+      "检测文本": {
+        "name": "Texto de detección"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Verdadero"
+      },
+      "1": {
+        "name": "Falso"
+      },
+      "2": {
+        "name": "Resultado booleano"
+      }
+    }
+  },
+  "ZML_AnyTypeSwitchFiveBooleanV2": {
+    "display_name": "ZML_Conmutador de cualquier tipo (5) booleano V2",
+    "inputs": {
+      "索引判断": {
+        "name": "Comprobación de índice"
+      },
+      "False处理方式": {
+        "name": "Acción en False"
+      },
+      "输入1": {
+        "name": "Entrada 1"
+      },
+      "输入2": {
+        "name": "Entrada 2"
+      },
+      "输入3": {
+        "name": "Entrada 3"
+      },
+      "输入4": {
+        "name": "Entrada 4"
+      },
+      "输入5": {
+        "name": "Entrada 5"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Salida 1"
+      },
+      "1": {
+        "name": "Salida 2"
+      },
+      "2": {
+        "name": "Salida 3"
+      },
+      "3": {
+        "name": "Salida 4"
+      },
+      "4": {
+        "name": "Salida 5"
+      }
+    }
+  },
+  "ZmlLoraLoaderModelOnly": {
+    "display_name": "ZML_Cargador de LoRA (solo modelo)",
+    "inputs": {
+      "lora_名称": {
+        "name": "Nombre de LoRA"
+      },
+      "模型": {
+        "name": "Modelo"
+      },
+      "模型_强度": {
+        "name": "Intensidad del modelo"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Modelo de salida"
+      }
+    }
+  },
+  "ZmlLoraLoaderFive": {
+    "display_name": "ZML_Cargador de LoRA (5)",
+    "inputs": {
+      "模型": {
+        "name": "Modelo"
+      },
+      "lora_1_名称": {
+        "name": "Nombre de LoRA 1"
+      },
+      "权重_1_强度": {
+        "name": "Intensidad del peso 1"
+      },
+      "lora_2_名称": {
+        "name": "Nombre de LoRA 2"
+      },
+      "权重_2_强度": {
+        "name": "Intensidad del peso 2"
+      },
+      "lora_3_名称": {
+        "name": "Nombre de LoRA 3"
+      },
+      "权重_3_强度": {
+        "name": "Intensidad del peso 3"
+      },
+      "lora_4_名称": {
+        "name": "Nombre de LoRA 4"
+      },
+      "权重_4_强度": {
+        "name": "Intensidad del peso 4"
+      },
+      "lora_5_名称": {
+        "name": "Nombre de LoRA 5"
+      },
+      "权重_5_强度": {
+        "name": "Intensidad del peso 5"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Modelo de salida"
+      },
+      "1": {
+        "name": "Salida CLIP"
+      },
+      "2": {
+        "name": "Contenido de txt"
+      }
+    }
+  },
+  "ZmlLoraMetadataParser": {
+    "display_name": "ZML_Analizar metadatos de LoRA",
+    "inputs": {
+      "lora_名称": {
+        "name": "Nombre de LoRA"
+      },
+      "保存首张图像": {
+        "name": "Guardar primera imagen"
+      },
+      "保存触发词为txt": {
+        "name": "Guardar palabras de activación como .txt"
+      },
+      "保存介绍为log": {
+        "name": "Guardar descripción como .log"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen"
+      },
+      "3": {
+        "name": "Analizado"
+      }
+    }
+  },
+  "ZmlPowerLoraLoader": {
+    "display_name": "ZML_Cargador de LoRA potente",
+    "outputs": {
+      "2": {
+        "name": "Lista de nombres de LoRA"
+      },
+      "3": {
+        "name": "Imagen de vista previa"
+      },
+      "4": {
+        "name": "Palabras de activación"
+      },
+      "5": {
+        "name": "Texto personalizado"
+      }
+    }
+  },
+  "ZmlNameLoraLoader": {
+    "display_name": "ZML_Cargar LoRA por nombre",
+    "inputs": {
+      "模型": {
+        "name": "Modelo"
+      },
+      "LoRA名称列表": {
+        "name": "Lista de nombres de LoRA"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Modelo de salida"
+      },
+      "1": {
+        "name": "Salida CLIP"
+      }
+    }
+  },
+  "ZmlLoraListOutput": {
+    "display_name": "ZML_Cargar LoRA desde ruta",
+    "inputs": {
+      "文件夹路径": {
+        "name": "Ruta de carpeta"
+      },
+      "lora数量": {
+        "name": "Cantidad de LoRA"
+      },
+      "权重": {
+        "name": "Peso"
+      },
+      "索引": {
+        "name": "Índice"
+      },
+      "模型": {
+        "name": "Modelo"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Modelo"
+      },
+      "2": {
+        "name": "LoRA actual"
+      },
+      "3": {
+        "name": "Todos los LoRA"
+      }
+    }
+  },
+  "ZML_NovelAI_V4": {
+    "inputs": {
+      "提示词": {
+        "name": "Prompt"
+      },
+      "负面提示词": {
+        "name": "Prompt negativo"
+      },
+      "模型": {
+        "name": "Modelo"
+      },
+      "宽度": {
+        "name": "Ancho"
+      },
+      "高度": {
+        "name": "Alto"
+      },
+      "步数": {
+        "name": "Pasos"
+      },
+      "采样器": {
+        "name": "Muestreador"
+      },
+      "种子": {
+        "name": "Semilla"
+      },
+      "角色1_提示词": {
+        "name": "Prompt del personaje 1"
+      },
+      "角色1_负面": {
+        "name": "Negativo del personaje 1"
+      },
+      "角色1_位置": {
+        "name": "Posición del personaje 1"
+      },
+      "角色2_提示词": {
+        "name": "Prompt del personaje 2"
+      },
+      "角色2_位置": {
+        "name": "Posición del personaje 2"
+      },
+      "角色3_提示词": {
+        "name": "Prompt del personaje 3"
+      },
+      "角色3_位置": {
+        "name": "Posición del personaje 3"
+      },
+      "Vibe图片": {
+        "name": "Imagen Vibe",
+        "tooltip": "Imagen Vibe Transfer."
+      },
+      "Vibe强度": {
+        "name": "Intensidad de Vibe"
+      },
+      "参考图": {
+        "name": "Imagen de referencia",
+        "tooltip": "Imagen Precise Reference."
+      },
+      "参考模式": {
+        "name": "Modo de referencia"
+      },
+      "参考强度": {
+        "name": "Intensidad de referencia"
+      },
+      "参考图_CacheKey": {
+        "name": "Clave de caché de la imagen de referencia",
+        "tooltip": "Opcional: introduce manualmente la Cache Key (si la subida automática falla)."
+      },
+      "基础图": {
+        "name": "Imagen base",
+        "tooltip": "Imagen base Img2Img."
+      },
+      "Img2Img强度": {
+        "name": "Intensidad de Img2Img"
+      },
+      "使用坐标": {
+        "name": "Usar coordenadas"
+      },
+      "CFG重缩放": {
+        "name": "Reescalado de CFG"
+      },
+      "自动上传参考图": {
+        "name": "Subir automáticamente la imagen de referencia",
+        "tooltip": "Si está desactivado, la Cache Key debe proporcionarse manualmente."
+      },
+      "代理地址": {
+        "name": "Dirección del proxy",
+        "tooltip": "Opcional: http://localhost:7890"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen"
+      },
+      "1": {
+        "name": "Información de generación"
+      }
+    }
+  },
+  "ZML_SubflowExportImage": {
+    "display_name": "ZML_Exportar imagen (subflujo)",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      }
+    }
+  },
+  "ZML_SubflowExportAny": {
+    "display_name": "ZML_Exportar cualquier dato (subflujo)",
+    "inputs": {
+      "任意数据": {
+        "name": "Cualquier dato"
+      }
+    }
+  },
+  "ZML_ParallelJsonContainer": {
+    "display_name": "ZML_Subflujo multihilo",
+    "inputs": {
+      "JSON工作流": {
+        "name": "Flujo de trabajo JSON"
+      },
+      "执行次数": {
+        "name": "Número de ejecuciones"
+      },
+      "并行线程数": {
+        "name": "Número de hilos paralelos"
+      },
+      "执行完成后清理缓存": {
+        "name": "Borrar caché al finalizar la ejecución",
+        "tooltip": "Realiza una limpieza completa tras finalizar todas las tareas, incluida la descarga de modelos, la recolección de basura de Python y la liberación de la caché de CUDA, para reducir residuos de memoria y VRAM por la ejecución del flujo de trabajo. Conviene activarlo cuando 'Devolver imagen' está desactivado; de lo contrario puede no surtir efecto."
+      },
+      "返回图像": {
+        "name": "Devolver imagen"
+      },
+      "控制台日志": {
+        "name": "Registro de consola"
+      },
+      "变量包": {
+        "name": "Paquete de variables"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Lista de imágenes"
+      },
+      "1": {
+        "name": "Lista de datos de cualquier tipo"
+      },
+      "2": {
+        "name": "Estado de ejecución"
+      }
+    }
+  },
+  "ZML_ParallelVariableText": {
+    "display_name": "ZML_Variable_Lista de texto",
+    "inputs": {
+      "文本列表": {
+        "name": "Lista de texto"
+      },
+      "占位符": {
+        "name": "Marcador de posición"
+      },
+      "输入变量包": {
+        "name": "Paquete de variables de entrada"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Paquete de variables de salida"
+      }
+    }
+  },
+  "ZML_ParallelVariableInt": {
+    "display_name": "ZML_Variable_Secuencia de enteros",
+    "inputs": {
+      "起始值": {
+        "name": "Inicio"
+      },
+      "步长": {
+        "name": "Paso"
+      },
+      "占位符": {
+        "name": "Marcador de posición"
+      },
+      "输入变量包": {
+        "name": "Paquete de variables de entrada"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Paquete de variables de salida"
+      }
+    }
+  },
+  "ZML_ParallelVariableFloat": {
+    "display_name": "ZML_Variable_Secuencia de flotantes",
+    "inputs": {
+      "起始值": {
+        "name": "Inicio"
+      },
+      "步长": {
+        "name": "Paso"
+      },
+      "占位符": {
+        "name": "Marcador de posición"
+      },
+      "输入变量包": {
+        "name": "Paquete de variables de entrada"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Paquete de variables de salida"
+      }
+    }
+  },
+  "ZML_ParallelVariableSeed": {
+    "display_name": "ZML_Variable_Semilla aleatoria",
+    "inputs": {
+      "种子": {
+        "name": "Semilla"
+      },
+      "模式": {
+        "name": "Modo"
+      },
+      "占位符": {
+        "name": "Marcador de posición"
+      },
+      "输入变量包": {
+        "name": "Paquete de variables de entrada"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Paquete de variables de salida"
+      }
+    }
+  },
+  "ZML_ParallelVariableImageFolder": {
+    "display_name": "ZML_Variable_Carpeta de imágenes",
+    "inputs": {
+      "文件夹路径": {
+        "name": "Ruta de carpeta"
+      },
+      "占位符": {
+        "name": "Marcador de posición"
+      },
+      "输入变量包": {
+        "name": "Paquete de variables de entrada"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Paquete de variables de salida"
+      }
+    }
+  },
+  "ZML_ParallelVariableImage": {
+    "display_name": "ZML_Variable_Entrada de imagen",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      },
+      "占位符": {
+        "name": "Marcador de posición"
+      },
+      "输入变量包": {
+        "name": "Paquete de variables de entrada"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Paquete de variables de salida"
+      }
+    }
+  },
+  "ZML_ParallelVariableAny": {
+    "display_name": "ZML_Variable_Entrada de cualquier tipo",
+    "inputs": {
+      "任意数据": {
+        "name": "Cualquier dato"
+      },
+      "占位符": {
+        "name": "Marcador de posición"
+      },
+      "输入变量包": {
+        "name": "Paquete de variables de entrada"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Paquete de variables de salida"
+      }
+    }
+  },
+  "ZML_SubflowLoadImage": {
+    "display_name": "ZML_Carga inteligente de imagen (subflujo)",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      }
+    }
+  },
+  "ZML_PromptUINode": {
+    "display_name": "ZML_Cargador de prompts etiquetados",
+    "outputs": {
+      "0": {
+        "name": "Prompt"
+      }
+    }
+  },
+  "ZML_ImageDeform": {
+    "display_name": "ZML_Deformación de imagen - Licuar",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen"
+      }
+    }
+  },
+  "ZML_CylindricalProjection": {
+    "display_name": "ZML_Proyección cilíndrica",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      },
+      "输出宽度": {
+        "name": "Ancho de salida"
+      },
+      "输出高度": {
+        "name": "Alto de salida"
+      },
+      "水平视角_度": {
+        "name": "FOV horizontal (grados)"
+      },
+      "无缝水平循环": {
+        "name": "Bucle horizontal sin costuras"
+      },
+      "透明背景": {
+        "name": "Fondo transparente"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen panorámica"
+      }
+    }
+  },
+  "ZML_PanoViewer": {
+    "display_name": "ZML_Vista previa panorámica",
+    "inputs": {
+      "全景图像": {
+        "name": "Imagen panorámica"
+      },
+      "预览模式": {
+        "name": "Modo de vista previa"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Salida"
+      }
+    }
+  },
+  "ZML_ImageColorAdjust": {
+    "display_name": "ZML_Ajuste visual de color",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen ajustada"
+      }
+    }
+  },
+  "ZML_LimitResolution": {
+    "display_name": "ZML_Limitar formato de resolución",
+    "inputs": {
+      "倍数": {
+        "name": "Múltiplo"
+      },
+      "模式": {
+        "name": "Modo"
+      },
+      "数值_A": {
+        "name": "Valor A"
+      },
+      "数值_B": {
+        "name": "Valor B"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Resultado A"
+      },
+      "1": {
+        "name": "Resultado B"
+      }
+    }
+  },
+  "ZML_CropPureColorBackground": {
+    "display_name": "ZML_Recortar fondo de color sólido",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      },
+      "处理模式": {
+        "name": "Modo de procesamiento"
+      },
+      "背景颜色": {
+        "name": "Color de fondo"
+      },
+      "阈值": {
+        "name": "Umbral"
+      },
+      "矩形保留像素": {
+        "name": "Píxeles a conservar en rectángulo"
+      },
+      "不规则形状保留像素": {
+        "name": "Píxeles a conservar en forma irregular"
+      },
+      "透明图像添加背景": {
+        "name": "Añadir fondo a imagen transparente"
+      },
+      "自定义背景颜色": {
+        "name": "Color de fondo personalizado"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen"
+      }
+    }
+  },
+  "ZML_AddSolidColorBackground": {
+    "display_name": "ZML_Añadir fondo de color sólido",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      },
+      "处理模式": {
+        "name": "Modo de procesamiento"
+      },
+      "背景颜色": {
+        "name": "Color de fondo"
+      },
+      "外拓像素": {
+        "name": "Píxeles de expansión"
+      },
+      "外拓方向": {
+        "name": "Dirección de expansión"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen"
+      }
+    }
+  },
+  "ZML_VisualCropImage": {
+    "display_name": "ZML_Recorte visual de imagen",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      },
+      "模式": {
+        "name": "Modo"
+      },
+      "保持图像大小": {
+        "name": "Mantener tamaño de la imagen"
+      },
+      "裁剪比例": {
+        "name": "Proporción de recorte"
+      },
+      "裁剪宽度": {
+        "name": "Ancho de recorte"
+      },
+      "裁剪高度": {
+        "name": "Alto de recorte"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen"
+      },
+      "1": {
+        "name": "Parte eliminada"
+      },
+      "2": {
+        "name": "Máscara"
+      }
+    }
+  },
+  "ZML_MergeImages": {
+    "display_name": "ZML_Combinar imágenes",
+    "inputs": {
+      "底图": {
+        "name": "Imagen de fondo"
+      },
+      "前景图_1": {
+        "name": "Primer plano 1"
+      },
+      "前景图_2": {
+        "name": "Primer plano 2"
+      },
+      "前景图_3": {
+        "name": "Primer plano 3"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen"
+      }
+    }
+  },
+  "ZML_ImagePainter": {
+    "display_name": "ZML_Pintar",
+    "inputs": {
+      "默认宽": {
+        "name": "Ancho predeterminado"
+      },
+      "默认高": {
+        "name": "Alto predeterminado"
+      },
+      "清空绘制内容": {
+        "name": "Borrar dibujo",
+        "tooltip": "Cuando este botón está activado, el lienzo se limpia cada vez que se abre la interfaz de dibujo."
+      },
+      "启用自适应动画": {
+        "name": "Activar animación adaptativa",
+        "tooltip": "Cuando está activado, la interfaz muestra una animación de ajuste de ventana al abrirse; cuando está desactivado, se abre directamente con el tamaño predeterminado."
+      },
+      "图像": {
+        "name": "Imagen"
+      },
+      "画笔图像": {
+        "name": "Imagen de pincel"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen"
+      },
+      "1": {
+        "name": "Capa de dibujo"
+      },
+      "2": {
+        "name": "Máscara"
+      }
+    }
+  },
+  "ZML_ColorPicker": {
+    "display_name": "ZML_Selector de color",
+    "inputs": {
+      "颜色代码": {
+        "name": "Código de color"
+      },
+      "随机输出颜色": {
+        "name": "Color de salida aleatorio"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Código de color"
+      }
+    }
+  },
+  "ZML_ColorToMask": {
+    "display_name": "ZML_Color a máscara",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      },
+      "颜色代码1": {
+        "name": "Código de color 1"
+      },
+      "颜色代码2": {
+        "name": "Código de color 2"
+      },
+      "颜色代码3": {
+        "name": "Código de color 3"
+      },
+      "容差": {
+        "name": "Tolerancia"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Máscara 1"
+      },
+      "1": {
+        "name": "Máscara 2"
+      },
+      "2": {
+        "name": "Máscara 3"
+      }
+    }
+  },
+  "ZML_AutoCensorNode": {
+    "display_name": "ZML_Censura YOLO",
+    "inputs": {
+      "原始图像": {
+        "name": "Imagen original"
+      },
+      "YOLO模型": {
+        "name": "Modelo YOLO"
+      },
+      "置信度阈值": {
+        "name": "Umbral de confianza"
+      },
+      "覆盖模式": {
+        "name": "Modo de cobertura"
+      },
+      "拉伸图像": {
+        "name": "Estirar imagen"
+      },
+      "审查模式": {
+        "name": "Modo de censura",
+        "tooltip": "Cuando el Modo de Censura está activado y se detectan objetivos, se emite directamente la imagen censurada."
+      },
+      "马赛克数量": {
+        "name": "Cantidad de mosaicos"
+      },
+      "遮罩缩放系数": {
+        "name": "Factor de escala de máscara"
+      },
+      "遮罩膨胀": {
+        "name": "Dilatación de máscara"
+      },
+      "安全审查图像": {
+        "name": "Imagen censurada",
+        "tooltip": "Cuando el Modo de Censura está activado y se detectan objetivos, se emite directamente la imagen censurada."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen procesada"
+      },
+      "1": {
+        "name": "Máscara de detección"
+      },
+      "2": {
+        "name": "Resultado de detección"
+      }
+    }
+  },
+  "ZML_CustomCensorNode": {
+    "display_name": "ZML_Censura con máscara",
+    "inputs": {
+      "原始图像": {
+        "name": "Imagen original"
+      },
+      "遮罩": {
+        "name": "Máscara"
+      },
+      "覆盖模式": {
+        "name": "Modo de cobertura"
+      },
+      "拉伸图像": {
+        "name": "Estirar imagen"
+      },
+      "马赛克数量": {
+        "name": "Cantidad de mosaicos"
+      },
+      "遮罩缩放系数": {
+        "name": "Factor de escala de máscara"
+      },
+      "遮罩膨胀": {
+        "name": "Dilatación de máscara"
+      },
+      "覆盖图": {
+        "name": "Imagen superpuesta"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen procesada"
+      },
+      "1": {
+        "name": "Máscara procesada"
+      }
+    }
+  },
+  "ZML_YoloToMask": {
+    "display_name": "ZML_YOLO a máscara",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      },
+      "YOLO模型": {
+        "name": "Modelo YOLO"
+      },
+      "置信度阈值": {
+        "name": "Umbral de confianza"
+      },
+      "遮罩缩放系数": {
+        "name": "Factor de escala de máscara"
+      },
+      "遮罩膨胀": {
+        "name": "Dilatación de máscara"
+      },
+      "描边颜色": {
+        "name": "Color de contorno",
+        "tooltip": "Color del contorno como código hexadecimal (p. ej. #RRGGBB). Predeterminado: rojo."
+      },
+      "描边厚度": {
+        "name": "Grosor del contorno"
+      },
+      "保持裁剪图像原始分辨率": {
+        "name": "Mantener la resolución original de la imagen recortada",
+        "tooltip": "Si es True, la imagen recortada conserva la resolución original de la imagen de entrada y rellena los píxeles transparentes; si es False, los alrededores transparentes se recortan automáticamente y solo se conserva el contenido mínimo."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Máscara"
+      },
+      "1": {
+        "name": "Máscara invertida"
+      },
+      "2": {
+        "name": "Imagen con contorno"
+      },
+      "3": {
+        "name": "Imagen recortada"
+      }
+    }
+  },
+  "ZML_MaskSplitNode": {
+    "display_name": "ZML_Dividir máscara",
+    "inputs": {
+      "宽度": {
+        "name": "Ancho"
+      },
+      "高度": {
+        "name": "Alto"
+      },
+      "分割比例": {
+        "name": "Proporción de división"
+      },
+      "分割方向": {
+        "name": "Dirección de división"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Máscara A"
+      },
+      "1": {
+        "name": "Máscara B"
+      },
+      "2": {
+        "name": "Máscara A aislada"
+      },
+      "3": {
+        "name": "Máscara B aislada"
+      },
+      "4": {
+        "name": "Máscara completa"
+      }
+    }
+  },
+  "ZML_MaskSplitNode_Five": {
+    "display_name": "ZML_Dividir máscara (5)",
+    "inputs": {
+      "宽度": {
+        "name": "Ancho"
+      },
+      "高度": {
+        "name": "Alto"
+      },
+      "分割数量": {
+        "name": "Cantidad de divisiones"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Máscara 1"
+      },
+      "1": {
+        "name": "Máscara 2"
+      },
+      "2": {
+        "name": "Máscara 3"
+      },
+      "3": {
+        "name": "Máscara 4"
+      },
+      "4": {
+        "name": "Máscara 5"
+      },
+      "5": {
+        "name": "Máscara aislada"
+      },
+      "6": {
+        "name": "Máscara completa"
+      }
+    }
+  },
+  "ZML_ImageRotate": {
+    "display_name": "ZML_Rotar imagen",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      },
+      "旋转方向": {
+        "name": "Dirección de rotación"
+      },
+      "旋转角度": {
+        "name": "Ángulo de rotación"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen rotada"
+      }
+    }
+  },
+  "ZML_PauseNode": {
+    "display_name": "ZML_Selección de imagen con pausa",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen 1"
+      },
+      "1": {
+        "name": "Imagen 2"
+      },
+      "2": {
+        "name": "Imagen 3"
+      }
+    }
+  },
+  "ZML_AudioPlayerNode": {
+    "display_name": "ZML_Notificación",
+    "inputs": {
+      "音频文件": {
+        "name": "Archivo de audio"
+      },
+      "播放音量": {
+        "name": "Volumen de reproducción"
+      },
+      "启用弹窗": {
+        "name": "Activar ventana emergente"
+      },
+      "主标题": {
+        "name": "Título principal"
+      },
+      "副标题": {
+        "name": "Subtítulo"
+      },
+      "风格": {
+        "name": "Estilo"
+      },
+      "弹窗位置": {
+        "name": "Posición de la ventana emergente"
+      },
+      "通知类型": {
+        "name": "Tipo de notificación"
+      },
+      "任意输入": {
+        "name": "Cualquier entrada"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Cualquier salida"
+      }
+    }
+  },
+  "ZML_PureAudioPlayerNode": {
+    "display_name": "ZML_Reproductor de audio",
+    "inputs": {
+      "音频文件": {
+        "name": "Archivo de audio"
+      },
+      "播放音量": {
+        "name": "Volumen de reproducción"
+      },
+      "任意输入": {
+        "name": "Cualquier entrada"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Cualquier salida"
+      }
+    }
+  },
+  "ZML_MaskSeparateDistance": {
+    "display_name": "ZML_Separar máscaras (2)",
+    "inputs": {
+      "输入遮罩": {
+        "name": "Máscara de entrada"
+      },
+      "分离阈值": {
+        "name": "Umbral de separación"
+      },
+      "最小面积比例": {
+        "name": "Proporción de área mínima"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Máscara izquierda"
+      },
+      "1": {
+        "name": "Máscara derecha"
+      }
+    }
+  },
+  "ZML_MaskSeparateThree": {
+    "display_name": "ZML_Separar máscaras (3)",
+    "inputs": {
+      "输入遮罩": {
+        "name": "Máscara de entrada"
+      },
+      "分离阈值_1": {
+        "name": "Umbral de separación 1"
+      },
+      "分离阈值_2": {
+        "name": "Umbral de separación 2"
+      },
+      "最小面积比例": {
+        "name": "Proporción de área mínima"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Máscara 1 izquierda"
+      },
+      "1": {
+        "name": "Máscara 2 central"
+      },
+      "2": {
+        "name": "Máscara 3 derecha"
+      },
+      "3": {
+        "name": "Máscara restante"
+      }
+    }
+  },
+  "ZML_UnifyImageResolution": {
+    "display_name": "ZML_Unificar resolución de imágenes",
+    "inputs": {
+      "分辨率": {
+        "name": "Resolución"
+      },
+      "宽度": {
+        "name": "Ancho"
+      },
+      "高度": {
+        "name": "Alto"
+      },
+      "处理模式": {
+        "name": "Modo de procesamiento"
+      },
+      "图像1": {
+        "name": "Imagen 1"
+      },
+      "图像2": {
+        "name": "Imagen 2"
+      },
+      "图像3": {
+        "name": "Imagen 3"
+      },
+      "图像4": {
+        "name": "Imagen 4"
+      },
+      "图像5": {
+        "name": "Imagen 5"
+      },
+      "图像6": {
+        "name": "Imagen 6"
+      },
+      "图像7": {
+        "name": "Imagen 7"
+      },
+      "图像8": {
+        "name": "Imagen 8"
+      },
+      "图像9": {
+        "name": "Imagen 9"
+      },
+      "图像10": {
+        "name": "Imagen 10"
+      },
+      "图像11": {
+        "name": "Imagen 11"
+      },
+      "图像12": {
+        "name": "Imagen 12"
+      },
+      "图像13": {
+        "name": "Imagen 13"
+      },
+      "图像14": {
+        "name": "Imagen 14"
+      },
+      "图像15": {
+        "name": "Imagen 15"
+      },
+      "图像16": {
+        "name": "Imagen 16"
+      },
+      "图像17": {
+        "name": "Imagen 17"
+      },
+      "图像18": {
+        "name": "Imagen 18"
+      },
+      "图像19": {
+        "name": "Imagen 19"
+      },
+      "图像20": {
+        "name": "Imagen 20"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen"
+      },
+      "1": {
+        "name": "Ancho de salida"
+      },
+      "2": {
+        "name": "Alto de salida"
+      }
+    }
+  },
+  "ZML_LimitMaskShape": {
+    "display_name": "ZML_Limitar forma de máscara",
+    "inputs": {
+      "遮罩": {
+        "name": "Máscara"
+      },
+      "形状": {
+        "name": "Forma"
+      },
+      "膨胀系数": {
+        "name": "Factor de dilatación"
+      },
+      "最小面积比例": {
+        "name": "Proporción de área mínima"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Máscara de forma"
+      }
+    }
+  },
+  "ZML_LimitImageAspect": {
+    "display_name": "ZML_Limitar relación de aspecto de imagen",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      },
+      "目标比例": {
+        "name": "Proporción objetivo"
+      },
+      "模式": {
+        "name": "Modo"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen procesada"
+      }
+    }
+  },
+  "ZML_MaskCropNode": {
+    "display_name": "ZML_Recortar máscara",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      },
+      "遮罩": {
+        "name": "Máscara"
+      },
+      "遮罩缩放系数": {
+        "name": "Factor de escala de máscara"
+      },
+      "保持原始分辨率": {
+        "name": "Mantener resolución original"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen recortada"
+      },
+      "1": {
+        "name": "Recorte invertido"
+      },
+      "2": {
+        "name": "Máscara invertida"
+      }
+    }
+  },
+  "ZML_ImageSelectorNode": {
+    "display_name": "ZML_Selector de imágenes",
+    "inputs": {
+      "图像1": {
+        "name": "Imagen 1"
+      },
+      "索引选择": {
+        "name": "Selección de índice"
+      },
+      "随机选择": {
+        "name": "Selección aleatoria"
+      },
+      "图像2": {
+        "name": "Imagen 2"
+      },
+      "图像3": {
+        "name": "Imagen 3"
+      },
+      "图像4": {
+        "name": "Imagen 4"
+      },
+      "图像5": {
+        "name": "Imagen 5"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen seleccionada"
+      }
+    }
+  },
+  "ZML_BufferNode": {
+    "display_name": "ZML_Búfer",
+    "inputs": {
+      "缓冲时间": {
+        "name": "Tiempo de búfer"
+      },
+      "任意输入": {
+        "name": "Cualquier entrada"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Cualquier salida"
+      }
+    }
+  },
+  "ZML_SeparateImageLayers": {
+    "display_name": "ZML_Separar capas",
+    "inputs": {
+      "图像": {
+        "name": "Imagen",
+        "tooltip": "Imagen de entrada; admite imágenes RGBA con fondo transparente."
+      },
+      "最小面积比例": {
+        "name": "Proporción de área mínima",
+        "tooltip": "Umbral para filtrar regiones pequeñas como fracción del área total de la imagen. Por ejemplo, 0.01 filtra las regiones menores que el 1% del área de la imagen."
+      },
+      "合并阈值": {
+        "name": "Umbral de combinación",
+        "tooltip": "Umbral (píxeles) para fusionar capas. Si la separación en píxeles entre dos capas es menor que este valor, se fusionan en una sola."
+      },
+      "检测背景": {
+        "name": "Detectar fondo",
+        "tooltip": "Color de fondo usado para detectar y separar. Al seleccionar 'Transparente', se usa primero el canal Alpha."
+      },
+      "填充背景": {
+        "name": "Rellenar fondo",
+        "tooltip": "Color de relleno para las áreas fuera de la región tras la separación. 'Transparente' requiere salida en formato RGBA."
+      },
+      "自定义检测背景颜色": {
+        "name": "Color personalizado para detectar fondo",
+        "tooltip": "Color de fondo de detección personalizado, en formato #RRGGBB o valores RGB."
+      },
+      "自定义填充背景颜色": {
+        "name": "Color de fondo de relleno personalizado",
+        "tooltip": "Color de fondo de relleno personalizado, en formato #RRGGBB o valores RGB."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen separada"
+      },
+      "1": {
+        "name": "Cantidad de capas"
+      }
+    }
+  },
+  "ZML_PythonPathNode": {
+    "display_name": "ZML_Ruta de Python",
+    "inputs": {
+      "包名称": {
+        "name": "Nombre del paquete",
+        "tooltip": "Nombres de paquetes a comprobar; se pueden separar varios con comas. La versión de Python se muestra automáticamente."
+      },
+      "全部包列表": {
+        "name": "Lista completa de paquetes",
+        "tooltip": "Cuando está activado, muestra la lista de todos los paquetes instalados (similar a pip list)."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Ruta de Python"
+      },
+      "1": {
+        "name": "Ruta de pip"
+      },
+      "2": {
+        "name": "Información de versiones de paquetes"
+      }
+    }
+  },
+  "ZML_CodeViewerNode": {
+    "display_name": "ZML_Visor de código de nodos",
+    "inputs": {
+      "任意输入": {
+        "name": "Cualquier entrada",
+        "tooltip": "Conecta la salida de cualquier nodo; el código fuente del nodo anterior se localiza automáticamente."
+      },
+      "显示完整代码": {
+        "name": "Mostrar código completo",
+        "tooltip": "True muestra el código completo de la clase; False muestra solo el código de funciones/métodos."
+      },
+      "包含导入语句": {
+        "name": "Incluir declaraciones de importación",
+        "tooltip": "Incluir sentencias import al inicio del código."
+      },
+      "不执行上游": {
+        "name": "Omitir aguas arriba"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Nombre de la clase del nodo"
+      },
+      "1": {
+        "name": "Nombre del archivo del nodo"
+      },
+      "2": {
+        "name": "Código del nodo"
+      }
+    }
+  },
+  "ZML_MaskAddSubNode": {
+    "display_name": "ZML_Suma y resta de máscaras",
+    "inputs": {
+      "遮罩1": {
+        "name": "Máscara 1"
+      },
+      "遮罩2": {
+        "name": "Máscara 2"
+      },
+      "操作": {
+        "name": "Operación"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Máscara de salida"
+      }
+    }
+  },
+  "ZML_AddTextWatermark": {
+    "display_name": "ZML_Añadir marca de agua de texto",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      },
+      "文本": {
+        "name": "Texto"
+      },
+      "字体": {
+        "name": "Fuente"
+      },
+      "字体大小": {
+        "name": "Tamaño de fuente"
+      },
+      "颜色": {
+        "name": "Color"
+      },
+      "不透明度": {
+        "name": "Opacidad"
+      },
+      "书写方向": {
+        "name": "Dirección de escritura"
+      },
+      "位置": {
+        "name": "Posición"
+      },
+      "水平边距": {
+        "name": "Margen horizontal"
+      },
+      "垂直边距": {
+        "name": "Margen vertical"
+      },
+      "字符间距": {
+        "name": "Espaciado entre caracteres"
+      },
+      "行间距": {
+        "name": "Interlineado"
+      },
+      "描边宽度": {
+        "name": "Ancho del contorno"
+      },
+      "描边颜色": {
+        "name": "Color de contorno"
+      },
+      "全屏水印旋转角度": {
+        "name": "Ángulo de marca de agua a pantalla completa"
+      },
+      "全屏水印密度": {
+        "name": "Densidad de marca de agua a pantalla completa"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen"
+      }
+    }
+  },
+  "ZML_TextToImage": {
+    "display_name": "ZML_Texto a imagen",
+    "inputs": {
+      "文本": {
+        "name": "Texto"
+      },
+      "字体": {
+        "name": "Fuente"
+      },
+      "字体大小": {
+        "name": "Tamaño de fuente"
+      },
+      "颜色": {
+        "name": "Color"
+      },
+      "书写方向": {
+        "name": "Dirección de escritura"
+      },
+      "字符间距": {
+        "name": "Espaciado entre caracteres"
+      },
+      "行间距": {
+        "name": "Interlineado"
+      },
+      "文字描边宽度": {
+        "name": "Ancho del contorno del texto"
+      },
+      "文字描边颜色": {
+        "name": "Color del contorno del texto"
+      },
+      "背景颜色": {
+        "name": "Color de fondo"
+      },
+      "图像大小模式": {
+        "name": "Modo de tamaño de imagen"
+      },
+      "图像宽": {
+        "name": "Ancho de imagen"
+      },
+      "图像高": {
+        "name": "Alto de imagen"
+      },
+      "文本图像占比": {
+        "name": "Proporción texto/imagen",
+        "tooltip": "Este parámetro solo surte efecto cuando hay una imagen conectada."
+      },
+      "图像拼接方向": {
+        "name": "Dirección de unión de imágenes",
+        "tooltip": "Este parámetro solo surte efecto cuando hay una imagen conectada."
+      },
+      "外边框宽度": {
+        "name": "Ancho del borde exterior",
+        "tooltip": "Este parámetro solo surte efecto cuando hay una imagen conectada."
+      },
+      "外边框颜色": {
+        "name": "Color del borde exterior",
+        "tooltip": "Este parámetro solo surte efecto cuando hay una imagen conectada."
+      },
+      "内边框宽度": {
+        "name": "Ancho del borde interior",
+        "tooltip": "Este parámetro solo surte efecto cuando hay una imagen conectada."
+      },
+      "内边框颜色": {
+        "name": "Color del borde interior",
+        "tooltip": "Este parámetro solo surte efecto cuando hay una imagen conectada."
+      },
+      "输入图像": {
+        "name": "Imagen de entrada"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen"
+      }
+    }
+  },
+  "ZML_AddImageWatermark": {
+    "display_name": "ZML_Añadir marca de agua de imagen",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      },
+      "水印大小比例": {
+        "name": "Proporción del tamaño de la marca de agua"
+      },
+      "不透明度": {
+        "name": "Opacidad"
+      },
+      "位置": {
+        "name": "Posición"
+      },
+      "水平边距": {
+        "name": "Margen horizontal"
+      },
+      "垂直边距": {
+        "name": "Margen vertical"
+      },
+      "全屏水印旋转角度": {
+        "name": "Ángulo de marca de agua a pantalla completa"
+      },
+      "全屏水印密度": {
+        "name": "Densidad de marca de agua a pantalla completa"
+      },
+      "全屏水印间距": {
+        "name": "Espaciado de marca de agua a pantalla completa"
+      },
+      "水印图像": {
+        "name": "Imagen de marca de agua"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Imagen"
+      }
+    }
+  },
+  "ZML_TextInput": {
+    "display_name": "ZML_Entrada de texto",
+    "inputs": {
+      "文本": {
+        "name": "Texto"
+      },
+      "文本输入": {
+        "name": "Texto de entrada"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Texto"
+      }
+    }
+  },
+  "ZML_TextList": {
+    "display_name": "ZML_Lista de texto",
+    "inputs": {
+      "固定文本": {
+        "name": "Texto fijo",
+        "tooltip": "El texto de aquí se combina en cada elemento de la lista de textos."
+      },
+      "多行文本": {
+        "name": "Texto multilínea"
+      },
+      "起始索引": {
+        "name": "Índice inicial",
+        "tooltip": "Línea desde la que se empieza a ejecutar (0 es la primera línea)."
+      },
+      "执行上限": {
+        "name": "Límite de ejecuciones",
+        "tooltip": "Máximo de líneas a ejecutar; 0 significa sin límite."
+      },
+      "列表输入": {
+        "name": "Entrada de lista",
+        "tooltip": "Conecta la salida de lista de otro nodo; se combinará con el texto multilínea."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Texto"
+      }
+    }
+  },
+  "ZML_WriteText": {
+    "display_name": "ZML_Escribir texto",
+    "inputs": {
+      "文本A": {
+        "name": "Texto A"
+      },
+      "文本B": {
+        "name": "Texto B"
+      },
+      "保存路径": {
+        "name": "Ruta de guardado"
+      }
+    }
+  },
+  "ZML_PresetText": {
+    "display_name": "ZML_Texto predefinido",
+    "inputs": {
+      "预设1": {
+        "name": "Preajuste 1"
+      },
+      "预设2": {
+        "name": "Preajuste 2"
+      },
+      "预设3": {
+        "name": "Preajuste 3"
+      },
+      "预设4": {
+        "name": "Preajuste 4"
+      },
+      "预设5": {
+        "name": "Preajuste 5"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Texto combinado"
+      }
+    }
+  },
+  "ZML_ImageToHTML": {
+    "display_name": "ZML_Imagen a HTML",
+    "inputs": {
+      "文件名": {
+        "name": "Nombre de archivo"
+      },
+      "保存路径": {
+        "name": "Ruta de guardado"
+      },
+      "纯图片输出": {
+        "name": "Salida solo de imagen"
+      },
+      "标题": {
+        "name": "Título"
+      },
+      "附加图像分辨率": {
+        "name": "Adjuntar resolución de imagen"
+      },
+      "GIF帧率": {
+        "name": "FPS de GIF"
+      },
+      "图像": {
+        "name": "Imagen"
+      },
+      "附加图像": {
+        "name": "Adjuntar imagen"
+      }
+    }
+  },
+  "ZML_DualFloat": {
+    "display_name": "ZML_Doble flotante"
+  },
+  "ZML_DualInteger": {
+    "display_name": "ZML_Doble entero"
+  },
+  "ZML_DualIntegerV2": {
+    "display_name": "ZML_Doble entero V2",
+    "inputs": {
+      "预设宽": {
+        "name": "Ancho del preajuste"
+      },
+      "预设高": {
+        "name": "Alto del preajuste"
+      },
+      "索引值": {
+        "name": "Valor de índice"
+      },
+      "随机宽高对应": {
+        "name": "Correspondencia aleatoria de ancho/alto"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Ancho predefinido"
+      },
+      "1": {
+        "name": "Alto predefinido"
+      }
+    }
+  },
+  "ZML_DualIntegerV3": {
+    "display_name": "ZML_Doble entero V3 (comparación)",
+    "inputs": {
+      "宽": {
+        "name": "Ancho"
+      },
+      "高": {
+        "name": "Alto"
+      },
+      "阈值": {
+        "name": "Umbral"
+      },
+      "A小于B": {
+        "name": "A < B"
+      },
+      "A等于B": {
+        "name": "A = B"
+      },
+      "A大于B": {
+        "name": "A > B"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Ancho"
+      },
+      "1": {
+        "name": "Alto"
+      },
+      "2": {
+        "name": "Booleano"
+      }
+    }
+  },
+  "ZML_PresetResolution": {
+    "display_name": "ZML_Resolución predefinida",
+    "inputs": {
+      "预设": {
+        "name": "Preajuste"
+      },
+      "互换宽高": {
+        "name": "Intercambiar ancho/alto"
+      },
+      "随机模式": {
+        "name": "Modo aleatorio"
+      },
+      "批次数量": {
+        "name": "Cantidad de lotes"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Ancho"
+      },
+      "1": {
+        "name": "Alto"
+      }
+    }
+  },
+  "ZML_PresetResolutionV2": {
+    "display_name": "ZML_Resolución predefinida V2",
+    "inputs": {
+      "预设": {
+        "name": "Preajuste"
+      },
+      "互换宽高": {
+        "name": "Intercambiar ancho/alto"
+      },
+      "随机模式": {
+        "name": "Modo aleatorio"
+      },
+      "自定义宽": {
+        "name": "Ancho personalizado"
+      },
+      "自定义高": {
+        "name": "Alto personalizado"
+      },
+      "批次数量": {
+        "name": "Cantidad de lotes"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Ancho"
+      },
+      "1": {
+        "name": "Alto"
+      }
+    }
+  },
+  "ZML_PresetResolutionV3": {
+    "display_name": "ZML_Resolución predefinida V3",
+    "inputs": {
+      "模型预设": {
+        "name": "Preajuste de modelo"
+      },
+      "分辨率预设": {
+        "name": "Preajuste de resolución"
+      },
+      "自定义宽": {
+        "name": "Ancho personalizado"
+      },
+      "自定义高": {
+        "name": "Alto personalizado"
+      },
+      "互换宽高": {
+        "name": "Intercambiar ancho/alto"
+      },
+      "随机模式": {
+        "name": "Modo aleatorio"
+      },
+      "批次数量": {
+        "name": "Cantidad de lotes"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Ancho"
+      },
+      "1": {
+        "name": "Alto"
+      }
+    }
+  },
+  "ZML_SequentialIntegerLoader": {
+    "display_name": "ZML_Cargador secuencial de enteros",
+    "inputs": {
+      "起始数": {
+        "name": "Número inicial"
+      },
+      "最终数": {
+        "name": "Número final"
+      },
+      "间隔": {
+        "name": "Intervalo"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Entero"
+      },
+      "1": {
+        "name": "Flotante"
+      }
+    }
+  },
+  "ZML_IntegerStringConverter": {
+    "display_name": "ZML_Conversor de entero y cadena",
+    "inputs": {
+      "整数": {
+        "name": "Entero"
+      },
+      "字符串": {
+        "name": "Cadena"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Cadena"
+      },
+      "1": {
+        "name": "Entero"
+      }
+    }
+  },
+  "ZML_IntegerFloatConverter": {
+    "display_name": "ZML_Conversor de entero y flotante",
+    "inputs": {
+      "整数": {
+        "name": "Entero"
+      },
+      "浮点数": {
+        "name": "Flotante"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Número flotante"
+      },
+      "1": {
+        "name": "Entero"
+      }
+    }
+  },
+  "ZML_IntegerBooleanConverter": {
+    "display_name": "ZML_Conversor de entero y booleano",
+    "inputs": {
+      "整数": {
+        "name": "Entero"
+      },
+      "布尔值": {
+        "name": "Booleano"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Valor booleano"
+      },
+      "1": {
+        "name": "Entero"
+      }
+    }
+  },
+  "ZML_TextCounter": {
+    "display_name": "ZML_Contador de texto",
+    "inputs": {
+      "txt路径": {
+        "name": "Ruta de txt"
+      },
+      "增加": {
+        "name": "Incrementar",
+        "tooltip": "True = aumentar, False = disminuir."
+      },
+      "执行操作": {
+        "name": "Ejecutar operación",
+        "tooltip": "True = realizar la operación de suma/resta, False = no realizar nada."
+      },
+      "清零": {
+        "name": "Poner a cero",
+        "tooltip": "True = poner el contador a cero directamente; tiene prioridad sobre sumar/restar."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Recuento actual"
+      },
+      "1": {
+        "name": "Información de estado"
+      }
+    }
+  },
+  "ZML_XY_LoRA_Loader": {
+    "display_name": "ZML_XY_Cargador de LoRA",
+    "inputs": {
+      "模型": {
+        "name": "Modelo"
+      },
+      "LoRA文件夹路径": {
+        "name": "Ruta de carpeta de LoRA"
+      },
+      "LoRA数量": {
+        "name": "Cantidad de LoRA"
+      },
+      "LoRA权重数量": {
+        "name": "Cantidad de pesos LoRA"
+      },
+      "权重起始值": {
+        "name": "Peso inicial"
+      },
+      "权重结束值": {
+        "name": "Peso final"
+      },
+      "无LoRA对比": {
+        "name": "Comparar sin LoRA",
+        "tooltip": "Cuando está activado, se genera una imagen extra sin LoRA. Con varios pesos, la imagen sin LoRA no se repite. Por ejemplo, con 3 LoRA y 2 pesos se obtienen 2*3=6 imágenes con LoRA; la imagen sin LoRA se genera una vez y la restante se obtiene copiando una imagen. Total: 2*3+1=7 imágenes."
+      },
+      "XY互换": {
+        "name": "Intercambio"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Modelo"
+      },
+      "2": {
+        "name": "Información del gráfico"
+      }
+    }
+  },
+  "ZML_XY_LoRA_Loader_V2": {
+    "display_name": "ZML_XY_Cargador de LoRA V2",
+    "inputs": {
+      "模型": {
+        "name": "Modelo"
+      },
+      "LoRA文件夹路径": {
+        "name": "Ruta de carpeta de LoRA"
+      },
+      "LoRA数量": {
+        "name": "Cantidad de LoRA"
+      },
+      "LoRA权重数量": {
+        "name": "Cantidad de pesos LoRA"
+      },
+      "权重起始值": {
+        "name": "Peso inicial"
+      },
+      "权重结束值": {
+        "name": "Peso final"
+      },
+      "无LoRA对比": {
+        "name": "Comparar sin LoRA",
+        "tooltip": "Cuando está activado, se genera una imagen extra sin LoRA. Con varios pesos, la imagen sin LoRA no se repite. Por ejemplo, con 3 LoRA y 2 pesos se obtienen 2*3=6 imágenes con LoRA; la imagen sin LoRA se genera una vez y la restante se obtiene copiando una imagen. Total: 2*3+1=7 imágenes."
+      },
+      "多行文本": {
+        "name": "Texto multilínea"
+      },
+      "txt联结方式": {
+        "name": "Modo de unión de txt",
+        "tooltip": "El modo por línea emite cada línea del txt de forma independiente; si el txt tiene tres líneas de prompt, se emiten tres condicionamientos."
+      },
+      "XY互换": {
+        "name": "Intercambio"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Modelo"
+      },
+      "1": {
+        "name": "Condicionamiento"
+      },
+      "2": {
+        "name": "Información del gráfico"
+      }
+    }
+  },
+  "ZML_XY_LoRA_Loader_V3": {
+    "display_name": "ZML_XY_Cargador de LoRA V3",
+    "inputs": {
+      "模型": {
+        "name": "Modelo"
+      },
+      "LoRA文件夹路径": {
+        "name": "Ruta de carpeta de LoRA"
+      },
+      "LoRA数量": {
+        "name": "Cantidad de LoRA"
+      },
+      "LoRA权重": {
+        "name": "Peso de LoRA"
+      },
+      "无LoRA对比": {
+        "name": "Comparar sin LoRA"
+      },
+      "固定提示词": {
+        "name": "Prompt fijo"
+      },
+      "多行变量提示词": {
+        "name": "Prompts de variables multilínea"
+      },
+      "XY互换": {
+        "name": "Intercambio"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Modelo"
+      },
+      "1": {
+        "name": "Condicionamiento"
+      },
+      "2": {
+        "name": "Información del gráfico"
+      }
+    }
+  },
+  "ZML_XY_LoRA_Loader_V4": {
+    "display_name": "ZML_XY_Cargador de LoRA V4",
+    "inputs": {
+      "模型": {
+        "name": "Modelo"
+      },
+      "LoRA数量": {
+        "name": "Cantidad de LoRA",
+        "tooltip": "Número de LoRA a comparar (1~30); el nodo muestra dinámicamente ese número de selectores de LoRA."
+      },
+      "权重对比": {
+        "name": "Comparación de pesos",
+        "tooltip": "Activado: compara LoRA × Peso (usa cantidad/inicio/fin de pesos; solo se usa el prompt fijo); Desactivado: compara LoRA × Variable de prompt (usa peso de LoRA fijo + prompt fijo + prompts variables multilínea)."
+      },
+      "LoRA权重": {
+        "name": "Peso de LoRA",
+        "tooltip": "Peso usado por todos los LoRA en modo prompt."
+      },
+      "LoRA权重数量": {
+        "name": "Cantidad de pesos LoRA",
+        "tooltip": "Número de pesos a comparar en modo peso."
+      },
+      "权重起始值": {
+        "name": "Peso inicial"
+      },
+      "权重结束值": {
+        "name": "Peso final"
+      },
+      "无LoRA对比": {
+        "name": "Comparar sin LoRA"
+      },
+      "固定提示词": {
+        "name": "Prompt fijo"
+      },
+      "多行变量提示词": {
+        "name": "Prompts de variables multilínea"
+      },
+      "XY互换": {
+        "name": "Intercambio"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Modelo"
+      },
+      "1": {
+        "name": "Condicionamiento"
+      },
+      "2": {
+        "name": "Información del gráfico"
+      }
+    }
+  },
+  "ZML_XY_Prompt_Loader": {
+    "display_name": "ZML_XY_Prompt",
+    "inputs": {
+      "固定提示词": {
+        "name": "Prompt fijo"
+      },
+      "多行变量": {
+        "name": "Variables multilínea"
+      },
+      "分隔符": {
+        "name": "Separador"
+      },
+      "权重数量": {
+        "name": "Cantidad de pesos"
+      },
+      "权重起始值": {
+        "name": "Peso inicial"
+      },
+      "权重结束值": {
+        "name": "Peso final"
+      },
+      "XY互换": {
+        "name": "Intercambio"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Condicionamiento"
+      },
+      "1": {
+        "name": "Información del gráfico"
+      }
+    }
+  },
+  "ZML_XY_Sampler_Params": {
+    "display_name": "ZML_XY_Parámetros de muestreo",
+    "inputs": {
+      "步数数量": {
+        "name": "Cantidad de pasos"
+      },
+      "步数起始值": {
+        "name": "Inicio de pasos"
+      },
+      "步数结束值": {
+        "name": "Fin de pasos"
+      },
+      "CFG数量": {
+        "name": "Cantidad de CFG"
+      },
+      "CFG起始值": {
+        "name": "CFG inicial"
+      },
+      "CFG结束值": {
+        "name": "CFG final"
+      },
+      "XY互换": {
+        "name": "Intercambio"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Pasos"
+      },
+      "2": {
+        "name": "Información del gráfico"
+      }
+    }
+  },
+  "ZML_XY_Grid_Drawer": {
+    "display_name": "ZML_XY_Composición de cuadrícula",
+    "inputs": {
+      "图像": {
+        "name": "Imagen"
+      },
+      "图表信息": {
+        "name": "Información del gráfico"
+      },
+      "字体": {
+        "name": "Fuente"
+      },
+      "字体大小": {
+        "name": "Tamaño de fuente"
+      },
+      "网格间距": {
+        "name": "Espaciado de la cuadrícula"
+      },
+      "背景颜色": {
+        "name": "Color de fondo"
+      },
+      "文字颜色": {
+        "name": "Color del texto"
+      },
+      "单元格图片排布": {
+        "name": "Disposición de imágenes en celdas",
+        "tooltip": "Dirección de disposición cuando una celda contiene varias imágenes."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Gráfico XYZ"
+      }
+    }
+  },
+  "ZML_XY_Custom_Grid": {
+    "display_name": "ZML_XY_Cuadrícula personalizada",
+    "inputs": {
+      "类型": {
+        "name": "Tipo"
+      },
+      "多行文本": {
+        "name": "Texto multilínea"
+      },
+      "拼接方向": {
+        "name": "Dirección de unión"
+      },
+      "单行上限": {
+        "name": "Límite por fila",
+        "tooltip": "0 significa sin límite."
+      },
+      "数字起始数": {
+        "name": "Número inicial"
+      },
+      "数字步长": {
+        "name": "Paso numérico"
+      },
+      "字体": {
+        "name": "Fuente"
+      },
+      "字体大小": {
+        "name": "Tamaño de fuente"
+      },
+      "字体颜色": {
+        "name": "Color de fuente",
+        "tooltip": "Vacío = transparente, ZML = aleatorio."
+      },
+      "背景颜色": {
+        "name": "Color de fondo",
+        "tooltip": "Fondo de celda. Vacío = transparente, ZML = aleatorio."
+      },
+      "内边框大小": {
+        "name": "Tamaño del borde interior"
+      },
+      "内边框颜色": {
+        "name": "Color del borde interior",
+        "tooltip": "Color del espacio entre imágenes. Vacío = transparente, ZML = aleatorio."
+      },
+      "外边框大小": {
+        "name": "Tamaño del borde exterior"
+      },
+      "外边框颜色": {
+        "name": "Color del borde exterior",
+        "tooltip": "Color del marco exterior. Vacío = transparente, ZML = aleatorio."
+      },
+      "图像": {
+        "name": "Imagen"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Gráfico personalizado"
+      }
+    }
+  }
+}

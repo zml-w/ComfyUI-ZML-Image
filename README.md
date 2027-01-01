@@ -1,10 +1,15 @@
 <div align="center">
   
-## English-speaking users need to download the translation patch!
+## 🌐 语言 / Languages / Idiomas
 
-# [Click here to download](https://github.com/zml-w/ZZZ_ZML_English_Patch)
+[中文](README.md) | [English](README_EN.md) | [Español](README_ES.md)
 
 </div>
+
+> [!NOTE]
+> **关于 AI 翻译**：本节点包内置的英文、西班牙文界面翻译由 AI 生成，可能存在不准确或遗漏之处，欢迎反馈修正。如果你需要其它语言，可以告诉作者（提交 issue 或留言），有时间会尽量补充。
+>
+> 英文、西班牙文翻译现已内置于节点包，不再需要单独下载 `ZZZ_ZML_English_Patch` 补丁。
 
 
 ## 💕简单介绍一下节点：
@@ -18,7 +23,13 @@
 
 ## ✨版本更新文字介绍
 
-> ### 最新更新日期： **2026.12.29**
+> ### 最新更新日期： **2027.01.01**
+>
+> - #### 新增内置英文、西班牙文界面翻译：覆盖节点名、输入/输出标签、tooltip、开关文字、下拉选项显示、占位提示、分类以及部分 JS 自绘界面文本，无需再单独安装翻译补丁。
+> - #### 英文、西班牙文翻译由 AI 生成，可能存在不准确或遗漏之处；欢迎反馈修正。如需要其它语言，可以联系我！有时间会尽量补充。
+> - #### 修复部分 JS 自绘界面在动态更新文字时未被翻译的问题。
+>
+> ### 更新日期： **2026.12.29**
 >
 
 > - #### 感谢 [Livio Victoriano (Gammaeater)](https://github.com/Gammaeater) 在 [issue #27](https://github.com/zml-w/ComfyUI-ZML-Image/issues/27) 中提出的安全漏洞，目前已修复。

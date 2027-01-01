@@ -1,7 +1,7 @@
 [project]
 name = "zml-image"
-description = "There are many very practical nodes, mainly related to images, masks, text, integers, and LoRa.  English users need to download the additional translation patch: https://github.com/zml-w/ZZZ_ZML_English_Patch"
-version = "1.10.87"
+description = "There are many very practical nodes, mainly related to images, masks, text, integers, and LoRa. Built-in AI-generated English and Spanish UI translations (may contain inaccuracies or omissions; other languages can be requested)."
+version = "1.10.88"
 license = {file = "LICENSE"}
 dependencies = ["numpy", "torch", "torchvision", "Pillow", "ultralytics", "opencv-python", "scipy", "aiohttp", "requests", "urllib3", "psutil", "pyyaml", "openai"]
 

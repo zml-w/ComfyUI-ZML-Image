@@ -1,0 +1,4381 @@
+{
+  "ZML_ImageTransition": {
+    "display_name": "ZML_Image Transition Animation",
+    "inputs": {
+      "图像A": {
+        "name": "Image A"
+      },
+      "图像B": {
+        "name": "Image B"
+      },
+      "帧数": {
+        "name": "Frame Count"
+      },
+      "过渡方向": {
+        "name": "Transition Direction"
+      },
+      "过渡曲线": {
+        "name": "Transition Curve",
+        "tooltip": "Controls the non-linearity of the transition speed. Below 1 speeds up, above 1 slows down."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Transition Batch"
+      },
+      "1": {
+        "name": "Mask Batch"
+      }
+    }
+  },
+  "ZML_ImageEncryption": {
+    "display_name": "ZML_Image Encryption",
+    "inputs": {
+      "密码": {
+        "name": "Password"
+      },
+      "切割数": {
+        "name": "Split Count",
+        "tooltip": "Recommended values: 4, 8, 16, 32, 64, 128."
+      },
+      "加密": {
+        "name": "Encrypt"
+      },
+      "解密": {
+        "name": "Decrypt"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Encrypted"
+      },
+      "1": {
+        "name": "Decrypted"
+      }
+    }
+  },
+  "ZML_BooleanSwitch": {
+    "display_name": "ZML_Boolean Switch",
+    "inputs": {
+      "启用": {
+        "name": "Enable"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Switch State"
+      }
+    }
+  },
+  "ZML_MaskStroke": {
+    "display_name": "ZML_Mask Stroke",
+    "inputs": {
+      "遮罩": {
+        "name": "Mask"
+      },
+      "描边大小": {
+        "name": "Stroke Size"
+      },
+      "图像": {
+        "name": "Image"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Mask Stroke"
+      },
+      "1": {
+        "name": "Outlined Image"
+      }
+    }
+  },
+  "ZML_MaskFillHoles": {
+    "display_name": "ZML_Mask Fill Holes",
+    "inputs": {
+      "遮罩": {
+        "name": "Mask"
+      },
+      "闭合强度": {
+        "name": "Closing Strength",
+        "tooltip": "Higher values connect broken lines more aggressively to form closed regions. Increase this if the mask itself has gaps."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Filled Mask"
+      }
+    }
+  },
+  "ZML_PreviewImage": {
+    "display_name": "ZML_Preview Image",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      },
+      "暂存次数": {
+        "name": "Cache Count",
+        "tooltip": "Number of images to accumulate before refreshing the preview."
+      }
+    }
+  },
+  "ZML_ImageMemory": {
+    "display_name": "ZML_Image Memory",
+    "inputs": {
+      "关闭输入": {
+        "name": "Lock Input (Skip Upstream)",
+        "tooltip": "When enabled, upstream nodes are not executed and the current state is locked."
+      },
+      "关闭输出": {
+        "name": "Lock Output (Skip Downstream)",
+        "tooltip": "When enabled, downstream nodes are not executed."
+      },
+      "选择输出索引": {
+        "name": "Select Output Index",
+        "tooltip": "0 = output all cached images (same resolution merged into a batch, different resolutions output as a list); 1-50 = take the Nth image from the cache by single-image index. Note: indices count expanded single images, so a batch of 5 is expanded into 5 images indexed individually. Out-of-range values return the last image."
+      },
+      "暂存次数": {
+        "name": "Cache Count",
+        "tooltip": "Size of the cache queue. For example, 3 keeps the images (or 3 batches) from the last 3 runs and merges them into the output. Maximum 10."
+      },
+      "输入图像": {
+        "name": "Input Image"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image"
+      }
+    }
+  },
+  "ZML_PromptTokenBalancer": {
+    "display_name": "ZML_Prompt Token Balancer",
+    "inputs": {
+      "填充正面": {
+        "name": "Fill Positive"
+      },
+      "填充负面": {
+        "name": "Fill Negative"
+      },
+      "正面条件": {
+        "name": "Positive Conditioning"
+      },
+      "负面条件": {
+        "name": "Negative Conditioning"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Positive Conditioning"
+      },
+      "1": {
+        "name": "Negative Conditioning"
+      }
+    }
+  },
+  "ZML_ImageBatchToInt": {
+    "display_name": "ZML_Batch To Int",
+    "inputs": {
+      "图像批次": {
+        "name": "Image Batch"
+      },
+      "文本": {
+        "name": "Text"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image Count"
+      },
+      "1": {
+        "name": "Line Count"
+      }
+    }
+  },
+  "ZML_ImageCrop": {
+    "display_name": "ZML_Image Crop",
+    "inputs": {
+      "图像": {
+        "name": "Image",
+        "tooltip": "Image to crop."
+      },
+      "裁剪比例": {
+        "name": "Crop Ratio",
+        "tooltip": "Choose a crop ratio; select 'Disabled' to use custom width and height."
+      },
+      "裁剪方向": {
+        "name": "Crop Direction",
+        "tooltip": "Crop direction in ratio mode."
+      },
+      "宽度": {
+        "name": "Width",
+        "tooltip": "Crop width when ratio mode is disabled."
+      },
+      "高度": {
+        "name": "Height",
+        "tooltip": "Crop height when ratio mode is disabled."
+      },
+      "X偏移": {
+        "name": "X Offset",
+        "tooltip": "Horizontal offset in pixels when ratio mode is disabled (positive right, negative left)."
+      },
+      "Y偏移": {
+        "name": "Y Offset",
+        "tooltip": "Vertical offset in pixels when ratio mode is disabled (positive down, negative up)."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image After Crop"
+      },
+      "1": {
+        "name": "Removed Part"
+      },
+      "2": {
+        "name": "X Coordinate"
+      },
+      "3": {
+        "name": "Y Coordinate"
+      },
+      "4": {
+        "name": "Crop Width"
+      },
+      "5": {
+        "name": "Crop Height"
+      }
+    }
+  },
+  "ZML_ImageGridSplit": {
+    "display_name": "ZML_Image Grid Split",
+    "inputs": {
+      "图像": {
+        "name": "Image",
+        "tooltip": "Image to split."
+      },
+      "行数": {
+        "name": "Rows",
+        "tooltip": "Number of rows when splitting vertically."
+      },
+      "列数": {
+        "name": "Columns",
+        "tooltip": "Number of columns when splitting horizontally."
+      },
+      "水平间距": {
+        "name": "Horizontal Spacing",
+        "tooltip": "Horizontal spacing between cells (pixels)."
+      },
+      "垂直间距": {
+        "name": "Vertical Spacing",
+        "tooltip": "Vertical spacing between cells (pixels)."
+      },
+      "保持原尺寸": {
+        "name": "Keep Original Size",
+        "tooltip": "Keep each cell at the original image size instead of the cropped size."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Grid Image Batch"
+      }
+    }
+  },
+  "ZML_List_To_Batch": {
+    "display_name": "ZML_List To Batch",
+    "inputs": {
+      "分隔符": {
+        "name": "Separator"
+      },
+      "图像列表": {
+        "name": "Image List"
+      },
+      "文本列表": {
+        "name": "Text List"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image Batch"
+      },
+      "1": {
+        "name": "Merged Text"
+      }
+    }
+  },
+  "ZML_Batch_To_List": {
+    "display_name": "ZML_Batch To List",
+    "inputs": {
+      "分隔符": {
+        "name": "Separator"
+      },
+      "图像批次": {
+        "name": "Image Batch"
+      },
+      "合并文本": {
+        "name": "Merge Text"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image List"
+      },
+      "1": {
+        "name": "Text List"
+      }
+    }
+  },
+  "ZML_Get_Item_From_List": {
+    "display_name": "ZML_Get List Item",
+    "inputs": {
+      "输入列表": {
+        "name": "Input List"
+      },
+      "索引": {
+        "name": "Index"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Selected Item"
+      },
+      "1": {
+        "name": "List Count"
+      }
+    }
+  },
+  "ZML_ImageBase64Converter": {
+    "display_name": "ZML_Image Base64 Converter",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      },
+      "Base64字符串": {
+        "name": "Base64 String"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Base64 String"
+      },
+      "1": {
+        "name": "Image"
+      }
+    }
+  },
+  "ZML_MemoryCleaner": {
+    "display_name": "ZML_Memory Cleaner",
+    "inputs": {
+      "清理显存": {
+        "name": "Clear VRAM",
+        "tooltip": "Clear GPU VRAM."
+      },
+      "清理内存": {
+        "name": "Clear RAM",
+        "tooltip": "Clear system RAM."
+      },
+      "任意数据": {
+        "name": "Any Data"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Output"
+      }
+    }
+  },
+  "ZML_TomatoObfuscation": {
+    "display_name": "ZML_Tomato Obfuscation",
+    "inputs": {
+      "加密": {
+        "name": "Encrypt"
+      },
+      "解密": {
+        "name": "Decrypt"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Encrypted"
+      },
+      "1": {
+        "name": "Decrypted"
+      }
+    }
+  },
+  "ZML_TextFormatter": {
+    "display_name": "ZML_Text Formatter",
+    "inputs": {
+      "文本": {
+        "name": "Text"
+      },
+      "权重转换": {
+        "name": "Weight Conversion"
+      },
+      "文本格式化": {
+        "name": "Text Formatting"
+      },
+      "格式化标点符号": {
+        "name": "Format Punctuation"
+      },
+      "合并相同提示词": {
+        "name": "Merge Duplicate Prompts"
+      },
+      "合并白名单": {
+        "name": "Merge Whitelist",
+        "tooltip": "Prompts here are not merged; separate them with commas."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Text"
+      }
+    }
+  },
+  "ZML_TextFilter": {
+    "display_name": "ZML_Text Filter",
+    "inputs": {
+      "文本": {
+        "name": "Text"
+      },
+      "过滤标签": {
+        "name": "Filter Tags"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Text"
+      },
+      "2": {
+        "name": "*Filtered*"
+      }
+    }
+  },
+  "ZML_TextFilterV2": {
+    "display_name": "ZML_Text Filter V2",
+    "inputs": {
+      "输入文本": {
+        "name": "Input Text"
+      },
+      "自定义过滤词": {
+        "name": "Custom Filter Words"
+      },
+      "二次元角色": {
+        "name": "Anime Characters"
+      },
+      "人物": {
+        "name": "People"
+      },
+      "场景": {
+        "name": "Scenes"
+      },
+      "服饰": {
+        "name": "Clothing"
+      },
+      "物品": {
+        "name": "Objects"
+      },
+      "环境": {
+        "name": "Environment"
+      },
+      "画面": {
+        "name": "Composition"
+      },
+      "艺术家": {
+        "name": "Artists"
+      },
+      "表情动作": {
+        "name": "Expressions & Actions"
+      },
+      "镜头": {
+        "name": "Camera"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Filtered Text"
+      },
+      "1": {
+        "name": "Filtered Prompt"
+      },
+      "2": {
+        "name": "Filtered Translation"
+      }
+    }
+  },
+  "ZML_DeleteText": {
+    "display_name": "ZML_Delete Text",
+    "inputs": {
+      "文本": {
+        "name": "Text"
+      },
+      "删除标签或字符": {
+        "name": "Remove Tags or Characters"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Text"
+      }
+    }
+  },
+  "ZML_TextLine": {
+    "display_name": "ZML_Text Line",
+    "inputs": {
+      "文件选择": {
+        "name": "File Selection"
+      },
+      "模式": {
+        "name": "Mode"
+      },
+      "索引": {
+        "name": "Index"
+      },
+      "随机行数": {
+        "name": "Random Line Count"
+      },
+      "文本": {
+        "name": "Text"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Text"
+      }
+    }
+  },
+  "ZML_RandomTextWeight": {
+    "display_name": "ZML_Random Text Weight",
+    "inputs": {
+      "文件": {
+        "name": "File"
+      },
+      "随机模式": {
+        "name": "Random Mode"
+      },
+      "小数位数": {
+        "name": "Decimal Places"
+      },
+      "随机个数": {
+        "name": "Random Count"
+      },
+      "最小权重": {
+        "name": "Min Weight"
+      },
+      "最大权重": {
+        "name": "Max Weight"
+      },
+      "文本": {
+        "name": "Text"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Text"
+      }
+    }
+  },
+  "ZML_MultiTextInput5": {
+    "display_name": "ZML_Multi Text Input (5)",
+    "inputs": {
+      "格式化标点符号": {
+        "name": "Format Punctuation"
+      },
+      "分隔符": {
+        "name": "Separator"
+      },
+      "文本1": {
+        "name": "Text 1"
+      },
+      "文本2": {
+        "name": "Text 2"
+      },
+      "文本3": {
+        "name": "Text 3"
+      },
+      "文本4": {
+        "name": "Text 4"
+      },
+      "文本5": {
+        "name": "Text 5"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Text"
+      }
+    }
+  },
+  "ZML_MultiTextInput5V2": {
+    "display_name": "ZML_Multi Text Input (5) V2",
+    "inputs": {
+      "分隔符": {
+        "name": "Separator"
+      },
+      "文本1_输入": {
+        "name": "Text 1 Input"
+      },
+      "文本2_输入": {
+        "name": "Text 2 Input"
+      },
+      "文本3_输入": {
+        "name": "Text 3 Input"
+      },
+      "文本4_输入": {
+        "name": "Text 4 Input"
+      },
+      "文本5_输入": {
+        "name": "Text 5 Input"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Text 1"
+      },
+      "1": {
+        "name": "Text 2"
+      },
+      "2": {
+        "name": "Text 3"
+      },
+      "3": {
+        "name": "Text 4"
+      },
+      "4": {
+        "name": "Text 5"
+      },
+      "5": {
+        "name": "Merged Text"
+      },
+      "6": {
+        "name": "Text List"
+      }
+    }
+  },
+  "ZML_MultiTextInput3": {
+    "display_name": "ZML_Multi Text Input (3)",
+    "inputs": {
+      "格式化标点符号": {
+        "name": "Format Punctuation"
+      },
+      "分隔符": {
+        "name": "Separator"
+      },
+      "文本1": {
+        "name": "Text 1"
+      },
+      "文本2": {
+        "name": "Text 2"
+      },
+      "文本3": {
+        "name": "Text 3"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Text"
+      }
+    }
+  },
+  "ZML_SelectText": {
+    "display_name": "ZML_Select Text",
+    "inputs": {
+      "分隔符": {
+        "name": "Separator"
+      },
+      "启用1": {
+        "name": "Enable 1"
+      },
+      "启用2": {
+        "name": "Enable 2"
+      },
+      "启用3": {
+        "name": "Enable 3"
+      },
+      "启用4": {
+        "name": "Enable 4"
+      },
+      "启用5": {
+        "name": "Enable 5"
+      },
+      "文本1": {
+        "name": "Text 1"
+      },
+      "文本2": {
+        "name": "Text 2"
+      },
+      "文本3": {
+        "name": "Text 3"
+      },
+      "文本4": {
+        "name": "Text 4"
+      },
+      "文本5": {
+        "name": "Text 5"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Text"
+      }
+    }
+  },
+  "ZML_SelectTextV2": {
+    "display_name": "ZML_Select Text V2",
+    "inputs": {
+      "文本1": {
+        "name": "Text 1"
+      },
+      "文本2": {
+        "name": "Text 2"
+      },
+      "文本3": {
+        "name": "Text 3"
+      },
+      "文本4": {
+        "name": "Text 4"
+      },
+      "文本5": {
+        "name": "Text 5"
+      },
+      "分隔符": {
+        "name": "Separator"
+      },
+      "启用1": {
+        "name": "Enable 1"
+      },
+      "启用2": {
+        "name": "Enable 2"
+      },
+      "启用3": {
+        "name": "Enable 3"
+      },
+      "启用4": {
+        "name": "Enable 4"
+      },
+      "启用5": {
+        "name": "Enable 5"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Text"
+      }
+    }
+  },
+  "ZML_SelectTextV3": {
+    "display_name": "ZML_Select Text V3"
+  },
+  "ZML_SelectTextV4": {
+    "display_name": "ZML_Select Text V4",
+    "inputs": {
+      "文本": {
+        "name": "Text"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Text"
+      }
+    }
+  },
+  "ZML_SplitText": {
+    "display_name": "ZML_Split Text",
+    "inputs": {
+      "分隔符_字符": {
+        "name": "Separator Char"
+      },
+      "文本_输入": {
+        "name": "Text Input"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Text Prefix"
+      },
+      "1": {
+        "name": "Text Suffix"
+      }
+    }
+  },
+  "ZML_AppendTextByKeyword": {
+    "display_name": "ZML_Append Prompt By Keyword",
+    "inputs": {
+      "输入文本": {
+        "name": "Input Text"
+      },
+      "检测词": {
+        "name": "Detection Words"
+      },
+      "预设文本": {
+        "name": "Preset Text"
+      },
+      "处理模式": {
+        "name": "Processing Mode"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Text"
+      }
+    }
+  },
+  "ZML_MergeText": {
+    "display_name": "ZML_Merge Text (Dynamic)",
+    "inputs": {
+      "分隔符": {
+        "name": "Separator"
+      },
+      "文本1": {
+        "name": "Text 1"
+      },
+      "文本2": {
+        "name": "Text 2"
+      },
+      "文本3": {
+        "name": "Text 3"
+      },
+      "文本4": {
+        "name": "Text 4"
+      },
+      "文本5": {
+        "name": "Text 5"
+      },
+      "文本6": {
+        "name": "Text 6"
+      },
+      "文本7": {
+        "name": "Text 7"
+      },
+      "文本8": {
+        "name": "Text 8"
+      },
+      "文本9": {
+        "name": "Text 9"
+      },
+      "文本10": {
+        "name": "Text 10"
+      },
+      "文本11": {
+        "name": "Text 11"
+      },
+      "文本12": {
+        "name": "Text 12"
+      },
+      "文本13": {
+        "name": "Text 13"
+      },
+      "文本14": {
+        "name": "Text 14"
+      },
+      "文本15": {
+        "name": "Text 15"
+      },
+      "文本16": {
+        "name": "Text 16"
+      },
+      "文本17": {
+        "name": "Text 17"
+      },
+      "文本18": {
+        "name": "Text 18"
+      },
+      "文本19": {
+        "name": "Text 19"
+      },
+      "文本20": {
+        "name": "Text 20"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Merged Text"
+      },
+      "1": {
+        "name": "Text List"
+      }
+    }
+  },
+  "ZML_MergeToList": {
+    "display_name": "ZML_Merge To List",
+    "inputs": {
+      "输入1": {
+        "name": "Input 1"
+      },
+      "输入2": {
+        "name": "Input 2"
+      },
+      "输入3": {
+        "name": "Input 3"
+      },
+      "输入4": {
+        "name": "Input 4"
+      },
+      "输入5": {
+        "name": "Input 5"
+      },
+      "输入6": {
+        "name": "Input 6"
+      },
+      "输入7": {
+        "name": "Input 7"
+      },
+      "输入8": {
+        "name": "Input 8"
+      },
+      "输入9": {
+        "name": "Input 9"
+      },
+      "输入10": {
+        "name": "Input 10"
+      },
+      "输入11": {
+        "name": "Input 11"
+      },
+      "输入12": {
+        "name": "Input 12"
+      },
+      "输入13": {
+        "name": "Input 13"
+      },
+      "输入14": {
+        "name": "Input 14"
+      },
+      "输入15": {
+        "name": "Input 15"
+      },
+      "输入16": {
+        "name": "Input 16"
+      },
+      "输入17": {
+        "name": "Input 17"
+      },
+      "输入18": {
+        "name": "Input 18"
+      },
+      "输入19": {
+        "name": "Input 19"
+      },
+      "输入20": {
+        "name": "Input 20"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "List"
+      }
+    }
+  },
+  "ZML_CopyToList": {
+    "display_name": "ZML_Copy To List",
+    "inputs": {
+      "输入": {
+        "name": "Input"
+      },
+      "复制次数": {
+        "name": "Copy Count"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "List"
+      }
+    }
+  },
+  "ZML_ReplaceText": {
+    "display_name": "ZML_Replace Prompt",
+    "inputs": {
+      "模板文本": {
+        "name": "Template Text",
+        "tooltip": "Template text containing a replacement marker, e.g. I am {{提示词}}."
+      },
+      "替换内容": {
+        "name": "Replacement Content",
+        "tooltip": "Content to replace the marker with."
+      },
+      "替换关键词": {
+        "name": "Replacement Keyword",
+        "tooltip": "The marker to replace; default is {{提示词}}."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Result Text"
+      }
+    }
+  },
+  "ZML_HTTP_Vars_Workflow": {
+    "display_name": "HTTP Variables (Workflow Storage)",
+    "outputs": {
+      "0": {
+        "name": "Variables"
+      }
+    }
+  },
+  "ZML_HTTP_Vars_Browser": {
+    "display_name": "HTTP Variables (Browser Cache)",
+    "outputs": {
+      "0": {
+        "name": "Safe Variables"
+      }
+    }
+  },
+  "ZML_HTTP_Request": {
+    "display_name": "HTTP Generic Request",
+    "inputs": {
+      "image_input": {
+        "tooltip": "Input image; it is automatically converted to Base64 and can be referenced in the request with the {{IMAGE_B64}} variable."
+      },
+      "vars_workflow": {
+        "tooltip": "Connect a [Workflow Variables] node (A-G)."
+      },
+      "vars_browser": {
+        "tooltip": "Connect a [Browser Variables] node (custom keys)."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Response Text"
+      },
+      "1": {
+        "name": "Response Image"
+      },
+      "2": {
+        "name": "Status Code"
+      }
+    }
+  },
+  "ZML_N8N_HTTP_Full": {
+    "display_name": "HTTP Request (N8N Style)",
+    "inputs": {
+      "image_input": {
+        "tooltip": "Input image; it is automatically converted to Base64 and can be referenced in the request with the {{IMAGE_B64}} variable."
+      },
+      "vars_workflow": {
+        "tooltip": "Workflow variable pack."
+      },
+      "vars_browser": {
+        "tooltip": "Browser variable pack."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Response Text"
+      },
+      "1": {
+        "name": "Response Image"
+      },
+      "2": {
+        "name": "Status Code"
+      },
+      "3": {
+        "name": "Response JSON"
+      }
+    }
+  },
+  "ZML_SaveImage": {
+    "display_name": "ZML_Save Image",
+    "inputs": {
+      "操作模式": {
+        "name": "Operation Mode"
+      },
+      "保存路径": {
+        "name": "Save Path"
+      },
+      "文本块存储": {
+        "name": "Text Block Storage"
+      },
+      "文件名前缀": {
+        "name": "Filename Prefix"
+      },
+      "文件名后缀": {
+        "name": "Filename Suffix"
+      },
+      "使用时间戳": {
+        "name": "Use Timestamp"
+      },
+      "使用计数器": {
+        "name": "Use Counter"
+      },
+      "生成预览": {
+        "name": "Generate Preview"
+      },
+      "保存同名txt文件": {
+        "name": "Save .txt File"
+      },
+      "限制图像大小": {
+        "name": "Limit Image Size"
+      },
+      "最大分辨率": {
+        "name": "Max Resolution"
+      },
+      "清除元数据": {
+        "name": "Clear Metadata"
+      },
+      "图像": {
+        "name": "Image"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image"
+      }
+    }
+  },
+  "ZML_SaveImageV2": {
+    "display_name": "ZML_Save Image V2",
+    "inputs": {
+      "操作模式": {
+        "name": "Operation Mode"
+      },
+      "存储格式": {
+        "name": "Storage Format",
+        "tooltip": "png/jpg/jpeg/webp/tiff store metadata; bmp does not support metadata."
+      },
+      "图像质量": {
+        "name": "Image Quality",
+        "tooltip": "Only effective for lossy formats such as jpg/webp."
+      },
+      "保存路径": {
+        "name": "Save Path"
+      },
+      "文件名前缀": {
+        "name": "Filename Prefix"
+      },
+      "文件名后缀": {
+        "name": "Filename Suffix"
+      },
+      "使用时间戳": {
+        "name": "Use Timestamp"
+      },
+      "使用计数器": {
+        "name": "Use Counter"
+      },
+      "生成预览": {
+        "name": "Generate Preview"
+      },
+      "限制图像大小": {
+        "name": "Limit Image Size"
+      },
+      "最大分辨率": {
+        "name": "Max Resolution"
+      },
+      "清除元数据": {
+        "name": "Clear Metadata",
+        "tooltip": "When enabled, no metadata is written (png/jpg/jpeg/webp/tiff support metadata; bmp does not)."
+      },
+      "图像": {
+        "name": "Image"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image"
+      }
+    }
+  },
+  "ZML_SimpleSaveImage": {
+    "display_name": "ZML_Simple Save Image",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      },
+      "操作模式": {
+        "name": "Operation Mode"
+      },
+      "保存路径": {
+        "name": "Save Path"
+      },
+      "文本块存储": {
+        "name": "Text Block Storage"
+      }
+    }
+  },
+  "ZML_LoadImage": {
+    "display_name": "ZML_Load Image",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      },
+      "正规化": {
+        "name": "Normalize"
+      },
+      "读取文本块": {
+        "name": "Read Text Block"
+      },
+      "输出透明": {
+        "name": "Output Alpha"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image"
+      },
+      "1": {
+        "name": "Text Block"
+      }
+    }
+  },
+  "ZML_LoadImageFromPath": {
+    "display_name": "ZML_Load Image From Path",
+    "inputs": {
+      "文件夹路径": {
+        "name": "Folder Path"
+      },
+      "索引模式": {
+        "name": "Index Mode"
+      },
+      "图像索引": {
+        "name": "Image Index"
+      },
+      "正规化": {
+        "name": "Normalize"
+      },
+      "读取文本块": {
+        "name": "Read Text Block"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image List"
+      },
+      "1": {
+        "name": "Text Block"
+      },
+      "3": {
+        "name": "Image Path"
+      },
+      "4": {
+        "name": "Image Count"
+      }
+    }
+  },
+  "ZML_LoadImageFromPathV2": {
+    "display_name": "ZML_Tagged Image Loader V2",
+    "inputs": {
+      "模式": {
+        "name": "Mode"
+      },
+      "根目录路径": {
+        "name": "Root Directory"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image"
+      },
+      "1": {
+        "name": "Text Block"
+      }
+    }
+  },
+  "ZML_LoadVideoFromPath": {
+    "display_name": "ZML_Load Video From Path",
+    "inputs": {
+      "文件夹路径": {
+        "name": "Folder Path"
+      },
+      "索引模式": {
+        "name": "Index Mode"
+      },
+      "索引值": {
+        "name": "Index Value"
+      },
+      "读取帧数上限": {
+        "name": "Max Frames To Read"
+      },
+      "帧率限制": {
+        "name": "Frame Rate Limit"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image"
+      },
+      "1": {
+        "name": "Frame Rate"
+      },
+      "2": {
+        "name": "Frame Count"
+      }
+    }
+  },
+  "ZML_TagImageLoader": {
+    "display_name": "ZML_Tagged Image Loader",
+    "inputs": {
+      "文本块输出": {
+        "name": "Text Block Output"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image List"
+      },
+      "1": {
+        "name": "Text Block"
+      },
+      "2": {
+        "name": "Text Block Validation"
+      },
+      "3": {
+        "name": "Folder Path"
+      }
+    }
+  },
+  "ZML_ClassifyImage": {
+    "display_name": "ZML_Classify Image",
+    "inputs": {
+      "图像路径": {
+        "name": "Image Path",
+        "tooltip": "Connect the 'Image Path' output of the 'Load Image From Path' node here."
+      },
+      "图像": {
+        "name": "Image"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "No Data"
+      },
+      "1": {
+        "name": "Metadata"
+      },
+      "2": {
+        "name": "Text Block"
+      }
+    }
+  },
+  "ZML_KSampler": {
+    "display_name": "ZML_KSampler",
+    "inputs": {
+      "模型": {
+        "name": "Model"
+      },
+      "种子": {
+        "name": "Seed"
+      },
+      "步数": {
+        "name": "Steps"
+      },
+      "采样器": {
+        "name": "Sampler"
+      },
+      "调度器": {
+        "name": "Scheduler"
+      },
+      "正面条件": {
+        "name": "Positive Conditioning"
+      },
+      "负面条件": {
+        "name": "Negative Conditioning"
+      },
+      "降噪": {
+        "name": "Denoise",
+        "tooltip": "Denoise strength: 1.0 fully denoises, 0.0 does not denoise."
+      },
+      "预览方式": {
+        "name": "Preview Mode"
+      },
+      "噪波模式": {
+        "name": "Noise Mode"
+      },
+      "视频预览": {
+        "name": "Video Preview"
+      },
+      "视频预览帧率": {
+        "name": "Video Preview FPS"
+      },
+      "脚本": {
+        "name": "Script",
+        "tooltip": "Add extra parameters."
+      }
+    },
+    "outputs": {
+      "1": {
+        "name": "Image"
+      },
+      "2": {
+        "name": "Generation Info"
+      }
+    }
+  },
+  "ZML_KSampler_Advanced": {
+    "display_name": "ZML_KSampler (Advanced)",
+    "inputs": {
+      "模型": {
+        "name": "Model"
+      },
+      "添加噪波": {
+        "name": "Add Noise"
+      },
+      "随机种子": {
+        "name": "Random Seed"
+      },
+      "步数": {
+        "name": "Steps"
+      },
+      "采样器": {
+        "name": "Sampler"
+      },
+      "调度器": {
+        "name": "Scheduler"
+      },
+      "正面条件": {
+        "name": "Positive Conditioning"
+      },
+      "负面条件": {
+        "name": "Negative Conditioning"
+      },
+      "开始步数": {
+        "name": "Start Step"
+      },
+      "结束步数": {
+        "name": "End Step"
+      },
+      "返回剩余噪波": {
+        "name": "Return Remaining Noise"
+      },
+      "预览方式": {
+        "name": "Preview Mode"
+      },
+      "噪波模式": {
+        "name": "Noise Mode"
+      },
+      "视频预览": {
+        "name": "Video Preview"
+      },
+      "视频预览帧率": {
+        "name": "Video Preview FPS"
+      },
+      "脚本": {
+        "name": "Script",
+        "tooltip": "Add extra noise."
+      }
+    },
+    "outputs": {
+      "1": {
+        "name": "Image"
+      },
+      "2": {
+        "name": "Generation Info"
+      }
+    }
+  },
+  "ZML_SaveImageWithMetadata": {
+    "display_name": "ZML_Save Image (A1111)",
+    "inputs": {
+      "图像": {
+        "name": "Image",
+        "tooltip": "Image to save."
+      },
+      "元数据保存格式": {
+        "name": "Metadata Format",
+        "tooltip": "In A1111 Data + Workflow mode, the positive prompt is automatically injected into the text block for compatibility with other image nodes."
+      },
+      "lora保存格式": {
+        "name": "LoRA Save Format",
+        "tooltip": "Choose whether attached LoRA info is saved as JSON (loadable by the 'Load LoRA By Name' node) or in standard <lora:name:wt> format.\nConnect this input from the 'LoRA Name List' output of the 'ZML_Power LoRA Loader' node."
+      },
+      "保存路径": {
+        "name": "Save Path",
+        "tooltip": "Supports time codes (e.g. %Y-%m-%d); ./ refers to the output directory."
+      },
+      "文件名": {
+        "name": "Filename",
+        "tooltip": "Filename pattern; supports time codes."
+      },
+      "lora_信息": {
+        "name": "LoRA Info",
+        "tooltip": "Input LoRA list JSON string."
+      },
+      "生成信息": {
+        "name": "Generation Info",
+        "tooltip": "Generation info from the ZML sampler."
+      },
+      "正面提示词": {
+        "name": "Positive Prompt",
+        "tooltip": "Prompt save priority: 1. This input box (used first) -> 2. The prompt that the 'ZML_KSampler' node gets from the 'ZML_CLIP Text Encode' node -> 3. 'ZML_KSampler' automatically traces upstream to find a text input node."
+      },
+      "负面提示词": {
+        "name": "Negative Prompt",
+        "tooltip": "Prompt save priority: 1. This input box (used first) -> 2. The prompt that the 'ZML_KSampler' node gets from the 'ZML_CLIP Text Encode' node -> 3. 'ZML_KSampler' automatically traces upstream to find a text input node."
+      }
+    }
+  },
+  "ZML_ConditionNode": {
+    "display_name": "ZML_CLIP Text Encode",
+    "inputs": {
+      "text": {
+        "tooltip": "Enter the prompt here; ZML_KSampler reads it automatically and injects it into the generated metadata."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Conditioning"
+      }
+    }
+  },
+  "ZML_LoadA1111Data": {
+    "display_name": "ZML_Load A1111 Data",
+    "outputs": {
+      "0": {
+        "name": "Positive Prompt"
+      },
+      "1": {
+        "name": "Negative Prompt"
+      },
+      "3": {
+        "name": "Steps"
+      },
+      "5": {
+        "name": "Sampler"
+      },
+      "6": {
+        "name": "Scheduler"
+      },
+      "7": {
+        "name": "Seed"
+      },
+      "8": {
+        "name": "Model"
+      },
+      "9": {
+        "name": "Width"
+      },
+      "10": {
+        "name": "Height"
+      },
+      "11": {
+        "name": "Full A1111 Info"
+      }
+    }
+  },
+  "ZML_NoiseScriptNode": {
+    "display_name": "ZML_Noise Script",
+    "inputs": {
+      "触发时机": {
+        "name": "Trigger Timing",
+        "tooltip": "Trigger position as a fraction of progress (0.0 = start, 1.0 = end)."
+      },
+      "噪波强度": {
+        "name": "Noise Strength",
+        "tooltip": "Strength of injected extra Gaussian noise (0-10)."
+      },
+      "上一个脚本": {
+        "name": "Previous Script",
+        "tooltip": "Connect the previous script node to chain multiple operations."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Script"
+      }
+    }
+  },
+  "ZML_BlurSharpenScriptNode": {
+    "display_name": "ZML_Blur / Sharpen Script",
+    "inputs": {
+      "触发时机": {
+        "name": "Trigger Timing"
+      },
+      "模式": {
+        "name": "Mode"
+      },
+      "强度": {
+        "name": "Strength",
+        "tooltip": "In blur mode this is the blur radius (sigma); in sharpen mode it is the sharpen strength factor."
+      },
+      "上一个脚本": {
+        "name": "Previous Script"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Script"
+      }
+    }
+  },
+  "ZML_ContrastScriptNode": {
+    "display_name": "ZML_Contrast Script",
+    "inputs": {
+      "触发时机": {
+        "name": "Trigger Timing"
+      },
+      "对比度": {
+        "name": "Contrast",
+        "tooltip": "1.0 leaves unchanged; above 1 increases contrast."
+      },
+      "亮度": {
+        "name": "Brightness",
+        "tooltip": "0.0 leaves unchanged; positive brightens, negative darkens (adjusts Channel 0 heavily)."
+      },
+      "暗角强度": {
+        "name": "Vignette Strength",
+        "tooltip": "Higher values darken the edges more (recommended 0.5-2.0)."
+      },
+      "上一个脚本": {
+        "name": "Previous Script"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Script"
+      }
+    }
+  },
+  "ZML_DynamicCFGScriptNode": {
+    "display_name": "ZML_Dynamic CFG Script",
+    "inputs": {
+      "触发时机": {
+        "name": "Trigger Timing",
+        "tooltip": "Switch CFG at this progress."
+      },
+      "目标CFG": {
+        "name": "Target CFG",
+        "tooltip": "After the trigger, the sampling CFG changes to this value and stays there."
+      },
+      "上一个脚本": {
+        "name": "Previous Script"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Script"
+      }
+    }
+  },
+  "ZML_LLM_ModelLoader": {
+    "display_name": "ZML_LLM Model Loader",
+    "outputs": {
+      "0": {
+        "name": "Model Config"
+      }
+    }
+  },
+  "ZML_LLM_ModelLoaderV2": {
+    "display_name": "ZML_LLM Model Loader V2",
+    "inputs": {
+      "model_override": {
+        "tooltip": "If filled, overrides the model ID in the preset."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Model Config"
+      }
+    }
+  },
+  "ZML_LLM_SystemPrompt": {
+    "display_name": "ZML_LLM System Prompt",
+    "outputs": {
+      "0": {
+        "name": "System Prompt"
+      }
+    }
+  },
+  "ZML_LLM_Parameters": {
+    "display_name": "ZML_LLM Parameters",
+    "inputs": {
+      "温度": {
+        "name": "Temperature"
+      },
+      "最大Token数": {
+        "name": "Max Tokens"
+      },
+      "核采样": {
+        "name": "Top P (Nucleus Sampling)"
+      },
+      "频率惩罚": {
+        "name": "Frequency Penalty"
+      },
+      "存在惩罚": {
+        "name": "Presence Penalty"
+      },
+      "超时时间": {
+        "name": "Timeout"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Parameter Pack"
+      }
+    }
+  },
+  "ZML_LLM_JsonSchema": {
+    "display_name": "ZML_LLM JSON Schema",
+    "outputs": {
+      "0": {
+        "name": "JSON Schema"
+      }
+    }
+  },
+  "ZML_LLM_Chat": {
+    "display_name": "ZML_LLM Chat",
+    "inputs": {
+      "input_image": {
+        "tooltip": "Supports batched image input."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Reply Content"
+      },
+      "1": {
+        "name": "Image"
+      },
+      "2": {
+        "name": "Request Example"
+      }
+    }
+  },
+  "ZML_JsonExtractor": {
+    "display_name": "ZML_LLM JSON Extractor",
+    "outputs": {
+      "0": {
+        "name": "Value 1"
+      },
+      "1": {
+        "name": "Value 2"
+      },
+      "2": {
+        "name": "Value 3"
+      },
+      "3": {
+        "name": "Value 4"
+      },
+      "4": {
+        "name": "Value 5"
+      },
+      "5": {
+        "name": "Value 6"
+      },
+      "6": {
+        "name": "Value 7"
+      }
+    }
+  },
+  "ZML_LLM_ThoughtFilter": {
+    "display_name": "ZML_LLM Thought Filter",
+    "outputs": {
+      "0": {
+        "name": "Filtered Text"
+      }
+    }
+  },
+  "ZML_BooleanInverter": {
+    "display_name": "ZML_Boolean Inverter",
+    "inputs": {
+      "布尔值": {
+        "name": "Boolean"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Inverted Boolean"
+      }
+    }
+  },
+  "ZML_RelativeComparison": {
+    "display_name": "ZML_Equality Check",
+    "inputs": {
+      "目标A": {
+        "name": "Target A"
+      },
+      "比较对象B": {
+        "name": "Compare B"
+      },
+      "比较对象C": {
+        "name": "Compare C"
+      },
+      "比较对象D": {
+        "name": "Compare D"
+      },
+      "比较对象E": {
+        "name": "Compare E"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Match Count"
+      },
+      "1": {
+        "name": "Any Output"
+      }
+    }
+  },
+  "ZML_AnyTypeSwitch": {
+    "display_name": "ZML_Any Type Switch",
+    "inputs": {
+      "判断": {
+        "name": "Condition"
+      },
+      "输入值1": {
+        "name": "Input Value 1"
+      },
+      "输入值2": {
+        "name": "Input Value 2"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Selected Output"
+      }
+    }
+  },
+  "ZML_AnyTypeSwitchFive": {
+    "display_name": "ZML_Any Type Switch (5)",
+    "inputs": {
+      "索引": {
+        "name": "Index",
+        "tooltip": "Look up starting from the index value; if that input is not connected, search other inputs in order."
+      },
+      "输入值1": {
+        "name": "Input Value 1"
+      },
+      "输入值2": {
+        "name": "Input Value 2"
+      },
+      "输入值3": {
+        "name": "Input Value 3"
+      },
+      "输入值4": {
+        "name": "Input Value 4"
+      },
+      "输入值5": {
+        "name": "Input Value 5"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Selected Output"
+      }
+    }
+  },
+  "ZML_SwitchOutput": {
+    "display_name": "ZML_Switch Output",
+    "inputs": {
+      "输入": {
+        "name": "Input"
+      },
+      "选择输出": {
+        "name": "Select Output"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Output 1"
+      },
+      "1": {
+        "name": "Output 2"
+      }
+    }
+  },
+  "ZML_AnyTypeSwitchFiveBoolean": {
+    "display_name": "ZML_Any Type Switch (5) Boolean",
+    "inputs": {
+      "开关1": {
+        "name": "Switch 1"
+      },
+      "开关2": {
+        "name": "Switch 2"
+      },
+      "开关3": {
+        "name": "Switch 3"
+      },
+      "开关4": {
+        "name": "Switch 4"
+      },
+      "开关5": {
+        "name": "Switch 5"
+      },
+      "输入1": {
+        "name": "Input 1"
+      },
+      "输入2": {
+        "name": "Input 2"
+      },
+      "输入3": {
+        "name": "Input 3"
+      },
+      "输入4": {
+        "name": "Input 4"
+      },
+      "输入5": {
+        "name": "Input 5"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Output 1"
+      },
+      "1": {
+        "name": "Output 2"
+      },
+      "2": {
+        "name": "Output 3"
+      },
+      "3": {
+        "name": "Output 4"
+      },
+      "4": {
+        "name": "Output 5"
+      }
+    }
+  },
+  "ZML_SwitchOutputFive": {
+    "display_name": "ZML_Switch Output (5)",
+    "inputs": {
+      "输入": {
+        "name": "Input"
+      },
+      "索引": {
+        "name": "Index"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Output 1"
+      },
+      "1": {
+        "name": "Output 2"
+      },
+      "2": {
+        "name": "Output 3"
+      },
+      "3": {
+        "name": "Output 4"
+      },
+      "4": {
+        "name": "Output 5"
+      }
+    }
+  },
+  "ZML_DownstreamNodeSwitch": {
+    "display_name": "ZML_Downstream Node Switch",
+    "inputs": {
+      "任意输入": {
+        "name": "Any Input"
+      },
+      "计数": {
+        "name": "Count"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Any Output"
+      },
+      "1": {
+        "name": "Current Count"
+      }
+    }
+  },
+  "ZML_ArithmeticComparison": {
+    "display_name": "ZML_Arithmetic Comparison",
+    "inputs": {
+      "任意输入": {
+        "name": "Any Input"
+      },
+      "判断条件": {
+        "name": "Condition"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Any Output"
+      },
+      "1": {
+        "name": "Result"
+      }
+    }
+  },
+  "ZML_DualBoolean": {
+    "display_name": "ZML_Dual Boolean Switch"
+  },
+  "ZML_TextCondition": {
+    "display_name": "ZML_Text Condition",
+    "inputs": {
+      "输入文本": {
+        "name": "Input Text"
+      },
+      "判断方式": {
+        "name": "Comparison Mode"
+      },
+      "检测文本": {
+        "name": "Detection Text"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "True"
+      },
+      "1": {
+        "name": "False"
+      },
+      "2": {
+        "name": "Boolean Result"
+      }
+    }
+  },
+  "ZML_AnyTypeSwitchFiveBooleanV2": {
+    "display_name": "ZML_Any Type Switch (5) Boolean V2",
+    "inputs": {
+      "索引判断": {
+        "name": "Index Check"
+      },
+      "False处理方式": {
+        "name": "On False"
+      },
+      "输入1": {
+        "name": "Input 1"
+      },
+      "输入2": {
+        "name": "Input 2"
+      },
+      "输入3": {
+        "name": "Input 3"
+      },
+      "输入4": {
+        "name": "Input 4"
+      },
+      "输入5": {
+        "name": "Input 5"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Output 1"
+      },
+      "1": {
+        "name": "Output 2"
+      },
+      "2": {
+        "name": "Output 3"
+      },
+      "3": {
+        "name": "Output 4"
+      },
+      "4": {
+        "name": "Output 5"
+      }
+    }
+  },
+  "ZmlLoraLoaderModelOnly": {
+    "display_name": "ZML_LoRA Loader (Model Only)",
+    "inputs": {
+      "lora_名称": {
+        "name": "LoRA Name"
+      },
+      "模型": {
+        "name": "Model"
+      },
+      "模型_强度": {
+        "name": "Model Strength"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Output Model"
+      }
+    }
+  },
+  "ZmlLoraLoaderFive": {
+    "display_name": "ZML_LoRA Loader (5)",
+    "inputs": {
+      "模型": {
+        "name": "Model"
+      },
+      "lora_1_名称": {
+        "name": "LoRA 1 Name"
+      },
+      "权重_1_强度": {
+        "name": "Weight 1 Strength"
+      },
+      "lora_2_名称": {
+        "name": "LoRA 2 Name"
+      },
+      "权重_2_强度": {
+        "name": "Weight 2 Strength"
+      },
+      "lora_3_名称": {
+        "name": "LoRA 3 Name"
+      },
+      "权重_3_强度": {
+        "name": "Weight 3 Strength"
+      },
+      "lora_4_名称": {
+        "name": "LoRA 4 Name"
+      },
+      "权重_4_强度": {
+        "name": "Weight 4 Strength"
+      },
+      "lora_5_名称": {
+        "name": "LoRA 5 Name"
+      },
+      "权重_5_强度": {
+        "name": "Weight 5 Strength"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Output Model"
+      },
+      "1": {
+        "name": "Output CLIP"
+      },
+      "2": {
+        "name": "txt Content"
+      }
+    }
+  },
+  "ZmlLoraMetadataParser": {
+    "display_name": "ZML_Parse LoRA Metadata",
+    "inputs": {
+      "lora_名称": {
+        "name": "LoRA Name"
+      },
+      "保存首张图像": {
+        "name": "Save First Image"
+      },
+      "保存触发词为txt": {
+        "name": "Save Trigger Words As .txt"
+      },
+      "保存介绍为log": {
+        "name": "Save Description As .log"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image"
+      },
+      "3": {
+        "name": "Parsed"
+      }
+    }
+  },
+  "ZmlPowerLoraLoader": {
+    "display_name": "ZML_Power LoRA Loader",
+    "outputs": {
+      "2": {
+        "name": "LoRA Name List"
+      },
+      "3": {
+        "name": "Preview Image"
+      },
+      "4": {
+        "name": "Trigger Words"
+      },
+      "5": {
+        "name": "Custom Text"
+      }
+    }
+  },
+  "ZmlNameLoraLoader": {
+    "display_name": "ZML_Load LoRA By Name",
+    "inputs": {
+      "模型": {
+        "name": "Model"
+      },
+      "LoRA名称列表": {
+        "name": "LoRA Name List"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Output Model"
+      },
+      "1": {
+        "name": "Output CLIP"
+      }
+    }
+  },
+  "ZmlLoraListOutput": {
+    "display_name": "ZML_Load LoRA From Path",
+    "inputs": {
+      "文件夹路径": {
+        "name": "Folder Path"
+      },
+      "lora数量": {
+        "name": "LoRA Count"
+      },
+      "权重": {
+        "name": "Weight"
+      },
+      "索引": {
+        "name": "Index"
+      },
+      "模型": {
+        "name": "Model"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Model"
+      },
+      "2": {
+        "name": "Current LoRA"
+      },
+      "3": {
+        "name": "All LoRAs"
+      }
+    }
+  },
+  "ZML_NovelAI_V4": {
+    "inputs": {
+      "提示词": {
+        "name": "Prompt"
+      },
+      "负面提示词": {
+        "name": "Negative Prompt"
+      },
+      "模型": {
+        "name": "Model"
+      },
+      "宽度": {
+        "name": "Width"
+      },
+      "高度": {
+        "name": "Height"
+      },
+      "步数": {
+        "name": "Steps"
+      },
+      "采样器": {
+        "name": "Sampler"
+      },
+      "种子": {
+        "name": "Seed"
+      },
+      "角色1_提示词": {
+        "name": "Character 1 Prompt"
+      },
+      "角色1_负面": {
+        "name": "Character 1 Negative"
+      },
+      "角色1_位置": {
+        "name": "Character 1 Position"
+      },
+      "角色2_提示词": {
+        "name": "Character 2 Prompt"
+      },
+      "角色2_位置": {
+        "name": "Character 2 Position"
+      },
+      "角色3_提示词": {
+        "name": "Character 3 Prompt"
+      },
+      "角色3_位置": {
+        "name": "Character 3 Position"
+      },
+      "Vibe图片": {
+        "name": "Vibe Image",
+        "tooltip": "Vibe Transfer image."
+      },
+      "Vibe强度": {
+        "name": "Vibe Strength"
+      },
+      "参考图": {
+        "name": "Reference Image",
+        "tooltip": "Precise Reference image."
+      },
+      "参考模式": {
+        "name": "Reference Mode"
+      },
+      "参考强度": {
+        "name": "Reference Strength"
+      },
+      "参考图_CacheKey": {
+        "name": "Reference Image Cache Key",
+        "tooltip": "Optional: manually enter the cache key (if auto upload fails)."
+      },
+      "基础图": {
+        "name": "Base Image",
+        "tooltip": "Img2Img base image."
+      },
+      "Img2Img强度": {
+        "name": "Img2Img Strength"
+      },
+      "使用坐标": {
+        "name": "Use Coordinates"
+      },
+      "CFG重缩放": {
+        "name": "CFG Rescale"
+      },
+      "自动上传参考图": {
+        "name": "Auto Upload Reference Image",
+        "tooltip": "When off, the cache key must be provided manually."
+      },
+      "代理地址": {
+        "name": "Proxy URL",
+        "tooltip": "Optional: http://localhost:7890"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image"
+      },
+      "1": {
+        "name": "Generation Info"
+      }
+    }
+  },
+  "ZML_SubflowExportImage": {
+    "display_name": "ZML_Export Image (Subflow)",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      }
+    }
+  },
+  "ZML_SubflowExportAny": {
+    "display_name": "ZML_Export Any Data (Subflow)",
+    "inputs": {
+      "任意数据": {
+        "name": "Any Data"
+      }
+    }
+  },
+  "ZML_ParallelJsonContainer": {
+    "display_name": "ZML_Multithreaded Subflow",
+    "inputs": {
+      "JSON工作流": {
+        "name": "JSON Workflow"
+      },
+      "执行次数": {
+        "name": "Execution Count"
+      },
+      "并行线程数": {
+        "name": "Parallel Threads"
+      },
+      "执行完成后清理缓存": {
+        "name": "Clear Cache After Execution",
+        "tooltip": "Perform a full cleanup after all tasks finish, including unloading models, Python garbage collection and CUDA cache release, to reduce memory and VRAM residue from workflow execution. Prefer enabling this when Return Image is off; otherwise it may not take effect."
+      },
+      "返回图像": {
+        "name": "Return Image"
+      },
+      "控制台日志": {
+        "name": "Console Log"
+      },
+      "变量包": {
+        "name": "Variables"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image List"
+      },
+      "1": {
+        "name": "Any Data List"
+      },
+      "2": {
+        "name": "Execution Status"
+      }
+    }
+  },
+  "ZML_ParallelVariableText": {
+    "display_name": "ZML_Variable_Text List",
+    "inputs": {
+      "文本列表": {
+        "name": "Text List"
+      },
+      "占位符": {
+        "name": "Placeholder"
+      },
+      "输入变量包": {
+        "name": "Input Variables"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Output Variables"
+      }
+    }
+  },
+  "ZML_ParallelVariableInt": {
+    "display_name": "ZML_Variable_Integer Sequence",
+    "inputs": {
+      "起始值": {
+        "name": "Start"
+      },
+      "步长": {
+        "name": "Step"
+      },
+      "占位符": {
+        "name": "Placeholder"
+      },
+      "输入变量包": {
+        "name": "Input Variables"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Output Variables"
+      }
+    }
+  },
+  "ZML_ParallelVariableFloat": {
+    "display_name": "ZML_Variable_Float Sequence",
+    "inputs": {
+      "起始值": {
+        "name": "Start"
+      },
+      "步长": {
+        "name": "Step"
+      },
+      "占位符": {
+        "name": "Placeholder"
+      },
+      "输入变量包": {
+        "name": "Input Variables"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Output Variables"
+      }
+    }
+  },
+  "ZML_ParallelVariableSeed": {
+    "display_name": "ZML_Variable_Random Seed",
+    "inputs": {
+      "种子": {
+        "name": "Seed"
+      },
+      "模式": {
+        "name": "Mode"
+      },
+      "占位符": {
+        "name": "Placeholder"
+      },
+      "输入变量包": {
+        "name": "Input Variables"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Output Variables"
+      }
+    }
+  },
+  "ZML_ParallelVariableImageFolder": {
+    "display_name": "ZML_Variable_Image Folder",
+    "inputs": {
+      "文件夹路径": {
+        "name": "Folder Path"
+      },
+      "占位符": {
+        "name": "Placeholder"
+      },
+      "输入变量包": {
+        "name": "Input Variables"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Output Variables"
+      }
+    }
+  },
+  "ZML_ParallelVariableImage": {
+    "display_name": "ZML_Variable_Image Input",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      },
+      "占位符": {
+        "name": "Placeholder"
+      },
+      "输入变量包": {
+        "name": "Input Variables"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Output Variables"
+      }
+    }
+  },
+  "ZML_ParallelVariableAny": {
+    "display_name": "ZML_Variable_Any Input",
+    "inputs": {
+      "任意数据": {
+        "name": "Any Data"
+      },
+      "占位符": {
+        "name": "Placeholder"
+      },
+      "输入变量包": {
+        "name": "Input Variables"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Output Variables"
+      }
+    }
+  },
+  "ZML_SubflowLoadImage": {
+    "display_name": "ZML_Smart Load Image (Subflow)",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      }
+    }
+  },
+  "ZML_PromptUINode": {
+    "display_name": "ZML_Tag Prompt Loader",
+    "outputs": {
+      "0": {
+        "name": "Prompt"
+      }
+    }
+  },
+  "ZML_ImageDeform": {
+    "display_name": "ZML_Image Deform - Liquify",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image"
+      }
+    }
+  },
+  "ZML_CylindricalProjection": {
+    "display_name": "ZML_Cylindrical Projection",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      },
+      "输出宽度": {
+        "name": "Output Width"
+      },
+      "输出高度": {
+        "name": "Output Height"
+      },
+      "水平视角_度": {
+        "name": "Horizontal FOV (deg)"
+      },
+      "无缝水平循环": {
+        "name": "Seamless Horizontal Loop"
+      },
+      "透明背景": {
+        "name": "Transparent Background"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Panorama Image"
+      }
+    }
+  },
+  "ZML_PanoViewer": {
+    "display_name": "ZML_Panorama Preview",
+    "inputs": {
+      "全景图像": {
+        "name": "Panorama Image"
+      },
+      "预览模式": {
+        "name": "Preview Mode"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Output"
+      }
+    }
+  },
+  "ZML_ImageColorAdjust": {
+    "display_name": "ZML_Visual Color Adjust",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Adjusted Image"
+      }
+    }
+  },
+  "ZML_LimitResolution": {
+    "display_name": "ZML_Limit Resolution Format",
+    "inputs": {
+      "倍数": {
+        "name": "Multiple"
+      },
+      "模式": {
+        "name": "Mode"
+      },
+      "数值_A": {
+        "name": "Value A"
+      },
+      "数值_B": {
+        "name": "Value B"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Result A"
+      },
+      "1": {
+        "name": "Result B"
+      }
+    }
+  },
+  "ZML_CropPureColorBackground": {
+    "display_name": "ZML_Crop Solid Color Background",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      },
+      "处理模式": {
+        "name": "Processing Mode"
+      },
+      "背景颜色": {
+        "name": "Background Color"
+      },
+      "阈值": {
+        "name": "Threshold"
+      },
+      "矩形保留像素": {
+        "name": "Rect Keep Pixels"
+      },
+      "不规则形状保留像素": {
+        "name": "Irregular Shape Keep Pixels"
+      },
+      "透明图像添加背景": {
+        "name": "Add Background To Transparent Image"
+      },
+      "自定义背景颜色": {
+        "name": "Custom Background Color"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image"
+      }
+    }
+  },
+  "ZML_AddSolidColorBackground": {
+    "display_name": "ZML_Add Solid Color Background",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      },
+      "处理模式": {
+        "name": "Processing Mode"
+      },
+      "背景颜色": {
+        "name": "Background Color"
+      },
+      "外拓像素": {
+        "name": "Expand Pixels"
+      },
+      "外拓方向": {
+        "name": "Expand Direction"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image"
+      }
+    }
+  },
+  "ZML_VisualCropImage": {
+    "display_name": "ZML_Visual Image Crop",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      },
+      "模式": {
+        "name": "Mode"
+      },
+      "保持图像大小": {
+        "name": "Keep Image Size"
+      },
+      "裁剪比例": {
+        "name": "Crop Ratio"
+      },
+      "裁剪宽度": {
+        "name": "Crop Width"
+      },
+      "裁剪高度": {
+        "name": "Crop Height"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image"
+      },
+      "1": {
+        "name": "Removed Part"
+      },
+      "2": {
+        "name": "Mask"
+      }
+    }
+  },
+  "ZML_MergeImages": {
+    "display_name": "ZML_Merge Images",
+    "inputs": {
+      "底图": {
+        "name": "Background Image"
+      },
+      "前景图_1": {
+        "name": "Foreground 1"
+      },
+      "前景图_2": {
+        "name": "Foreground 2"
+      },
+      "前景图_3": {
+        "name": "Foreground 3"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image"
+      }
+    }
+  },
+  "ZML_ImagePainter": {
+    "display_name": "ZML_Paint",
+    "inputs": {
+      "默认宽": {
+        "name": "Default Width"
+      },
+      "默认高": {
+        "name": "Default Height"
+      },
+      "清空绘制内容": {
+        "name": "Clear Drawing",
+        "tooltip": "When enabled, the canvas is cleared every time the paint UI is opened."
+      },
+      "启用自适应动画": {
+        "name": "Enable Adaptive Animation",
+        "tooltip": "When enabled, the UI shows a window-fit animation on open; when disabled, it opens directly at the default size."
+      },
+      "图像": {
+        "name": "Image"
+      },
+      "画笔图像": {
+        "name": "Brush Image"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image"
+      },
+      "1": {
+        "name": "Drawing Layer"
+      },
+      "2": {
+        "name": "Mask"
+      }
+    }
+  },
+  "ZML_ColorPicker": {
+    "display_name": "ZML_Color Picker",
+    "inputs": {
+      "颜色代码": {
+        "name": "Color Code"
+      },
+      "随机输出颜色": {
+        "name": "Random Output Color"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Color Code"
+      }
+    }
+  },
+  "ZML_ColorToMask": {
+    "display_name": "ZML_Color To Mask",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      },
+      "颜色代码1": {
+        "name": "Color Code 1"
+      },
+      "颜色代码2": {
+        "name": "Color Code 2"
+      },
+      "颜色代码3": {
+        "name": "Color Code 3"
+      },
+      "容差": {
+        "name": "Tolerance"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Mask 1"
+      },
+      "1": {
+        "name": "Mask 2"
+      },
+      "2": {
+        "name": "Mask 3"
+      }
+    }
+  },
+  "ZML_AutoCensorNode": {
+    "display_name": "ZML_YOLO Censor",
+    "inputs": {
+      "原始图像": {
+        "name": "Original Image"
+      },
+      "YOLO模型": {
+        "name": "YOLO Model"
+      },
+      "置信度阈值": {
+        "name": "Confidence Threshold"
+      },
+      "覆盖模式": {
+        "name": "Cover Mode"
+      },
+      "拉伸图像": {
+        "name": "Stretch Image"
+      },
+      "审查模式": {
+        "name": "Censor Mode",
+        "tooltip": "When Censor Mode is on and targets are detected, the censored image is output directly."
+      },
+      "马赛克数量": {
+        "name": "Mosaic Count"
+      },
+      "遮罩缩放系数": {
+        "name": "Mask Scale Factor"
+      },
+      "遮罩膨胀": {
+        "name": "Mask Dilation"
+      },
+      "安全审查图像": {
+        "name": "Censored Image",
+        "tooltip": "When Censor Mode is on and targets are detected, the censored image is output directly."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Processed Image"
+      },
+      "1": {
+        "name": "Detect Mask"
+      },
+      "2": {
+        "name": "Detection Result"
+      }
+    }
+  },
+  "ZML_CustomCensorNode": {
+    "display_name": "ZML_Mask Censor",
+    "inputs": {
+      "原始图像": {
+        "name": "Original Image"
+      },
+      "遮罩": {
+        "name": "Mask"
+      },
+      "覆盖模式": {
+        "name": "Cover Mode"
+      },
+      "拉伸图像": {
+        "name": "Stretch Image"
+      },
+      "马赛克数量": {
+        "name": "Mosaic Count"
+      },
+      "遮罩缩放系数": {
+        "name": "Mask Scale Factor"
+      },
+      "遮罩膨胀": {
+        "name": "Mask Dilation"
+      },
+      "覆盖图": {
+        "name": "Overlay Image"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Processed Image"
+      },
+      "1": {
+        "name": "Processed Mask"
+      }
+    }
+  },
+  "ZML_YoloToMask": {
+    "display_name": "ZML_YOLO To Mask",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      },
+      "YOLO模型": {
+        "name": "YOLO Model"
+      },
+      "置信度阈值": {
+        "name": "Confidence Threshold"
+      },
+      "遮罩缩放系数": {
+        "name": "Mask Scale Factor"
+      },
+      "遮罩膨胀": {
+        "name": "Mask Dilation"
+      },
+      "描边颜色": {
+        "name": "Outline Color",
+        "tooltip": "Outline color as a hex code (e.g. #RRGGBB). Default is red."
+      },
+      "描边厚度": {
+        "name": "Outline Thickness"
+      },
+      "保持裁剪图像原始分辨率": {
+        "name": "Keep Original Crop Resolution",
+        "tooltip": "If True, the cropped image keeps the original input resolution and fills transparent pixels; if False, transparent surroundings are trimmed automatically, keeping only the minimal content."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Mask"
+      },
+      "1": {
+        "name": "Inverted Mask"
+      },
+      "2": {
+        "name": "Outlined Image"
+      },
+      "3": {
+        "name": "Cropped Image"
+      }
+    }
+  },
+  "ZML_MaskSplitNode": {
+    "display_name": "ZML_Mask Split",
+    "inputs": {
+      "宽度": {
+        "name": "Width"
+      },
+      "高度": {
+        "name": "Height"
+      },
+      "分割比例": {
+        "name": "Split Ratio"
+      },
+      "分割方向": {
+        "name": "Split Direction"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Mask A"
+      },
+      "1": {
+        "name": "Mask B"
+      },
+      "2": {
+        "name": "Isolated Mask A"
+      },
+      "3": {
+        "name": "Isolated Mask B"
+      },
+      "4": {
+        "name": "Full Mask"
+      }
+    }
+  },
+  "ZML_MaskSplitNode_Five": {
+    "display_name": "ZML_Mask Split (5)",
+    "inputs": {
+      "宽度": {
+        "name": "Width"
+      },
+      "高度": {
+        "name": "Height"
+      },
+      "分割数量": {
+        "name": "Split Count"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Mask 1"
+      },
+      "1": {
+        "name": "Mask 2"
+      },
+      "2": {
+        "name": "Mask 3"
+      },
+      "3": {
+        "name": "Mask 4"
+      },
+      "4": {
+        "name": "Mask 5"
+      },
+      "5": {
+        "name": "Isolated Mask"
+      },
+      "6": {
+        "name": "Full Mask"
+      }
+    }
+  },
+  "ZML_ImageRotate": {
+    "display_name": "ZML_Image Rotate",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      },
+      "旋转方向": {
+        "name": "Rotation Direction"
+      },
+      "旋转角度": {
+        "name": "Rotation Angle"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Rotated Image"
+      }
+    }
+  },
+  "ZML_PauseNode": {
+    "display_name": "ZML_Pause Image Selection",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image 1"
+      },
+      "1": {
+        "name": "Image 2"
+      },
+      "2": {
+        "name": "Image 3"
+      }
+    }
+  },
+  "ZML_AudioPlayerNode": {
+    "display_name": "ZML_Notification",
+    "inputs": {
+      "音频文件": {
+        "name": "Audio File"
+      },
+      "播放音量": {
+        "name": "Volume"
+      },
+      "启用弹窗": {
+        "name": "Enable Popup"
+      },
+      "主标题": {
+        "name": "Title"
+      },
+      "副标题": {
+        "name": "Subtitle"
+      },
+      "风格": {
+        "name": "Style"
+      },
+      "弹窗位置": {
+        "name": "Popup Position"
+      },
+      "通知类型": {
+        "name": "Notification Type"
+      },
+      "任意输入": {
+        "name": "Any Input"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Any Output"
+      }
+    }
+  },
+  "ZML_PureAudioPlayerNode": {
+    "display_name": "ZML_Audio Player",
+    "inputs": {
+      "音频文件": {
+        "name": "Audio File"
+      },
+      "播放音量": {
+        "name": "Volume"
+      },
+      "任意输入": {
+        "name": "Any Input"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Any Output"
+      }
+    }
+  },
+  "ZML_MaskSeparateDistance": {
+    "display_name": "ZML_Mask Separate (2)",
+    "inputs": {
+      "输入遮罩": {
+        "name": "Input Mask"
+      },
+      "分离阈值": {
+        "name": "Separation Threshold"
+      },
+      "最小面积比例": {
+        "name": "Min Area Ratio"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Left Mask"
+      },
+      "1": {
+        "name": "Right Mask"
+      }
+    }
+  },
+  "ZML_MaskSeparateThree": {
+    "display_name": "ZML_Mask Separate (3)",
+    "inputs": {
+      "输入遮罩": {
+        "name": "Input Mask"
+      },
+      "分离阈值_1": {
+        "name": "Separation Threshold 1"
+      },
+      "分离阈值_2": {
+        "name": "Separation Threshold 2"
+      },
+      "最小面积比例": {
+        "name": "Min Area Ratio"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Mask 1 Left"
+      },
+      "1": {
+        "name": "Mask 2 Middle"
+      },
+      "2": {
+        "name": "Mask 3 Right"
+      },
+      "3": {
+        "name": "Remaining Mask"
+      }
+    }
+  },
+  "ZML_UnifyImageResolution": {
+    "display_name": "ZML_Unify Image Resolution",
+    "inputs": {
+      "分辨率": {
+        "name": "Resolution"
+      },
+      "宽度": {
+        "name": "Width"
+      },
+      "高度": {
+        "name": "Height"
+      },
+      "处理模式": {
+        "name": "Processing Mode"
+      },
+      "图像1": {
+        "name": "Image 1"
+      },
+      "图像2": {
+        "name": "Image 2"
+      },
+      "图像3": {
+        "name": "Image 3"
+      },
+      "图像4": {
+        "name": "Image 4"
+      },
+      "图像5": {
+        "name": "Image 5"
+      },
+      "图像6": {
+        "name": "Image 6"
+      },
+      "图像7": {
+        "name": "Image 7"
+      },
+      "图像8": {
+        "name": "Image 8"
+      },
+      "图像9": {
+        "name": "Image 9"
+      },
+      "图像10": {
+        "name": "Image 10"
+      },
+      "图像11": {
+        "name": "Image 11"
+      },
+      "图像12": {
+        "name": "Image 12"
+      },
+      "图像13": {
+        "name": "Image 13"
+      },
+      "图像14": {
+        "name": "Image 14"
+      },
+      "图像15": {
+        "name": "Image 15"
+      },
+      "图像16": {
+        "name": "Image 16"
+      },
+      "图像17": {
+        "name": "Image 17"
+      },
+      "图像18": {
+        "name": "Image 18"
+      },
+      "图像19": {
+        "name": "Image 19"
+      },
+      "图像20": {
+        "name": "Image 20"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image"
+      },
+      "1": {
+        "name": "Output Width"
+      },
+      "2": {
+        "name": "Output Height"
+      }
+    }
+  },
+  "ZML_LimitMaskShape": {
+    "display_name": "ZML_Limit Mask Shape",
+    "inputs": {
+      "遮罩": {
+        "name": "Mask"
+      },
+      "形状": {
+        "name": "Shape"
+      },
+      "膨胀系数": {
+        "name": "Dilation Factor"
+      },
+      "最小面积比例": {
+        "name": "Min Area Ratio"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Shape Mask"
+      }
+    }
+  },
+  "ZML_LimitImageAspect": {
+    "display_name": "ZML_Limit Image Aspect Ratio",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      },
+      "目标比例": {
+        "name": "Target Ratio"
+      },
+      "模式": {
+        "name": "Mode"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Processed Image"
+      }
+    }
+  },
+  "ZML_MaskCropNode": {
+    "display_name": "ZML_Mask Crop",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      },
+      "遮罩": {
+        "name": "Mask"
+      },
+      "遮罩缩放系数": {
+        "name": "Mask Scale Factor"
+      },
+      "保持原始分辨率": {
+        "name": "Keep Original Resolution"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Cropped Image"
+      },
+      "1": {
+        "name": "Invert Crop"
+      },
+      "2": {
+        "name": "Inverted Mask"
+      }
+    }
+  },
+  "ZML_ImageSelectorNode": {
+    "display_name": "ZML_Image Selector",
+    "inputs": {
+      "图像1": {
+        "name": "Image 1"
+      },
+      "索引选择": {
+        "name": "Index Selection"
+      },
+      "随机选择": {
+        "name": "Random Selection"
+      },
+      "图像2": {
+        "name": "Image 2"
+      },
+      "图像3": {
+        "name": "Image 3"
+      },
+      "图像4": {
+        "name": "Image 4"
+      },
+      "图像5": {
+        "name": "Image 5"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Selected Image"
+      }
+    }
+  },
+  "ZML_BufferNode": {
+    "display_name": "ZML_Buffer",
+    "inputs": {
+      "缓冲时间": {
+        "name": "Buffer Time"
+      },
+      "任意输入": {
+        "name": "Any Input"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Any Output"
+      }
+    }
+  },
+  "ZML_SeparateImageLayers": {
+    "display_name": "ZML_Separate Layers",
+    "inputs": {
+      "图像": {
+        "name": "Image",
+        "tooltip": "Input image; supports RGBA transparent backgrounds."
+      },
+      "最小面积比例": {
+        "name": "Min Area Ratio",
+        "tooltip": "Threshold for filtering small regions as a fraction of total image area. For example 0.01 filters out regions smaller than 1% of the image area."
+      },
+      "合并阈值": {
+        "name": "Merge Threshold",
+        "tooltip": "Threshold (pixels) for merging layers. If the gap between two layers is smaller than this value, they are merged into one layer."
+      },
+      "检测背景": {
+        "name": "Detect Background",
+        "tooltip": "Background color used for detection/separation. When 'Transparent' is selected, the Alpha channel is used first."
+      },
+      "填充背景": {
+        "name": "Fill Background",
+        "tooltip": "Fill color for non-region areas after separation. 'Transparent' requires RGBA output."
+      },
+      "自定义检测背景颜色": {
+        "name": "Custom Detect Background Color",
+        "tooltip": "Custom detection background color, as #RRGGBB or RGB values."
+      },
+      "自定义填充背景颜色": {
+        "name": "Custom Fill Background Color",
+        "tooltip": "Custom fill background color, as #RRGGBB or RGB values."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Separated Image"
+      },
+      "1": {
+        "name": "Layer Count"
+      }
+    }
+  },
+  "ZML_PythonPathNode": {
+    "display_name": "ZML_Python Path",
+    "inputs": {
+      "包名称": {
+        "name": "Package Name",
+        "tooltip": "Package names to check; separate multiple names with commas. The Python version is shown automatically."
+      },
+      "全部包列表": {
+        "name": "Full Package List",
+        "tooltip": "When enabled, shows all installed packages (like pip list)."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Python Path"
+      },
+      "1": {
+        "name": "pip Path"
+      },
+      "2": {
+        "name": "Package Version Info"
+      }
+    }
+  },
+  "ZML_CodeViewerNode": {
+    "display_name": "ZML_Node Code Viewer",
+    "inputs": {
+      "任意输入": {
+        "name": "Any Input",
+        "tooltip": "Connect any node output; the upstream node's source code is located automatically."
+      },
+      "显示完整代码": {
+        "name": "Show Full Code",
+        "tooltip": "True shows the full class code; False shows only function/method code."
+      },
+      "包含导入语句": {
+        "name": "Include Imports",
+        "tooltip": "Whether to include import statements at the top of the code."
+      },
+      "不执行上游": {
+        "name": "Skip Upstream"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Node Class Name"
+      },
+      "1": {
+        "name": "Node File Name"
+      },
+      "2": {
+        "name": "Node Code"
+      }
+    }
+  },
+  "ZML_MaskAddSubNode": {
+    "display_name": "ZML_Mask Add / Subtract",
+    "inputs": {
+      "遮罩1": {
+        "name": "Mask 1"
+      },
+      "遮罩2": {
+        "name": "Mask 2"
+      },
+      "操作": {
+        "name": "Operation"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Output Mask"
+      }
+    }
+  },
+  "ZML_AddTextWatermark": {
+    "display_name": "ZML_Add Text Watermark",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      },
+      "文本": {
+        "name": "Text"
+      },
+      "字体": {
+        "name": "Font"
+      },
+      "字体大小": {
+        "name": "Font Size"
+      },
+      "颜色": {
+        "name": "Color"
+      },
+      "不透明度": {
+        "name": "Opacity"
+      },
+      "书写方向": {
+        "name": "Writing Direction"
+      },
+      "位置": {
+        "name": "Position"
+      },
+      "水平边距": {
+        "name": "Horizontal Margin"
+      },
+      "垂直边距": {
+        "name": "Vertical Margin"
+      },
+      "字符间距": {
+        "name": "Letter Spacing"
+      },
+      "行间距": {
+        "name": "Line Spacing"
+      },
+      "描边宽度": {
+        "name": "Outline Width"
+      },
+      "描边颜色": {
+        "name": "Outline Color"
+      },
+      "全屏水印旋转角度": {
+        "name": "Fullscreen Watermark Angle"
+      },
+      "全屏水印密度": {
+        "name": "Fullscreen Watermark Density"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image"
+      }
+    }
+  },
+  "ZML_TextToImage": {
+    "display_name": "ZML_Text To Image",
+    "inputs": {
+      "文本": {
+        "name": "Text"
+      },
+      "字体": {
+        "name": "Font"
+      },
+      "字体大小": {
+        "name": "Font Size"
+      },
+      "颜色": {
+        "name": "Color"
+      },
+      "书写方向": {
+        "name": "Writing Direction"
+      },
+      "字符间距": {
+        "name": "Letter Spacing"
+      },
+      "行间距": {
+        "name": "Line Spacing"
+      },
+      "文字描边宽度": {
+        "name": "Text Outline Width"
+      },
+      "文字描边颜色": {
+        "name": "Text Outline Color"
+      },
+      "背景颜色": {
+        "name": "Background Color"
+      },
+      "图像大小模式": {
+        "name": "Image Size Mode"
+      },
+      "图像宽": {
+        "name": "Image Width"
+      },
+      "图像高": {
+        "name": "Image Height"
+      },
+      "文本图像占比": {
+        "name": "Text/Image Ratio",
+        "tooltip": "This parameter only takes effect when an image is connected."
+      },
+      "图像拼接方向": {
+        "name": "Image Stitch Direction",
+        "tooltip": "This parameter only takes effect when an image is connected."
+      },
+      "外边框宽度": {
+        "name": "Outer Border Width",
+        "tooltip": "This parameter only takes effect when an image is connected."
+      },
+      "外边框颜色": {
+        "name": "Outer Border Color",
+        "tooltip": "This parameter only takes effect when an image is connected."
+      },
+      "内边框宽度": {
+        "name": "Inner Border Width",
+        "tooltip": "This parameter only takes effect when an image is connected."
+      },
+      "内边框颜色": {
+        "name": "Inner Border Color",
+        "tooltip": "This parameter only takes effect when an image is connected."
+      },
+      "输入图像": {
+        "name": "Input Image"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image"
+      }
+    }
+  },
+  "ZML_AddImageWatermark": {
+    "display_name": "ZML_Add Image Watermark",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      },
+      "水印大小比例": {
+        "name": "Watermark Size Ratio"
+      },
+      "不透明度": {
+        "name": "Opacity"
+      },
+      "位置": {
+        "name": "Position"
+      },
+      "水平边距": {
+        "name": "Horizontal Margin"
+      },
+      "垂直边距": {
+        "name": "Vertical Margin"
+      },
+      "全屏水印旋转角度": {
+        "name": "Fullscreen Watermark Angle"
+      },
+      "全屏水印密度": {
+        "name": "Fullscreen Watermark Density"
+      },
+      "全屏水印间距": {
+        "name": "Fullscreen Watermark Spacing"
+      },
+      "水印图像": {
+        "name": "Watermark Image"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image"
+      }
+    }
+  },
+  "ZML_TextInput": {
+    "display_name": "ZML_Text Input",
+    "inputs": {
+      "文本": {
+        "name": "Text"
+      },
+      "文本输入": {
+        "name": "Text Input"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Text"
+      }
+    }
+  },
+  "ZML_TextList": {
+    "display_name": "ZML_Text List",
+    "inputs": {
+      "固定文本": {
+        "name": "Fixed Text",
+        "tooltip": "Text here is merged into every item of the text list."
+      },
+      "多行文本": {
+        "name": "Multiline Text"
+      },
+      "起始索引": {
+        "name": "Start Index",
+        "tooltip": "Starting line (0 is the first line)."
+      },
+      "执行上限": {
+        "name": "Execution Limit",
+        "tooltip": "Maximum lines to execute; 0 means unlimited."
+      },
+      "列表输入": {
+        "name": "List Input",
+        "tooltip": "Connect another node's list output to merge with the multiline text."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Text"
+      }
+    }
+  },
+  "ZML_WriteText": {
+    "display_name": "ZML_Write Text",
+    "inputs": {
+      "文本A": {
+        "name": "Text A"
+      },
+      "文本B": {
+        "name": "Text B"
+      },
+      "保存路径": {
+        "name": "Save Path"
+      }
+    }
+  },
+  "ZML_PresetText": {
+    "display_name": "ZML_Preset Text",
+    "inputs": {
+      "预设1": {
+        "name": "Preset 1"
+      },
+      "预设2": {
+        "name": "Preset 2"
+      },
+      "预设3": {
+        "name": "Preset 3"
+      },
+      "预设4": {
+        "name": "Preset 4"
+      },
+      "预设5": {
+        "name": "Preset 5"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Merged Text"
+      }
+    }
+  },
+  "ZML_ImageToHTML": {
+    "display_name": "ZML_Image To HTML",
+    "inputs": {
+      "文件名": {
+        "name": "Filename"
+      },
+      "保存路径": {
+        "name": "Save Path"
+      },
+      "纯图片输出": {
+        "name": "Image Only Output"
+      },
+      "标题": {
+        "name": "Title"
+      },
+      "附加图像分辨率": {
+        "name": "Attach Image Resolution"
+      },
+      "GIF帧率": {
+        "name": "GIF Frame Rate"
+      },
+      "图像": {
+        "name": "Image"
+      },
+      "附加图像": {
+        "name": "Attach Image"
+      }
+    }
+  },
+  "ZML_DualFloat": {
+    "display_name": "ZML_Dual Float"
+  },
+  "ZML_DualInteger": {
+    "display_name": "ZML_Dual Integer"
+  },
+  "ZML_DualIntegerV2": {
+    "display_name": "ZML_Dual Integer V2",
+    "inputs": {
+      "预设宽": {
+        "name": "Preset Width"
+      },
+      "预设高": {
+        "name": "Preset Height"
+      },
+      "索引值": {
+        "name": "Index Value"
+      },
+      "随机宽高对应": {
+        "name": "Random Width/Height Pairing"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Preset Width"
+      },
+      "1": {
+        "name": "Preset Height"
+      }
+    }
+  },
+  "ZML_DualIntegerV3": {
+    "display_name": "ZML_Dual Integer V3 (Compare)",
+    "inputs": {
+      "宽": {
+        "name": "Width"
+      },
+      "高": {
+        "name": "Height"
+      },
+      "阈值": {
+        "name": "Threshold"
+      },
+      "A小于B": {
+        "name": "A < B"
+      },
+      "A等于B": {
+        "name": "A = B"
+      },
+      "A大于B": {
+        "name": "A > B"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Width"
+      },
+      "1": {
+        "name": "Height"
+      },
+      "2": {
+        "name": "Boolean"
+      }
+    }
+  },
+  "ZML_PresetResolution": {
+    "display_name": "ZML_Preset Resolution",
+    "inputs": {
+      "预设": {
+        "name": "Preset"
+      },
+      "互换宽高": {
+        "name": "Swap Width/Height"
+      },
+      "随机模式": {
+        "name": "Random Mode"
+      },
+      "批次数量": {
+        "name": "Batch Count"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Width"
+      },
+      "1": {
+        "name": "Height"
+      }
+    }
+  },
+  "ZML_PresetResolutionV2": {
+    "display_name": "ZML_Preset Resolution V2",
+    "inputs": {
+      "预设": {
+        "name": "Preset"
+      },
+      "互换宽高": {
+        "name": "Swap Width/Height"
+      },
+      "随机模式": {
+        "name": "Random Mode"
+      },
+      "自定义宽": {
+        "name": "Custom Width"
+      },
+      "自定义高": {
+        "name": "Custom Height"
+      },
+      "批次数量": {
+        "name": "Batch Count"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Width"
+      },
+      "1": {
+        "name": "Height"
+      }
+    }
+  },
+  "ZML_PresetResolutionV3": {
+    "display_name": "ZML_Preset Resolution V3",
+    "inputs": {
+      "模型预设": {
+        "name": "Model Preset"
+      },
+      "分辨率预设": {
+        "name": "Resolution Preset"
+      },
+      "自定义宽": {
+        "name": "Custom Width"
+      },
+      "自定义高": {
+        "name": "Custom Height"
+      },
+      "互换宽高": {
+        "name": "Swap Width/Height"
+      },
+      "随机模式": {
+        "name": "Random Mode"
+      },
+      "批次数量": {
+        "name": "Batch Count"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Width"
+      },
+      "1": {
+        "name": "Height"
+      }
+    }
+  },
+  "ZML_SequentialIntegerLoader": {
+    "display_name": "ZML_Sequential Integer Loader",
+    "inputs": {
+      "起始数": {
+        "name": "Start"
+      },
+      "最终数": {
+        "name": "End"
+      },
+      "间隔": {
+        "name": "Interval"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Integer"
+      },
+      "1": {
+        "name": "Float"
+      }
+    }
+  },
+  "ZML_IntegerStringConverter": {
+    "display_name": "ZML_Integer / String Converter",
+    "inputs": {
+      "整数": {
+        "name": "Integer"
+      },
+      "字符串": {
+        "name": "String"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "String"
+      },
+      "1": {
+        "name": "Integer"
+      }
+    }
+  },
+  "ZML_IntegerFloatConverter": {
+    "display_name": "ZML_Integer / Float Converter",
+    "inputs": {
+      "整数": {
+        "name": "Integer"
+      },
+      "浮点数": {
+        "name": "Float"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Float"
+      },
+      "1": {
+        "name": "Integer"
+      }
+    }
+  },
+  "ZML_IntegerBooleanConverter": {
+    "display_name": "ZML_Integer / Boolean Converter",
+    "inputs": {
+      "整数": {
+        "name": "Integer"
+      },
+      "布尔值": {
+        "name": "Boolean"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Boolean"
+      },
+      "1": {
+        "name": "Integer"
+      }
+    }
+  },
+  "ZML_TextCounter": {
+    "display_name": "ZML_Text Counter",
+    "inputs": {
+      "txt路径": {
+        "name": "txt Path"
+      },
+      "增加": {
+        "name": "Increase",
+        "tooltip": "True = increase, False = decrease."
+      },
+      "执行操作": {
+        "name": "Execute Operation",
+        "tooltip": "True = perform add/subtract, False = do nothing."
+      },
+      "清零": {
+        "name": "Reset To Zero",
+        "tooltip": "True = reset the count to zero; takes priority over add/subtract."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Current Count"
+      },
+      "1": {
+        "name": "Status Info"
+      }
+    }
+  },
+  "ZML_XY_LoRA_Loader": {
+    "display_name": "ZML_XY_LoRA Loader",
+    "inputs": {
+      "模型": {
+        "name": "Model"
+      },
+      "LoRA文件夹路径": {
+        "name": "LoRA Folder Path"
+      },
+      "LoRA数量": {
+        "name": "LoRA Count"
+      },
+      "LoRA权重数量": {
+        "name": "LoRA Weight Count"
+      },
+      "权重起始值": {
+        "name": "Weight Start"
+      },
+      "权重结束值": {
+        "name": "Weight End"
+      },
+      "无LoRA对比": {
+        "name": "Compare Without LoRA",
+        "tooltip": "When enabled, one extra image is generated without LoRA. With multiple weights the no-LoRA image is not generated repeatedly. For example, 3 LoRAs and 2 weights gives 2*3=6 LoRA images; the no-LoRA image is generated once and the remaining one is produced by copying an image. Total: 2*3+1=7 images."
+      },
+      "XY互换": {
+        "name": "Swap"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Model"
+      },
+      "2": {
+        "name": "Chart Info"
+      }
+    }
+  },
+  "ZML_XY_LoRA_Loader_V2": {
+    "display_name": "ZML_XY_LoRA Loader V2",
+    "inputs": {
+      "模型": {
+        "name": "Model"
+      },
+      "LoRA文件夹路径": {
+        "name": "LoRA Folder Path"
+      },
+      "LoRA数量": {
+        "name": "LoRA Count"
+      },
+      "LoRA权重数量": {
+        "name": "LoRA Weight Count"
+      },
+      "权重起始值": {
+        "name": "Weight Start"
+      },
+      "权重结束值": {
+        "name": "Weight End"
+      },
+      "无LoRA对比": {
+        "name": "Compare Without LoRA",
+        "tooltip": "When enabled, one extra image is generated without LoRA. With multiple weights the no-LoRA image is not generated repeatedly. For example, 3 LoRAs and 2 weights gives 2*3=6 LoRA images; the no-LoRA image is generated once and the remaining one is produced by copying an image. Total: 2*3+1=7 images."
+      },
+      "多行文本": {
+        "name": "Multiline Text"
+      },
+      "txt联结方式": {
+        "name": "txt Join Mode",
+        "tooltip": "Per-line mode outputs each line of the txt independently; if the txt has three lines of prompts, three conditionings are output."
+      },
+      "XY互换": {
+        "name": "Swap"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Model"
+      },
+      "1": {
+        "name": "Conditioning"
+      },
+      "2": {
+        "name": "Chart Info"
+      }
+    }
+  },
+  "ZML_XY_LoRA_Loader_V3": {
+    "display_name": "ZML_XY_LoRA Loader V3",
+    "inputs": {
+      "模型": {
+        "name": "Model"
+      },
+      "LoRA文件夹路径": {
+        "name": "LoRA Folder Path"
+      },
+      "LoRA数量": {
+        "name": "LoRA Count"
+      },
+      "LoRA权重": {
+        "name": "LoRA Weight"
+      },
+      "无LoRA对比": {
+        "name": "Compare Without LoRA"
+      },
+      "固定提示词": {
+        "name": "Fixed Prompt"
+      },
+      "多行变量提示词": {
+        "name": "Multiline Variable Prompts"
+      },
+      "XY互换": {
+        "name": "Swap"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Model"
+      },
+      "1": {
+        "name": "Conditioning"
+      },
+      "2": {
+        "name": "Chart Info"
+      }
+    }
+  },
+  "ZML_XY_LoRA_Loader_V4": {
+    "display_name": "ZML_XY_LoRA Loader V4",
+    "inputs": {
+      "模型": {
+        "name": "Model"
+      },
+      "LoRA数量": {
+        "name": "LoRA Count",
+        "tooltip": "Number of LoRAs to compare (1-30); the node dynamically shows that many LoRA selectors."
+      },
+      "权重对比": {
+        "name": "Weight Comparison",
+        "tooltip": "On: compare LoRA × Weight (uses weight count/start/end, only the fixed prompt is used); Off: compare LoRA × Prompt Variable (uses fixed LoRA weight + fixed prompt + multiline variable prompts)."
+      },
+      "LoRA权重": {
+        "name": "LoRA Weight",
+        "tooltip": "Weight used by all LoRAs in prompt mode."
+      },
+      "LoRA权重数量": {
+        "name": "LoRA Weight Count",
+        "tooltip": "Number of weights to compare in weight mode."
+      },
+      "权重起始值": {
+        "name": "Weight Start"
+      },
+      "权重结束值": {
+        "name": "Weight End"
+      },
+      "无LoRA对比": {
+        "name": "Compare Without LoRA"
+      },
+      "固定提示词": {
+        "name": "Fixed Prompt"
+      },
+      "多行变量提示词": {
+        "name": "Multiline Variable Prompts"
+      },
+      "XY互换": {
+        "name": "Swap"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Model"
+      },
+      "1": {
+        "name": "Conditioning"
+      },
+      "2": {
+        "name": "Chart Info"
+      }
+    }
+  },
+  "ZML_XY_Prompt_Loader": {
+    "display_name": "ZML_XY_Prompt",
+    "inputs": {
+      "固定提示词": {
+        "name": "Fixed Prompt"
+      },
+      "多行变量": {
+        "name": "Multiline Variables"
+      },
+      "分隔符": {
+        "name": "Separator"
+      },
+      "权重数量": {
+        "name": "Weight Count"
+      },
+      "权重起始值": {
+        "name": "Weight Start"
+      },
+      "权重结束值": {
+        "name": "Weight End"
+      },
+      "XY互换": {
+        "name": "Swap"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Conditioning"
+      },
+      "1": {
+        "name": "Chart Info"
+      }
+    }
+  },
+  "ZML_XY_Sampler_Params": {
+    "display_name": "ZML_XY_Sampler Params",
+    "inputs": {
+      "步数数量": {
+        "name": "Step Count"
+      },
+      "步数起始值": {
+        "name": "Step Start"
+      },
+      "步数结束值": {
+        "name": "Step End"
+      },
+      "CFG数量": {
+        "name": "CFG Count"
+      },
+      "CFG起始值": {
+        "name": "CFG Start"
+      },
+      "CFG结束值": {
+        "name": "CFG End"
+      },
+      "XY互换": {
+        "name": "Swap"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Steps"
+      },
+      "2": {
+        "name": "Chart Info"
+      }
+    }
+  },
+  "ZML_XY_Grid_Drawer": {
+    "display_name": "ZML_XY_Grid Drawer",
+    "inputs": {
+      "图像": {
+        "name": "Image"
+      },
+      "图表信息": {
+        "name": "Chart Info"
+      },
+      "字体": {
+        "name": "Font"
+      },
+      "字体大小": {
+        "name": "Font Size"
+      },
+      "网格间距": {
+        "name": "Grid Spacing"
+      },
+      "背景颜色": {
+        "name": "Background Color"
+      },
+      "文字颜色": {
+        "name": "Text Color"
+      },
+      "单元格图片排布": {
+        "name": "Cell Image Layout",
+        "tooltip": "Arrangement direction when a cell contains multiple images."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "XYZ Chart"
+      }
+    }
+  },
+  "ZML_XY_Custom_Grid": {
+    "display_name": "ZML_XY_Custom Grid",
+    "inputs": {
+      "类型": {
+        "name": "Type"
+      },
+      "多行文本": {
+        "name": "Multiline Text"
+      },
+      "拼接方向": {
+        "name": "Stitch Direction"
+      },
+      "单行上限": {
+        "name": "Row Limit",
+        "tooltip": "0 means unlimited."
+      },
+      "数字起始数": {
+        "name": "Number Start"
+      },
+      "数字步长": {
+        "name": "Number Step"
+      },
+      "字体": {
+        "name": "Font"
+      },
+      "字体大小": {
+        "name": "Font Size"
+      },
+      "字体颜色": {
+        "name": "Font Color",
+        "tooltip": "Empty = transparent, ZML = random."
+      },
+      "背景颜色": {
+        "name": "Background Color",
+        "tooltip": "Cell background. Empty = transparent, ZML = random."
+      },
+      "内边框大小": {
+        "name": "Inner Border Size"
+      },
+      "内边框颜色": {
+        "name": "Inner Border Color",
+        "tooltip": "Gap color between images. Empty = transparent, ZML = random."
+      },
+      "外边框大小": {
+        "name": "Outer Border Size"
+      },
+      "外边框颜色": {
+        "name": "Outer Border Color",
+        "tooltip": "Outer frame color. Empty = transparent, ZML = random."
+      },
+      "图像": {
+        "name": "Image"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Custom Chart"
+      }
+    }
+  }
+}
