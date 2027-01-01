@@ -29,6 +29,11 @@
 > - #### English and Spanish translations are AI-generated and may contain inaccuracies or omissions; feedback and corrections are welcome. If you need other languages, let the author know and more will be added when time permits.
 > - #### Fixed an issue where some JS-drawn UI text was not translated when updated dynamically.
 >
+> 🎉 **Happy New Year to everyone!**
+
+<details>
+<summary>Click to view more past updates</summary>
+
 > ### Update date: **2026.12.29**
 >
 
@@ -57,9 +62,6 @@
 > - #### Removed some preset text files (`Preset LoRA`, `Preset text/text_v3.json`).
 >
 > - #### Improved release configuration: completed the dependency list in `pyproject.toml`, removed the `includes` configuration, and added comments explaining the environment that must be prepared before release.
-
-<details>
-<summary>Click to view more past updates</summary>
 
 > ### Update date: **2026.06.17**
 >

@@ -29,6 +29,11 @@
 > - #### Las traducciones al inglés y al español se generaron con IA y pueden contener imprecisiones u omisiones; agradecemos que nos envíes correcciones. Si necesitas otros idiomas, puedes comunicárselo al autor; si tiene tiempo, intentará añadirlos.
 > - #### Se corrigió el problema por el que algunos textos de las interfaces dibujadas con JS no se traducían al actualizarse dinámicamente.
 >
+> 🎉 **¡Feliz Año Nuevo a todos!**
+
+<details>
+<summary>Haz clic para ver más actualizaciones anteriores</summary>
+
 > ### Fecha de actualización: **2026.12.29**
 >
 
@@ -57,9 +62,6 @@
 > - #### Se eliminaron algunos archivos de texto preestablecidos (`Preset LoRA`, `Preset text/text_v3.json`).
 >
 > - #### Se optimizó la configuración de publicación: se completó la lista de dependencias en `pyproject.toml`, se retiró la configuración `includes` y se añadieron comentarios que explican el entorno que debe prepararse antes de publicar.
-
-<details>
-<summary>Haz clic para ver más actualizaciones anteriores</summary>
 
 > ### Fecha de actualización: **2026.06.17**
 >
